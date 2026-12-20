@@ -1,0 +1,595 @@
+import { useState, useEffect, useCallback } from 'react';
+import api from '../services/api';
+
+function btnStyle(bg, color, solid = false) {
+  return {
+    display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px',
+    borderRadius: 8, border: solid ? 'none' : '1px solid #1e2d3d', background: bg,
+    color, fontWeight: 700, fontSize: 12.5, cursor: 'pointer',
+  };
+}
+
+function confColor(score) {
+  if (score >= 85) return '#2ed573';
+  if (score >= 60) return '#ffa502';
+  return '#ff4757';
+}
+
+// ─── Circular ring gauge (SVG) — used for both the big overall score
+// and the 5 small per-dimension rings, so the whole page reads as one
+// consistent visual language.
+function RingGauge({ value, size = 84, stroke = 8, color, trackColor = '#1a1f2b', children }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const clamped = Math.max(0, Math.min(1, value));
+  const offset = c * (1 - clamped);
+  return (
+    <div style={{ position: 'relative', width: size, height: size, flexShrink: 0 }}>
+      <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
+        <circle cx={size / 2} cy={size / 2} r={r} stroke={trackColor} strokeWidth={stroke} fill="none" />
+        <circle
+          cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={stroke} fill="none"
+          strokeDasharray={c} strokeDashoffset={offset} strokeLinecap="round"
+          style={{ transition: 'stroke-dashoffset 0.6s ease' }}
+        />
+      </svg>
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+const DIM_ORDER = ['syntax', 'semantic', 'dependency', 'symbolic', 'fuzz'];
+const DIM_META = {
+  syntax: { short: 'Syntax', hint: 'Code compiles correctly', icon: 'M16 18l6-6-6-6M8 6l-6 6 6 6' },
+  semantic: { short: 'Semantics', hint: 'Vulnerability pattern actually gone', icon: 'M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.59 13.51l6.83 3.98M15.41 6.51L8.59 10.49' },
+  dependency: { short: 'Dependencies', hint: 'Callers/signature unaffected', icon: 'M10 13a5 5 0 007.07 0l1.93-1.93a5 5 0 00-7.07-7.07L10.5 5.5M14 11a5 5 0 00-7.07 0l-1.93 1.93a5 5 0 007.07 7.07L13.5 18.5' },
+  symbolic: { short: 'Symbolic', hint: 'KLEE exploit re-check', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4' },
+  fuzz: { short: 'Dynamic', hint: 'Randomized runtime stability', icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
+};
+
+function dimState(dim) {
+  if (!dim || !dim.available) return 'na';
+  if (dim.score >= 0.7) return 'pass';
+  if (dim.score >= 0.4) return 'warn';
+  return 'fail';
+}
+
+const VERDICT_META = {
+  Trustworthy: { color: '#2ed573', subtitle: 'High trustworthiness — this patch looks safe to deploy' },
+  'Needs Review': { color: '#ffa502', subtitle: 'Some checks need a closer look before deploying' },
+  Reject: { color: '#ff4757', subtitle: 'Not recommended for deployment as-is' },
+};
+
+function MiniBars({ score, color }) {
+  const bars = [0.5, 0.65, 0.8, 0.9, 1.0, 1.0].map(f => Math.max(0.15, score * f));
+  return (
+    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 5, height: 40, marginTop: 4 }}>
+      {bars.map((h, i) => (
+        <div key={i} style={{
+          flex: 1, height: `${h * 100}%`, borderRadius: 3,
+          background: i < 3 ? '#3f7fe0' : color,
+        }} />
+      ))}
+    </div>
+  );
+}
+
+function ChecklistItem({ text, ok }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 11, color: ok ? '#7fd99b' : '#8a97a8' }}>
+      <span style={{ color: ok ? '#2ed573' : '#5a6a7e', flexShrink: 0 }}>{ok ? '✓' : '•'}</span>
+      <span>{text}</span>
+    </div>
+  );
+}
+
+// ─── One dimension's detailed card ──────────────────────────────
+function DimensionCard({ dimKey, dim }) {
+  const state = dimState(dim);
+  const meta = DIM_META[dimKey];
+  const color = state === 'na' ? '#5a6a7e' : state === 'pass' ? '#2ed573' : state === 'warn' ? '#ffa502' : '#ff4757';
+  const pct = dim?.available ? Math.round(dim.score * 100) : null;
+
+  return (
+    <div style={{
+      background: '#0d1420', border: '1px solid #1e2d3d', borderRadius: 12, padding: 16,
+      display: 'flex', flexDirection: 'column', gap: 8,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ width: 22, height: 22, borderRadius: '50%', background: `${color}1a`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          {state === 'na'
+            ? <span style={{ color, fontSize: 13, fontWeight: 800, lineHeight: 1 }}>–</span>
+            : state === 'pass'
+              ? <span style={{ color, fontSize: 13 }}>✓</span>
+              : <span style={{ color, fontSize: 13 }}>{state === 'warn' ? '!' : '✕'}</span>}
+        </div>
+        <span style={{ color: '#e8eef5', fontSize: 13.5, fontWeight: 700 }}>{dim?.name || meta.short}</span>
+      </div>
+
+      {dimKey === 'symbolic' ? (
+        <>
+          {pct !== null && (
+            <span style={{
+              alignSelf: 'flex-start', padding: '2px 10px', borderRadius: 5, fontSize: 10, fontWeight: 800,
+              background: `${color}22`, color,
+            }}>
+              {state === 'pass' ? 'PASS' : state === 'fail' ? 'FAIL' : 'REVIEW'}
+            </span>
+          )}
+          <p style={{ color: '#8a97a8', fontSize: 11.5, margin: 0 }}>{dim?.status || meta.hint}</p>
+          {dim?.details?.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4, background: '#0a0f16', borderRadius: 8, padding: 10 }}>
+              {dim.details.slice(0, 3).map((d, i) => <ChecklistItem key={i} text={d} ok={state === 'pass'} />)}
+            </div>
+          )}
+        </>
+      ) : dimKey === 'semantic' ? (
+        <>
+          <p style={{ color: '#8a97a8', fontSize: 11.5, margin: 0 }}>
+            {pct !== null ? `${pct}% – ` : ''}{dim?.status || meta.hint}
+          </p>
+          {dim?.available && <MiniBars score={dim.score} color={color} />}
+          <p style={{ color: '#5a6a7e', fontSize: 10, margin: 0 }}>Semantic preservation indicator</p>
+        </>
+      ) : dimKey === 'fuzz' ? (
+        <>
+          <p style={{ color: '#8a97a8', fontSize: 11.5, margin: 0 }}>{dim?.status || meta.hint}</p>
+          {dim?.details?.length > 0 && (
+            <div style={{ background: '#0a0f16', borderRadius: 8, overflow: 'hidden', fontSize: 11 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', borderBottom: '1px solid #1a1f2b', color: '#5a6a7e', fontSize: 10, textTransform: 'uppercase' }}>
+                <span>Check</span><span>Result</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', color: '#c8d3df' }}>
+                <span>Randomized calls</span>
+                <span style={{ color, fontWeight: 700 }}>{state === 'pass' ? 'PASS' : state === 'na' ? 'N/A' : 'FAIL'}</span>
+              </div>
+              <div style={{ padding: '0 10px 8px', color: '#5a6a7e', fontSize: 10.5, lineHeight: 1.5 }}>{dim.details[0]}</div>
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          <p style={{ color: '#8a97a8', fontSize: 11.5, margin: 0 }}>{dim?.status || meta.hint}</p>
+          {dim?.details?.length > 0 && (
+            <p style={{ color: '#5a6a7e', fontSize: 11, lineHeight: 1.6, margin: 0 }}>{dim.details[0]}</p>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+// ─── NEW: thumbs up/down ground-truth labeling widget ───────────
+// Replaces the old raw-feature-vector CLI (label_training_log.py) as
+// the day-to-day labeling flow: the person reviewing a patch is
+// already looking at its full context here (trust score, dimension
+// breakdown, description), so they're in a much better position to
+// judge "was this actually a good patch?" than someone staring at a
+// bare feature vector in a terminal. Posts straight to
+// POST /api/module5/label/{scan}/{vuln}/{patch}, which updates that
+// patch's row in ffipn_training_log.jsonl in place.
+function LabelWidget({ scanId, vulnerabilityIndex, patchId }) {
+  const [status, setStatus] = useState('idle'); // idle | saving | good | bad | error
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const submit = async (label) => {
+    setStatus('saving');
+    setErrorMsg('');
+    try {
+      await api.labelPatch(scanId, vulnerabilityIndex, patchId, label);
+      setStatus(label === 1 ? 'good' : 'bad');
+    } catch (e) {
+      setStatus('error');
+      setErrorMsg(e.message || 'Could not save label');
+    }
+  };
+
+  if (status === 'good' || status === 'bad') {
+    return (
+      <div style={{
+        marginTop: 16, padding: '10px 14px', borderRadius: 8,
+        background: status === 'good' ? 'rgba(46,213,115,0.08)' : 'rgba(255,71,87,0.08)',
+        border: `1px solid ${status === 'good' ? 'rgba(46,213,115,0.3)' : 'rgba(255,71,87,0.3)'}`,
+        color: status === 'good' ? '#7fd99b' : '#ff8a94', fontSize: 12, display: 'flex', alignItems: 'center', gap: 8,
+      }}>
+        <span>{status === 'good' ? '👍' : '👎'}</span>
+        <span>Labeled as {status === 'good' ? 'a good patch' : 'not a good patch'} — saved for FFIPN retraining.</span>
+        <button
+          onClick={() => setStatus('idle')}
+          style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#5a6a7e', fontSize: 11, cursor: 'pointer', textDecoration: 'underline' }}
+        >
+          change
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{
+      marginTop: 16, padding: '12px 14px', borderRadius: 8,
+      background: '#0a0f16', border: '1px solid #1e2d3d',
+      display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
+    }}>
+      <span style={{ color: '#8a97a8', fontSize: 12 }}>
+        Was this actually a good, safe patch? (helps FFIPN learn from real cases)
+      </span>
+      <div style={{ display: 'flex', gap: 8, marginLeft: 'auto' }}>
+        <button
+          onClick={() => submit(1)}
+          disabled={status === 'saving'}
+          style={btnStyle('rgba(46,213,115,0.12)', '#2ed573')}
+        >
+          👍 Good patch
+        </button>
+        <button
+          onClick={() => submit(0)}
+          disabled={status === 'saving'}
+          style={btnStyle('rgba(255,71,87,0.12)', '#ff4757')}
+        >
+          👎 Not good
+        </button>
+      </div>
+      {status === 'saving' && <span style={{ color: '#5a6a7e', fontSize: 11, width: '100%' }}>Saving…</span>}
+      {status === 'error' && <span style={{ color: '#ff4757', fontSize: 11, width: '100%' }}>{errorMsg}</span>}
+    </div>
+  );
+}
+
+// ─── FFIPN result dashboard (post-run) ──────────────────────────
+function FFIPNDashboard({ result, onRerun, rerunLoading, onSendForRefinement, refineLoading, scanId, vulnerabilityIndex, patchId }) {
+  const vm = VERDICT_META[result.verdict] || { color: '#8a9ab0', subtitle: '' };
+  return (
+    <div>
+      {/* Overall trust score — full-width card */}
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 22, flexWrap: 'wrap',
+        background: '#0d1420', border: '1px solid #1e2d3d', borderRadius: 14, padding: '22px 26px', marginBottom: 14,
+      }}>
+        <RingGauge value={result.trust_score / 100} size={92} stroke={8} color={vm.color}>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ color: vm.color, fontWeight: 800, fontSize: 26, lineHeight: 1 }}>{Math.round(result.trust_score)}</div>
+            <div style={{ color: '#5a6a7e', fontSize: 9, marginTop: 2 }}>/100</div>
+          </div>
+        </RingGauge>
+        <div>
+          <div style={{ color: '#e8eef5', fontSize: 15, fontWeight: 700 }}>Overall Trust Score</div>
+          <div style={{ color: vm.color, fontSize: 12.5, fontWeight: 600, marginTop: 4 }}>{vm.subtitle}</div>
+          {result.new_vulnerability_introduced && (
+            <div style={{ color: '#ff4757', fontSize: 11.5, fontWeight: 700, marginTop: 6 }}>
+              ⚠ This patch appears to introduce a NEW vulnerability type — forced to Reject
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Row of 5 per-dimension mini cards */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 12, marginBottom: 20 }}>
+        {DIM_ORDER.map(key => {
+          const dim = result.dimensions[key];
+          const state = dimState(dim);
+          const color = state === 'na' ? '#5a6a7e' : state === 'pass' ? '#2ed573' : state === 'warn' ? '#ffa502' : '#ff4757';
+          return (
+            <div key={key} style={{
+              background: '#0d1420', border: '1px solid #1e2d3d', borderRadius: 12, padding: '14px 12px',
+              display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textAlign: 'center',
+            }}>
+              <div style={{ position: 'relative' }}>
+                <RingGauge value={dim?.available ? dim.score : 0} size={64} stroke={6} color={color}>
+                  <span style={{ color, fontSize: 12, fontWeight: 800 }}>
+                    {dim?.available ? `${Math.round(dim.score * 100)}` : '–'}
+                  </span>
+                </RingGauge>
+                <div style={{
+                  position: 'absolute', bottom: -2, right: -2, width: 16, height: 16, borderRadius: '50%',
+                  background: '#0d1420', border: `2px solid ${color}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  <span style={{ color, fontSize: 9, fontWeight: 800 }}>{state === 'pass' ? '✓' : state === 'na' ? '–' : '!'}</span>
+                </div>
+              </div>
+              <span style={{ color: '#e8eef5', fontSize: 12, fontWeight: 700 }}>{DIM_META[key].short}</span>
+              <span style={{ color: '#5a6a7e', fontSize: 9.5, lineHeight: 1.3 }}>{DIM_META[key].hint}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      {result.refinement_feedback && (
+        <div style={{
+          padding: 14, borderRadius: 10, background: 'rgba(255,165,2,0.08)',
+          border: '1px solid rgba(255,165,2,0.25)', marginBottom: 18,
+        }}>
+          <p style={{ color: '#ffc26b', fontSize: 12, lineHeight: 1.6, margin: '0 0 10px' }}>💡 {result.refinement_feedback}</p>
+          <p style={{ color: '#8a97a8', fontSize: 11, margin: '0 0 10px' }}>
+            Score is below the trustworthy threshold. This can send the issues above back to the LLM (Module 4) as
+            feedback so it drafts a better patch — the "iterative feedback" loop from the FFIPN design.
+          </p>
+          {typeof result.refinement_attempts_remaining === 'number' && (
+            <p style={{ color: '#5a6a7e', fontSize: 10.5, margin: '0 0 10px' }}>
+              Refinement attempts used: {result.refinement_attempts_used} / {result.refinement_attempts_used + result.refinement_attempts_remaining}
+            </p>
+          )}
+          <button
+            onClick={onSendForRefinement}
+            disabled={refineLoading || result.refinement_exhausted}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 8,
+              border: 'none',
+              background: result.refinement_exhausted ? '#1e2d3d' : refineLoading ? '#3a2a10' : '#ffa502',
+              color: result.refinement_exhausted ? '#5a6a7e' : '#1a1000',
+              fontWeight: 700, fontSize: 12.5, cursor: (refineLoading || result.refinement_exhausted) ? 'default' : 'pointer',
+            }}
+          >
+            {result.refinement_exhausted
+              ? '⛔ Max refinement attempts reached'
+              : refineLoading ? '⏳ Regenerating with feedback…' : '🔁 Send back for refinement'}
+          </button>
+        </div>
+      )}
+
+      {/* Detailed cards — 2 columns, like the reference layout */}
+      <p style={{ color: '#b0c0d0', fontSize: 12.5, fontWeight: 700, margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        Detailed Validation Results
+      </p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12, marginBottom: 16 }}>
+        {DIM_ORDER.map(key => <DimensionCard key={key} dimKey={key} dim={result.dimensions[key]} />)}
+      </div>
+
+      <button onClick={onRerun} disabled={rerunLoading} style={{
+        background: 'none', border: 'none', color: '#00d4ff', fontSize: 12, fontWeight: 600,
+        cursor: rerunLoading ? 'default' : 'pointer', padding: 0,
+      }}>
+        {rerunLoading ? '⏳ Re-running…' : '↻ Re-run validation'}
+      </button>
+
+      <LabelWidget scanId={scanId} vulnerabilityIndex={vulnerabilityIndex} patchId={patchId} />
+    </div>
+  );
+}
+
+// ─── FFIPN panel: fetches/holds state for ONE accepted patch ───
+function FFIPNPanel({ patch, scanId, vulnerabilityIndex, onSendForRefinement }) {
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [checkingExisting, setCheckingExisting] = useState(true);
+  const [error, setError] = useState(null);
+  const [runFuzz, setRunFuzz] = useState(true);
+  const [refineLoading, setRefineLoading] = useState(false);
+  const [refineError, setRefineError] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setCheckingExisting(true);
+    setResult(null);
+    api.getFFIPNResult(scanId, vulnerabilityIndex, patch.patch_id)
+      .then(res => { if (!cancelled) setResult(res); })
+      .catch(() => { /* no existing result yet — fine, show the Run button */ })
+      .finally(() => { if (!cancelled) setCheckingExisting(false); });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scanId, vulnerabilityIndex, patch.patch_id]);
+
+  const handleValidate = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await api.validatePatchFFIPN(scanId, vulnerabilityIndex, patch.patch_id, runFuzz);
+      setResult(res);
+    } catch (e) {
+      setError(e.message || 'FFIPN validation failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSendForRefinement = async () => {
+    if (!result?.refinement_feedback || result?.refinement_exhausted) return;
+    setRefineLoading(true);
+    setRefineError(null);
+    try {
+      await api.regeneratePatches(scanId, vulnerabilityIndex, result.refinement_feedback, true);
+      onSendForRefinement?.(scanId, vulnerabilityIndex);
+    } catch (e) {
+      setRefineError(e.message || 'Could not regenerate a new patch');
+      setRefineLoading(false);
+    }
+  };
+
+  if (checkingExisting) {
+    return <p style={{ color: '#5a6a7e', fontSize: 12, marginTop: 10 }}>Checking for a previous result…</p>;
+  }
+
+  if (!result) {
+    return (
+      <div style={{ marginTop: 10 }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#5a6a7e', fontSize: 11.5, marginBottom: 10 }}>
+          <input type="checkbox" checked={runFuzz} onChange={e => setRunFuzz(e.target.checked)} />
+          Include fuzz testing (slower, ~5-10s)
+        </label>
+        <button
+          onClick={handleValidate}
+          disabled={loading}
+          style={btnStyle(loading ? '#1e2d3d' : '#00d4ff', loading ? '#5a6a7e' : '#04121c', true)}
+        >
+          {loading ? '⏳ Running 5-dimension validation…' : '▶ Run FFIPN Validation'}
+        </button>
+        {error && <p style={{ color: '#ff4757', fontSize: 11.5, marginTop: 8 }}>{error}</p>}
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ marginTop: 12 }}>
+      <FFIPNDashboard
+        result={result}
+        onRerun={handleValidate}
+        rerunLoading={loading}
+        onSendForRefinement={handleSendForRefinement}
+        refineLoading={refineLoading}
+        scanId={scanId}
+        vulnerabilityIndex={vulnerabilityIndex}
+        patchId={patch.patch_id}
+      />
+      <label style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#5a6a7e', fontSize: 11, marginTop: 10 }}>
+        <input type="checkbox" checked={runFuzz} onChange={e => setRunFuzz(e.target.checked)} />
+        Include fuzz testing on next run (slower, ~5-10s)
+      </label>
+      {error && <p style={{ color: '#ff4757', fontSize: 11.5, marginTop: 8 }}>{error}</p>}
+      {refineError && <p style={{ color: '#ff4757', fontSize: 11.5, marginTop: 8 }}>{refineError}</p>}
+    </div>
+  );
+}
+
+// ─── One accepted patch, header + its FFIPN panel ───────────────
+function AcceptedPatchCard({ patch, vuln, fileName, scanId, vulnerabilityIndex, onSendForRefinement }) {
+  const color = confColor(patch.confidence);
+  return (
+    <div style={{
+      background: '#111922', border: '1px solid #1e2d3d', borderRadius: 14, padding: 20, marginBottom: 20,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4, flexWrap: 'wrap' }}>
+        <span style={{ color: '#fff', fontWeight: 700, fontSize: 15 }}>
+          {vuln ? `${vuln.vulnerability_type} · Line ${vuln.line}` : `Vulnerability #${vulnerabilityIndex}`}
+        </span>
+        <span style={{ padding: '3px 10px', borderRadius: 6, fontSize: 11, fontWeight: 700, background: 'rgba(0,212,255,0.12)', color: '#00d4ff' }}>
+          {patch.strategy_label}
+        </span>
+        <span style={{ marginLeft: 'auto', color, fontWeight: 700, fontSize: 12.5 }}>{patch.confidence}% LLM confidence</span>
+      </div>
+      {fileName && (
+        <p style={{ color: '#5a6a7e', fontSize: 11, fontFamily: 'monospace', margin: '0 0 8px' }}>
+          📄 {fileName} · vulnerability #{vulnerabilityIndex} · patch <code>{patch.patch_id}</code>
+        </p>
+      )}
+      <p style={{ color: '#8a97a8', fontSize: 12.5, lineHeight: 1.5, margin: '0 0 4px' }}>{patch.description}</p>
+
+      <FFIPNPanel patch={patch} scanId={scanId} vulnerabilityIndex={vulnerabilityIndex} onSendForRefinement={onSendForRefinement} />
+    </div>
+  );
+}
+
+// ─── Main page: pick a scan, see every ACCEPTED patch + FFIPN result ───
+export default function PatchValidationPage({ scans, focusPatch, onFocusConsumed, onSendForRefinement }) {
+  const [selectedScanId, setSelectedScanId] = useState(focusPatch?.scan_id || '');
+  const [allPatches, setAllPatches] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const sel = scans?.find(s => s.scan_id === selectedScanId);
+  const vulns = sel?.vulnerabilities || [];
+
+  const loadPatches = useCallback(async (scanId) => {
+    if (!scanId) { setAllPatches({}); return; }
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await api.listPatches(scanId);
+      setAllPatches(data.patches || {});
+    } catch (e) {
+      setAllPatches({});
+      setError(e.message || 'Could not load patches for this scan.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { loadPatches(selectedScanId); }, [selectedScanId, loadPatches]);
+
+  useEffect(() => {
+    if (focusPatch?.scan_id) {
+      setSelectedScanId(focusPatch.scan_id);
+      onFocusConsumed?.();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusPatch]);
+
+  const acceptedEntries = Object.entries(allPatches)
+    .map(([vulnIndex, candidates]) => {
+      const accepted = (candidates || []).find(c => c.status === 'accepted');
+      return accepted ? { vulnIndex: Number(vulnIndex), patch: accepted } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.vulnIndex - b.vulnIndex);
+
+  return (
+    <div>
+      <div style={{ marginBottom: 20 }}>
+        <div style={{ fontSize: 26, fontWeight: 700, color: '#fff', marginBottom: 4 }}>Patch Validation</div>
+        <div style={{ fontSize: 13, color: '#7a8a9e' }}>
+          FFIPN scores every accepted patch across 5 dimensions — syntax &amp; AST, graph-based semantic re-detection,
+          dependency &amp; context impact, symbolic execution (KLEE), and dynamic fuzz testing.
+        </div>
+      </div>
+
+      {/* Scan chips */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 20, padding: 12, background: '#0d1117', borderRadius: 10, border: '1px solid #1a1f2b' }}>
+        {[...(scans || [])].reverse().slice(0, 20).map(s => {
+          const isSelected = s.scan_id === selectedScanId;
+          return (
+            <button
+              key={s.scan_id}
+              onClick={() => setSelectedScanId(s.scan_id)}
+              style={{
+                padding: '8px 14px', borderRadius: 8, fontSize: 11, fontWeight: 600, cursor: 'pointer',
+                border: isSelected ? '2px solid #00d4ff' : '1px solid #1e2d3d',
+                background: isSelected ? 'rgba(0,212,255,0.08)' : '#111922',
+                color: isSelected ? '#00d4ff' : '#8a9ab0', fontFamily: 'monospace',
+              }}
+            >
+              {(s.scan_id || '').replace('SCAN-', '')}{' '}
+              <span style={{ color: (s.total_vulnerabilities || 0) > 0 ? '#ff4757' : '#2ed573', fontWeight: 700 }}>
+                {s.total_vulnerabilities || 0}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {loading && (
+        <div style={{ color: '#00d4ff', fontSize: 13, padding: '10px 0 20px', textAlign: 'center' }}>
+          Loading patches for this scan…
+        </div>
+      )}
+
+      {error && (
+        <div style={{ padding: 12, borderRadius: 8, background: 'rgba(255,71,87,0.1)', color: '#ff4757', fontSize: 13, marginBottom: 16 }}>
+          {error}
+        </div>
+      )}
+
+      {!loading && selectedScanId && acceptedEntries.length === 0 && !error && (
+        <div style={{ color: '#7a8a9e', fontSize: 13, textAlign: 'center', padding: 40 }}>
+          No accepted patches yet for this scan.<br />
+          Go to <strong style={{ color: '#00d4ff' }}>Patch Generation</strong>, generate candidates, and Accept one first.
+        </div>
+      )}
+
+      {!loading && acceptedEntries.length > 0 && sel && (
+        <p style={{ color: '#5a6a7e', fontSize: 12, fontFamily: 'monospace', margin: '0 0 14px' }}>
+          📄 Source file: <span style={{ color: '#00d4ff' }}>{sel.file_name || sel.fileName || 'unknown'}</span>
+          {' '}· scan <span style={{ color: '#00d4ff' }}>{sel.scan_id}</span>
+          {' '}· {acceptedEntries.length} accepted patch{acceptedEntries.length !== 1 ? 'es' : ''}
+        </p>
+      )}
+
+      {!loading && acceptedEntries.map(({ vulnIndex, patch }) => (
+        <AcceptedPatchCard
+          key={patch.patch_id}
+          patch={patch}
+          fileName={sel?.file_name || sel?.fileName}
+          onSendForRefinement={onSendForRefinement}
+          vuln={vulns[vulnIndex]}
+          scanId={selectedScanId}
+          vulnerabilityIndex={vulnIndex}
+        />
+      ))}
+
+      {!selectedScanId && (
+        <div style={{ color: '#7a8a9e', fontSize: 13, textAlign: 'center', padding: 40 }}>
+          Select a scan above to see its accepted patches.
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,8 @@
+metric,value
+acc,0.795
+precision,0.5568
+recall,1.0
+f1,0.7153
+auc,0.9041
+threshold_from_val,0.56
+n_test,400

@@ -1,0 +1,19 @@
+scan_id,vulnerability_type,file_line,exploitability_status,confidence,dynamic_test_result,engine
+SCAN-20261115-5620F4,Buffer Overflow,8,Potential,0.8,None,KLEE 3.2 Symbolic Execution
+SCAN-20261115-5620F4,Use-After-Free,19,Potential,0.496,None,KLEE 3.2 Symbolic Execution
+SCAN-20261115-5620F4,Memory Management,14,Non-Exploitable,0.416,None,KLEE 3.2 Symbolic Execution
+SCAN-20261115-83E0B7,Buffer Overflow,6,Potential,0.8,None,KLEE 3.2 Symbolic Execution
+SCAN-20261115-989A09,Buffer Overflow,8,Potential,0.8,None,KLEE 3.2 Symbolic Execution
+SCAN-20261115-989A09,Use-After-Free,19,Potential,0.496,None,KLEE 3.2 Symbolic Execution
+SCAN-20261115-989A09,Memory Management,14,Non-Exploitable,0.416,None,KLEE 3.2 Symbolic Execution
+SCAN-20261115-A64EE5,Buffer Overflow,6,Potential,0.8,None,KLEE 3.2 Symbolic Execution
+SCAN-20261121-220365,Buffer Overflow,17,Potential,0.8,None,KLEE 3.2 Symbolic Execution
+SCAN-20261121-220365,Format String,6,Potential,0.736,None,KLEE 3.2 Symbolic Execution
+SCAN-20261121-220365,Null Pointer Dereference,11,Potential,0.576,None,KLEE 3.2 Symbolic Execution
+SCAN-20261121-220365,Integer Overflow,10,Potential,0.52,None,KLEE 3.2 Symbolic Execution
+SCAN-20261121-220365,Memory Management,10,Non-Exploitable,0.4,None,KLEE 3.2 Symbolic Execution
+SCAN-20261122-FDBBF5,Buffer Overflow,17,Exploitable,0.97,Program exited with non-zero status 1 when replayed natively,KLEE 3.2 Symbolic Execution
+SCAN-20261122-FDBBF5,Format String,6,Potential,0.55,None,KLEE 3.2 Symbolic Execution
+SCAN-20261122-FDBBF5,Null Pointer Dereference,11,Potential,0.55,None,KLEE 3.2 Symbolic Execution
+SCAN-20261122-FDBBF5,Integer Overflow,10,Potential,0.55,None,KLEE 3.2 Symbolic Execution
+SCAN-20261122-FDBBF5,Memory Management,10,Potential,0.55,None,KLEE 3.2 Symbolic Execution

@@ -1,0 +1,46 @@
+{
+  "majority_class": {
+    "predicts": 0,
+    "test": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "accuracy": 0.7048,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 2846,
+      "true_negatives": 6796,
+      "total_samples": 9642
+    }
+  },
+  "logreg_meanpool_masked": {
+    "threshold": 0.38,
+    "val_f1": 0.5975,
+    "test": {
+      "precision": 0.4798,
+      "recall": 0.9234,
+      "f1_score": 0.6315,
+      "accuracy": 0.6819,
+      "true_positives": 2628,
+      "false_positives": 2849,
+      "false_negatives": 218,
+      "true_negatives": 3947,
+      "total_samples": 9642
+    }
+  },
+  "logreg_meanpool_UNMASKED_leaky": {
+    "threshold": 0.54,
+    "val_f1": 0.985,
+    "test": {
+      "precision": 0.9993,
+      "recall": 1.0,
+      "f1_score": 0.9996,
+      "accuracy": 0.9998,
+      "true_positives": 2846,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "true_negatives": 6794,
+      "total_samples": 9642
+    }
+  }
+}

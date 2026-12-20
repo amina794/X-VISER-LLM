@@ -1,0 +1,43 @@
+/* Minimal stub for -fsyntax-only verification - see stddef.h for context. */
+#ifndef _STUB_STRING_CLASS
+#define _STUB_STRING_CLASS
+#include <stddef.h>
+
+namespace std {
+    class string {
+    public:
+        string();
+        string(const char *s);
+        string(const string &s);
+        string(const char *s, size_t n);
+
+        const char *c_str() const;
+        size_t length() const;
+        size_t size() const;
+        bool empty() const;
+
+        string &operator=(const char *s);
+        string &operator=(const string &s);
+        string &operator+=(const char *s);
+        string &operator+=(const string &s);
+        string &operator+=(char c);
+
+        char &operator[](size_t pos);
+        const char &operator[](size_t pos) const;
+
+        string substr(size_t pos = 0, size_t len = -1) const;
+        size_t find(const string &s, size_t pos = 0) const;
+        size_t find(const char *s, size_t pos = 0) const;
+        void clear();
+        void append(const char *s);
+    };
+
+    string operator+(const string &lhs, const string &rhs);
+    string operator+(const string &lhs, const char *rhs);
+    string operator+(const char *lhs, const string &rhs);
+    bool operator==(const string &lhs, const string &rhs);
+    bool operator==(const string &lhs, const char *rhs);
+    bool operator!=(const string &lhs, const string &rhs);
+}
+
+#endif

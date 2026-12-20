@@ -1,0 +1,32 @@
+/* Minimal stub for -fsyntax-only verification - see stddef.h for context. */
+#ifndef _STUB_VECTOR
+#define _STUB_VECTOR
+#include <stddef.h>
+
+namespace std {
+    template <class T>
+    class vector {
+    public:
+        vector();
+        vector(size_t n);
+        vector(size_t n, const T &value);
+
+        void push_back(const T &value);
+        void pop_back();
+        T &operator[](size_t pos);
+        const T &operator[](size_t pos) const;
+        T &at(size_t pos);
+        size_t size() const;
+        bool empty() const;
+        void clear();
+        void reserve(size_t n);
+        void resize(size_t n);
+
+        T *begin();
+        T *end();
+        const T *begin() const;
+        const T *end() const;
+    };
+}
+
+#endif

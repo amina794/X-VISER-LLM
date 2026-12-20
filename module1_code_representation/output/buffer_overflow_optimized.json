@@ -1,0 +1,14 @@
+{
+  "original": {
+    "nodes": 56,
+    "edges": 73
+  },
+  "optimized": {
+    "nodes": 56,
+    "edges": 146
+  },
+  "reduction": {
+    "nodes": 0,
+    "edges": -73
+  }
+}

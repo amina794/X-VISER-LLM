@@ -1,0 +1,526 @@
+{
+  "file_path": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+  "file_name": "buffer_overflow.c",
+  "language": "C",
+  "ast_tree": {
+    "kind": "CursorKind.TRANSLATION_UNIT",
+    "kind_id": 350,
+    "spelling": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+    "display_name": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+    "location": {
+      "file": null,
+      "line": 0,
+      "column": 0
+    },
+    "extent": {
+      "start_line": 1,
+      "end_line": 18
+    },
+    "type": "TypeKind.INVALID",
+    "type_spelling": "",
+    "children": [
+      {
+        "kind": "CursorKind.FUNCTION_DECL",
+        "kind_id": 8,
+        "spelling": "vulnerable_function",
+        "display_name": "vulnerable_function(char *)",
+        "location": {
+          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+          "line": 4,
+          "column": 6
+        },
+        "extent": {
+          "start_line": 4,
+          "end_line": 9
+        },
+        "type": "TypeKind.FUNCTIONPROTO",
+        "type_spelling": "void (char *)",
+        "children": [
+          {
+            "kind": "CursorKind.PARM_DECL",
+            "kind_id": 10,
+            "spelling": "user_input",
+            "display_name": "user_input",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+              "line": 4,
+              "column": 32
+            },
+            "extent": {
+              "start_line": 4,
+              "end_line": 4
+            },
+            "type": "TypeKind.POINTER",
+            "type_spelling": "char *",
+            "children": [],
+            "depth": 2,
+            "child_count": 0
+          },
+          {
+            "kind": "CursorKind.COMPOUND_STMT",
+            "kind_id": 202,
+            "spelling": "",
+            "display_name": "",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+              "line": 4,
+              "column": 44
+            },
+            "extent": {
+              "start_line": 4,
+              "end_line": 9
+            },
+            "type": "TypeKind.INVALID",
+            "type_spelling": "",
+            "children": [
+              {
+                "kind": "CursorKind.DECL_STMT",
+                "kind_id": 231,
+                "spelling": "",
+                "display_name": "",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                  "line": 5,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 5,
+                  "end_line": 5
+                },
+                "type": "TypeKind.INVALID",
+                "type_spelling": "",
+                "children": [
+                  {
+                    "kind": "CursorKind.VAR_DECL",
+                    "kind_id": 9,
+                    "spelling": "buffer",
+                    "display_name": "buffer",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                      "line": 5,
+                      "column": 10
+                    },
+                    "extent": {
+                      "start_line": 5,
+                      "end_line": 5
+                    },
+                    "type": "TypeKind.CONSTANTARRAY",
+                    "type_spelling": "char[10]",
+                    "children": [
+                      {
+                        "kind": "CursorKind.INTEGER_LITERAL",
+                        "kind_id": 106,
+                        "spelling": "",
+                        "display_name": "",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                          "line": 5,
+                          "column": 17
+                        },
+                        "extent": {
+                          "start_line": 5,
+                          "end_line": 5
+                        },
+                        "type": "TypeKind.INT",
+                        "type_spelling": "int",
+                        "children": [],
+                        "depth": 5,
+                        "child_count": 0
+                      }
+                    ],
+                    "depth": 4,
+                    "storage_class": "StorageClass.NONE",
+                    "child_count": 1
+                  }
+                ],
+                "depth": 3,
+                "child_count": 1
+              },
+              {
+                "kind": "CursorKind.CALL_EXPR",
+                "kind_id": 103,
+                "spelling": "strcpy",
+                "display_name": "strcpy",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                  "line": 7,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 7,
+                  "end_line": 7
+                },
+                "type": "TypeKind.POINTER",
+                "type_spelling": "char *",
+                "children": [],
+                "depth": 3,
+                "called_function": "strcpy",
+                "child_count": 0
+              },
+              {
+                "kind": "CursorKind.CALL_EXPR",
+                "kind_id": 103,
+                "spelling": "printf",
+                "display_name": "printf",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                  "line": 8,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 8,
+                  "end_line": 8
+                },
+                "type": "TypeKind.INT",
+                "type_spelling": "int",
+                "children": [],
+                "depth": 3,
+                "called_function": "printf",
+                "child_count": 0
+              }
+            ],
+            "depth": 2,
+            "child_count": 3
+          }
+        ],
+        "depth": 1,
+        "return_type": "void",
+        "is_variadic": false,
+        "child_count": 2
+      },
+      {
+        "kind": "CursorKind.FUNCTION_DECL",
+        "kind_id": 8,
+        "spelling": "main",
+        "display_name": "main(int, char **)",
+        "location": {
+          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+          "line": 11,
+          "column": 5
+        },
+        "extent": {
+          "start_line": 11,
+          "end_line": 18
+        },
+        "type": "TypeKind.FUNCTIONPROTO",
+        "type_spelling": "int (int, char **)",
+        "children": [
+          {
+            "kind": "CursorKind.PARM_DECL",
+            "kind_id": 10,
+            "spelling": "argc",
+            "display_name": "argc",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+              "line": 11,
+              "column": 14
+            },
+            "extent": {
+              "start_line": 11,
+              "end_line": 11
+            },
+            "type": "TypeKind.INT",
+            "type_spelling": "int",
+            "children": [],
+            "depth": 2,
+            "child_count": 0
+          },
+          {
+            "kind": "CursorKind.PARM_DECL",
+            "kind_id": 10,
+            "spelling": "argv",
+            "display_name": "argv",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+              "line": 11,
+              "column": 26
+            },
+            "extent": {
+              "start_line": 11,
+              "end_line": 11
+            },
+            "type": "TypeKind.INCOMPLETEARRAY",
+            "type_spelling": "char *[]",
+            "children": [],
+            "depth": 2,
+            "child_count": 0
+          },
+          {
+            "kind": "CursorKind.COMPOUND_STMT",
+            "kind_id": 202,
+            "spelling": "",
+            "display_name": "",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+              "line": 11,
+              "column": 34
+            },
+            "extent": {
+              "start_line": 11,
+              "end_line": 18
+            },
+            "type": "TypeKind.INVALID",
+            "type_spelling": "",
+            "children": [
+              {
+                "kind": "CursorKind.IF_STMT",
+                "kind_id": 205,
+                "spelling": "",
+                "display_name": "",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                  "line": 12,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 12,
+                  "end_line": 15
+                },
+                "type": "TypeKind.INVALID",
+                "type_spelling": "",
+                "children": [
+                  {
+                    "kind": "CursorKind.BINARY_OPERATOR",
+                    "kind_id": 114,
+                    "spelling": "<",
+                    "display_name": "<",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                      "line": 12,
+                      "column": 9
+                    },
+                    "extent": {
+                      "start_line": 12,
+                      "end_line": 12
+                    },
+                    "type": "TypeKind.INT",
+                    "type_spelling": "int",
+                    "children": [
+                      {
+                        "kind": "CursorKind.INTEGER_LITERAL",
+                        "kind_id": 106,
+                        "spelling": "",
+                        "display_name": "",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                          "line": 12,
+                          "column": 16
+                        },
+                        "extent": {
+                          "start_line": 12,
+                          "end_line": 12
+                        },
+                        "type": "TypeKind.INT",
+                        "type_spelling": "int",
+                        "children": [],
+                        "depth": 5,
+                        "child_count": 0
+                      }
+                    ],
+                    "depth": 4,
+                    "child_count": 1
+                  },
+                  {
+                    "kind": "CursorKind.COMPOUND_STMT",
+                    "kind_id": 202,
+                    "spelling": "",
+                    "display_name": "",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                      "line": 12,
+                      "column": 19
+                    },
+                    "extent": {
+                      "start_line": 12,
+                      "end_line": 15
+                    },
+                    "type": "TypeKind.INVALID",
+                    "type_spelling": "",
+                    "children": [
+                      {
+                        "kind": "CursorKind.CALL_EXPR",
+                        "kind_id": 103,
+                        "spelling": "printf",
+                        "display_name": "printf",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                          "line": 13,
+                          "column": 9
+                        },
+                        "extent": {
+                          "start_line": 13,
+                          "end_line": 13
+                        },
+                        "type": "TypeKind.INT",
+                        "type_spelling": "int",
+                        "children": [],
+                        "depth": 5,
+                        "called_function": "printf",
+                        "child_count": 0
+                      },
+                      {
+                        "kind": "CursorKind.RETURN_STMT",
+                        "kind_id": 214,
+                        "spelling": "",
+                        "display_name": "",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                          "line": 14,
+                          "column": 9
+                        },
+                        "extent": {
+                          "start_line": 14,
+                          "end_line": 14
+                        },
+                        "type": "TypeKind.INVALID",
+                        "type_spelling": "",
+                        "children": [
+                          {
+                            "kind": "CursorKind.INTEGER_LITERAL",
+                            "kind_id": 106,
+                            "spelling": "",
+                            "display_name": "",
+                            "location": {
+                              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                              "line": 14,
+                              "column": 16
+                            },
+                            "extent": {
+                              "start_line": 14,
+                              "end_line": 14
+                            },
+                            "type": "TypeKind.INT",
+                            "type_spelling": "int",
+                            "children": [],
+                            "depth": 6,
+                            "child_count": 0
+                          }
+                        ],
+                        "depth": 5,
+                        "child_count": 1
+                      }
+                    ],
+                    "depth": 4,
+                    "child_count": 2
+                  }
+                ],
+                "depth": 3,
+                "child_count": 2
+              },
+              {
+                "kind": "CursorKind.CALL_EXPR",
+                "kind_id": 103,
+                "spelling": "vulnerable_function",
+                "display_name": "vulnerable_function",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                  "line": 16,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 16,
+                  "end_line": 16
+                },
+                "type": "TypeKind.VOID",
+                "type_spelling": "void",
+                "children": [],
+                "depth": 3,
+                "called_function": "vulnerable_function",
+                "child_count": 0
+              },
+              {
+                "kind": "CursorKind.RETURN_STMT",
+                "kind_id": 214,
+                "spelling": "",
+                "display_name": "",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                  "line": 17,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 17,
+                  "end_line": 17
+                },
+                "type": "TypeKind.INVALID",
+                "type_spelling": "",
+                "children": [
+                  {
+                    "kind": "CursorKind.INTEGER_LITERAL",
+                    "kind_id": 106,
+                    "spelling": "",
+                    "display_name": "",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+                      "line": 17,
+                      "column": 12
+                    },
+                    "extent": {
+                      "start_line": 17,
+                      "end_line": 17
+                    },
+                    "type": "TypeKind.INT",
+                    "type_spelling": "int",
+                    "children": [],
+                    "depth": 4,
+                    "child_count": 0
+                  }
+                ],
+                "depth": 3,
+                "child_count": 1
+              }
+            ],
+            "depth": 2,
+            "child_count": 3
+          }
+        ],
+        "depth": 1,
+        "return_type": "int",
+        "is_variadic": false,
+        "child_count": 3
+      }
+    ],
+    "depth": 0,
+    "child_count": 2
+  },
+  "functions": [
+    {
+      "name": "vulnerable_function",
+      "display_name": "vulnerable_function(char *)",
+      "return_type": "void",
+      "location": {
+        "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+        "line": 4,
+        "column": 6
+      },
+      "extent": {
+        "start_line": 4,
+        "end_line": 9
+      },
+      "is_variadic": false,
+      "child_count": 2
+    },
+    {
+      "name": "main",
+      "display_name": "main(int, char **)",
+      "return_type": "int",
+      "location": {
+        "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\buffer_overflow.c",
+        "line": 11,
+        "column": 5
+      },
+      "extent": {
+        "start_line": 11,
+        "end_line": 18
+      },
+      "is_variadic": false,
+      "child_count": 3
+    }
+  ],
+  "statistics": {
+    "total_nodes": 23,
+    "function_count": 2,
+    "max_depth": 6
+  },
+  "translation_unit_diagnostics": 1
+}

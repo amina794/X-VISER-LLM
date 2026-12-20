@@ -1,0 +1,16 @@
+/* Minimal stub for -fsyntax-only verification - see stddef.h for context. */
+#ifndef _STUB_CSTDIO
+#define _STUB_CSTDIO
+#include <stdio.h>
+
+namespace std {
+    using ::printf;
+    using ::fprintf;
+    using ::sprintf;
+    using ::snprintf;
+    using ::scanf;
+    using ::FILE;
+    using ::size_t;
+}
+
+#endif

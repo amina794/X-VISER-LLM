@@ -1,0 +1,311 @@
+import { useState, useEffect } from 'react';
+import api from '../services/api';
+
+const ACCENT = '#0ea5e9';
+const GREEN = '#16a34a';
+const AMBER = '#d97706';
+const RED = '#dc2626';
+const card = { background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 20, marginBottom: 16 };
+const h3 = { fontSize: 15, fontWeight: 700, color: '#0f172a', margin: '0 0 12px' };
+const note = { fontSize: 12, color: '#64748b', margin: '10px 0 0', lineHeight: 1.6 };
+const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, color: '#64748b', textTransform: 'uppercase', letterSpacing: 0.5, borderBottom: '2px solid #e2e8f0' };
+const td = { padding: '9px 10px', fontSize: 13, color: '#0f172a', borderBottom: '1px solid #f1f5f9', verticalAlign: 'top' };
+
+const num = (v, d = 3) => (v == null || isNaN(Number(v)) ? '-' : Number(v).toFixed(d));
+const pct = (v) => (v == null || isNaN(Number(v)) ? '-' : (Number(v) <= 1 ? Number(v) * 100 : Number(v)).toFixed(1) + '%');
+
+const TABS = [
+  ['detection', 'Detection'],
+  ['patches', 'Patch Validation'],
+  ['klee', 'Exploitability'],
+  ['benchmark', 'Benchmark'],
+  ['srs', 'Requirements'],
+];
+
+function Kpi({ label, value, sub }) {
+  return (
+    <div style={{ flex: '1 1 0', minWidth: 140, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '14px 16px' }}>
+      <div style={{ fontSize: 11, color: '#64748b', textTransform: 'uppercase', letterSpacing: 0.5 }}>{label}</div>
+      <div style={{ fontSize: 26, fontWeight: 700, color: '#0f172a', marginTop: 4 }}>{value}</div>
+      {sub && <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>{sub}</div>}
+    </div>
+  );
+}
+
+function StackBar({ items }) {
+  const total = items.reduce((s, i) => s + Number(i.value || 0), 0) || 1;
+  return (
+    <div>
+      <div style={{ display: 'flex', height: 14, borderRadius: 7, overflow: 'hidden', background: '#f1f5f9' }}>
+        {items.map((i, k) => (
+          <div key={k} title={i.label + ': ' + i.value} style={{ width: (100 * Number(i.value || 0) / total) + '%', background: i.color }} />
+        ))}
+      </div>
+      <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', marginTop: 10 }}>
+        {items.map((i, k) => (
+          <div key={k} style={{ fontSize: 12, color: '#475569', display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ width: 10, height: 10, borderRadius: 3, background: i.color, display: 'inline-block' }} />
+            {i.label}: <strong style={{ color: '#0f172a' }}>{i.value}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Pill({ children }) {
+  return <span style={{ display: 'inline-block', background: '#f1f5f9', color: '#334155', borderRadius: 999, padding: '2px 10px', fontSize: 12, margin: '2px 6px 2px 0' }}>{children}</span>;
+}
+
+function RocCurve({ roc, auc }) {
+  if (!roc || roc.length < 2) return null;
+  const pts = roc.map(p => (40 + Number(p.fpr) * 220).toFixed(1) + ',' + (250 - Number(p.tpr) * 220).toFixed(1)).join(' ');
+  return (
+    <svg width="300" height="290" viewBox="0 0 300 290" style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 10 }}>
+      <line x1="40" y1="250" x2="260" y2="250" stroke="#94a3b8" />
+      <line x1="40" y1="30" x2="40" y2="250" stroke="#94a3b8" />
+      <line x1="40" y1="250" x2="260" y2="30" stroke="#cbd5e1" strokeDasharray="4 4" />
+      <polyline points={pts} fill="none" stroke={ACCENT} strokeWidth="2.5" />
+      <text x="150" y="274" fontSize="11" fill="#64748b" textAnchor="middle">False positive rate</text>
+      <text x="12" y="140" fontSize="11" fill="#64748b" textAnchor="middle" transform="rotate(-90 12 140)">True positive rate</text>
+      <text x="255" y="235" fontSize="12" fill="#0f172a" textAnchor="end" fontWeight="600">{'AUC ' + num(auc)}</text>
+    </svg>
+  );
+}
+
+function Err({ data }) {
+  if (data && data.error) return <p style={{ color: '#b91c1c', fontSize: 13 }}>Could not load this section: {data.error}</p>;
+  return null;
+}
+
+const BENCH = [
+  ['Detection (Juliet)', 'X-VISER (this work)', 'F1', '0.703', 'This work', true],
+  ['Detection (Juliet)', 'ReVeal', 'F1', '0.729', 'Published study (arXiv 2512.10485)', false],
+  ['Detection (Juliet)', 'Devign model', 'F1', '0.701', 'Published study (arXiv 2512.10485)', false],
+  ['Detection (Juliet)', 'LineVul / VulBERTa', 'F1', '0.945 / 0.941', 'Published study (arXiv 2512.10485)', false],
+  ['Real-world code (Juliet-trained)', 'X-VISER on Devign', 'F1', '0.498', 'This work', true],
+  ['Real-world code (Juliet-trained)', 'ReVeal / Devign / LineVul / VulBERTa', 'F1', '0.570 / 0.389 / 0.540 / 0.593', 'Published study (arXiv 2512.10485)', false],
+  ['Patch repair', 'X-VISER', 'Compile rate', '98.4%', 'This work', true],
+  ['Patch repair', 'VulRepair / CRepair', 'Exact match', '44% / 52%', 'Published papers', false],
+];
+
+export default function EvaluationPage() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+  const [tab, setTab] = useState('detection');
+
+  useEffect(() => {
+    let alive = true;
+    api.getModule7Summary()
+      .then(d => { if (alive) setData(d); })
+      .catch(e => { if (alive) setError(e && e.message ? e.message : 'Failed to load evaluation data'); });
+    return () => { alive = false; };
+  }, []);
+
+  if (error) return <div style={card}><p style={{ color: '#b91c1c' }}>{error}</p></div>;
+  if (!data) return <div style={card}><p style={{ color: '#64748b' }}>Loading evaluation results...</p></div>;
+
+  const j = data.juliet || {};
+  const jf = data.juliet_full || {};
+  const c = jf.confusion || j.confusion || {};
+  const dv = data.devign || {};
+  const ab = data.ffipn_ablation || {};
+  const ps = data.patch_stats || {};
+  const kl = data.klee || {};
+  const srs = data.srs || [];
+  const vd = ps.verdicts || {};
+
+  return (
+    <div>
+      <div style={{ marginBottom: 16 }}>
+        <div style={{ fontSize: 22, fontWeight: 700, color: '#f8fafc' }}>Evaluation and Benchmarking</div>
+        <div style={{ fontSize: 13, color: '#94a3b8', marginTop: 4 }}>
+          SRS 1.7.7 (FE-1 to FE-5) | frozen detector, held-out evaluation | final detection is rule-based, model score is supporting evidence
+        </div>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 12, marginBottom: 16 }}>
+        <Kpi label="Detector AUC" value={num(j.auc_test)} sub={'scored subset, n = ' + j.n_test} />
+        <Kpi label="Detector F1" value={num(jf.f1 != null ? jf.f1 : j.f1)} sub={'full test split, n = ' + (jf.n || j.n_test)} />
+        <Kpi label="Patch compile rate" value={pct(ps.compile_rate)} sub={ps.records + ' patches'} />
+        <Kpi label="Trustworthy patches" value={vd['Trustworthy'] != null ? vd['Trustworthy'] : '-'} sub={'of ' + ps.records + ' validated'} />
+        <Kpi label="KLEE confirmed" value={kl.available ? (kl.status && kl.status['Exploitable'] != null ? kl.status['Exploitable'] : 0) + ' / ' + kl.total : '-'} sub="exploitable findings" />
+      </div>
+
+      <div style={{ display: 'flex', gap: 4, borderBottom: '1px solid #334155', marginBottom: 16, flexWrap: 'wrap' }}>
+        {TABS.map(([id, label]) => (
+          <button key={id} onClick={() => setTab(id)} style={{
+            background: 'transparent', border: 'none', cursor: 'pointer', padding: '10px 16px', fontSize: 14,
+            color: tab === id ? ACCENT : '#94a3b8', fontWeight: tab === id ? 700 : 500,
+            borderBottom: tab === id ? '2px solid ' + ACCENT : '2px solid transparent', marginBottom: -1,
+          }}>{label}</button>
+        ))}
+      </div>
+
+      {tab === 'detection' && (
+        <div>
+          <div style={card}>
+            <h3 style={h3}>FE-1 / FE-2: GraphGPS detector on Juliet</h3>
+            <Err data={j} />
+            <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'flex-start' }}>
+              <RocCurve roc={j.roc} auc={j.auc_test} />
+              <div style={{ flex: '1 1 320px' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 16 }}>
+                  <thead><tr><th style={th}>Metric</th><th style={th}>Full test split (n = {jf.n})</th><th style={th}>Scored subset (n = {j.n_test})</th></tr></thead>
+                  <tbody>
+                    <tr><td style={td}>AUC</td><td style={td}>n/a</td><td style={td}>{num(j.auc_test)}</td></tr>
+                    <tr><td style={td}>F1</td><td style={td}>{num(jf.f1)}</td><td style={td}>{num(j.f1)}</td></tr>
+                    <tr><td style={td}>Precision</td><td style={td}>{num(jf.precision)}</td><td style={td}>{num(j.precision)}</td></tr>
+                    <tr><td style={td}>Recall</td><td style={td}>{num(jf.recall)}</td><td style={td}>{num(j.recall)}</td></tr>
+                    <tr><td style={td}>Accuracy</td><td style={td}>{num(jf.accuracy)}</td><td style={td}>{num(j.accuracy)}</td></tr>
+                  </tbody>
+                </table>
+                <table style={{ borderCollapse: 'collapse' }}>
+                  <thead><tr><th style={th}>Confusion (full test split)</th><th style={th}>Pred. vulnerable</th><th style={th}>Pred. safe</th></tr></thead>
+                  <tbody>
+                    <tr><td style={td}>Vulnerable</td><td style={td}>TP {c.tp}</td><td style={td}>FN {c.fn}</td></tr>
+                    <tr><td style={td}>Safe</td><td style={td}>FP {c.fp}</td><td style={td}>TN {c.tn}</td></tr>
+                  </tbody>
+                </table>
+                <p style={note}>Full split: official held-out test set (threshold {j.threshold} chosen on validation, not on test). Scored subset: random sample of {j.n_test} test functions run through the live scoring pipeline; the ROC curve and AUC come from this subset (AUC is not stored for the full split).</p>
+              </div>
+            </div>
+          </div>
+          <div style={card}>
+            <h3 style={h3}>Generalisation to real-world code (Devign)</h3>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <Kpi label="AUC" value={num(dv.auc)} sub="Devign test, n = 198 (94 vuln, 104 safe)" />
+              <Kpi label="F1" value={num(dv.f1)} sub="threshold 0.56, no Devign training" />
+            </div>
+            <p style={note}>Close to chance level: the Juliet-trained model does not transfer to real-world code.</p>
+          </div>
+        </div>
+      )}
+
+      {tab === 'patches' && (
+        <div>
+          <div style={card}>
+            <h3 style={h3}>FE-4: Patch verdicts ({ps.records} patches)</h3>
+            <Err data={ps} />
+            <StackBar items={[
+              { label: 'Trustworthy', value: vd['Trustworthy'] || 0, color: GREEN },
+              { label: 'Needs Review', value: vd['Needs Review'] || 0, color: AMBER },
+              { label: 'Reject', value: vd['Reject'] || 0, color: RED },
+            ]} />
+            {ps.dimensions && (
+              <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 18 }}>
+                <thead><tr><th style={th}>Validation dimension</th><th style={th}>Outcome counts</th></tr></thead>
+                <tbody>
+                  {Object.entries(ps.dimensions).map(([k, v]) => (
+                    <tr key={k}>
+                      <td style={{ ...td, textTransform: 'capitalize', whiteSpace: 'nowrap' }}>{k}</td>
+                      <td style={td}>
+                        {v !== null && typeof v === 'object'
+                          ? Object.entries(v).map(([a, b]) => <Pill key={a}>{a}: <strong>{String(b)}</strong></Pill>)
+                          : String(v)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+          <div style={card}>
+            <h3 style={h3}>FFIPN ablation ({ab.n} labelled patches: {ab.good} good, {ab.bad} bad)</h3>
+            <Err data={ab} />
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead><tr><th style={th}>Model</th><th style={th}>Accuracy</th><th style={th}>Precision</th><th style={th}>Recall</th><th style={th}>F1</th><th style={th}>AUC</th></tr></thead>
+              <tbody>
+                {(ab.results || []).map((r, i) => {
+                  const full = String(r.model).indexOf('all 14') >= 0;
+                  const st = full ? { ...td, fontWeight: 700, background: '#f0f9ff' } : td;
+                  return (
+                    <tr key={i}>
+                      <td style={st}>{r.model}</td><td style={st}>{num(r.acc)}</td><td style={st}>{num(r.precision)}</td>
+                      <td style={st}>{num(r.recall)}</td><td style={st}>{num(r.f1)}</td><td style={st}>{num(r.auc)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            <p style={note}>Labels are rubric-based, so the comparison is indicative.</p>
+          </div>
+        </div>
+      )}
+
+      {tab === 'klee' && (
+        <div style={card}>
+          <h3 style={h3}>FE-3: Exploitability confirmation (KLEE)</h3>
+          <Err data={kl} />
+          {kl.available ? (
+            <div>
+              <StackBar items={[
+                { label: 'Exploitable', value: (kl.status || {})['Exploitable'] || 0, color: RED },
+                { label: 'Potential', value: (kl.status || {})['Potential'] || 0, color: AMBER },
+                { label: 'Non-Exploitable', value: (kl.status || {})['Non-Exploitable'] || 0, color: GREEN },
+              ]} />
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 18 }}>
+                <Kpi label="Findings validated" value={kl.total} sub={kl.scans + ' scans'} />
+                <Kpi label="Exploit confirmation" value={kl.exploit_confirmation_rate + '%'} />
+                <Kpi label="False-positive reduction" value={kl.false_positive_reduction + '%'} />
+              </div>
+              <p style={note}>Small sample (n = {kl.total}); results are indicative.</p>
+            </div>
+          ) : <p style={note}>KLEE results not available.</p>}
+        </div>
+      )}
+
+      {tab === 'benchmark' && (
+        <div style={card}>
+          <h3 style={h3}>FE-5: Comparison with published work</h3>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead><tr><th style={th}>Task</th><th style={th}>System</th><th style={th}>Metric</th><th style={th}>Value</th><th style={th}>Source</th></tr></thead>
+            <tbody>
+              {BENCH.map((r, i) => {
+                const st = r[5] ? { ...td, fontWeight: 700, background: '#f0f9ff' } : td;
+                return (
+                  <tr key={i}><td style={st}>{r[0]}</td><td style={st}>{r[1]}</td><td style={st}>{r[2]}</td><td style={st}>{r[3]}</td><td style={st}>{r[4]}</td></tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <p style={note}>
+            Indirect comparison: datasets, splits and metrics differ between studies. X-VISER contributes an end-to-end pipeline
+            (detection, symbolic verification, patch generation, multi-dimension validation, reporting), not state-of-the-art accuracy.
+            References and details are in the report.
+          </p>
+        </div>
+      )}
+
+      {tab === 'srs' && (
+        <div style={card}>
+          <h3 style={h3}>SRS 1.7.7 requirement coverage</h3>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead><tr><th style={th}>ID</th><th style={th}>Requirement</th><th style={th}>Status</th><th style={th}>Evidence</th></tr></thead>
+            <tbody>
+              {srs.map((r, i) => (
+                <tr key={i}>
+                  <td style={{ ...td, whiteSpace: 'nowrap', fontWeight: 600 }}>{r.id}</td>
+                  <td style={td}>{r.title}</td>
+                  <td style={td}>
+                    <span style={{ background: r.status === 'Done' ? '#dcfce7' : '#e0f2fe', color: r.status === 'Done' ? '#166534' : '#075985', borderRadius: 999, padding: '2px 10px', fontSize: 12, whiteSpace: 'nowrap' }}>{r.status}</span>
+                  </td>
+                  <td style={td}>{r.evidence}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div style={{ ...card, background: '#f8fafc' }}>
+        <h3 style={{ ...h3, marginBottom: 8 }}>Limitations</h3>
+        <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: '#475569', lineHeight: 1.8 }}>
+          <li>Detector precision is about 0.57 at recall 0.91 (full test split), and it does not generalise to real-world code (Devign AUC {num(dv.auc)}); final detection is therefore rule-based.</li>
+          <li>The patch safety check for newly introduced vulnerabilities is conservative and flags many patches.</li>
+          <li>KLEE validation and FFIPN labels cover small samples; results are indicative.</li>
+        </ul>
+      </div>
+    </div>
+  );
+}

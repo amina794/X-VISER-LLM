@@ -1,0 +1,2578 @@
+﻿=== BACKEND FILES ===
+\backend\apply_fixes.py [1914]
+\backend\config.py [726]
+\backend\main.py [2493]
+\backend\make_blind.py [567]
+\backend\make_claude_labels.py [667]
+\backend\make_ffipn_corpus.py [5709]
+\backend\make_label_page.py [5464]
+\backend\persist.py [3385]
+\backend\revalidate_all.py [2639]
+\backend\run_ffipn_batch.py [4798]
+\backend\train_ffipn_real.py [7202]
+\backend\auth\models.py [1701]
+\backend\auth\routes.py [6483]
+\backend\auth\utils.py [1961]
+\backend\auth\__init__.py [0]
+\backend\module1\models.py [1091]
+\backend\module1\routes.py [4929]
+\backend\module1\service.py [4412]
+\backend\module1\__init__.py [0]
+\backend\module2\apply_root.py [1871]
+\backend\module2\apply_root2.py [1994]
+\backend\module2\apply_rules.py [2133]
+\backend\module2\apply_step5.py [2689]
+\backend\module2\apply_step6.py [2524]
+\backend\module2\check_scorer.py [2528]
+\backend\module2\detector.py [10892]
+\backend\module2\eval_split.py [1944]
+\backend\module2\extra_rules.py [6623]
+\backend\module2\feature_extraction.py [19650]
+\backend\module2\graph_builder.py [6500]
+\backend\module2\graph_transformer.py [9507]
+\backend\module2\make_stubs.py [6304]
+\backend\module2\model_scorer.py [9493]
+\backend\module2\parity_test.py [3314]
+\backend\module2\routes.py [5895]
+\backend\module2\threshold_report.py [1973]
+\backend\module2\try_detector.py [1722]
+\backend\module2\try_rules.py [3444]
+\backend\module2\__init__.py [0]
+\backend\module2_backup\detector.py [896]
+\backend\module2_backup\models.py [12827]
+\backend\module2_backup\routes.py [3496]
+\backend\module2_backup\service.py [5105]
+\backend\module2_backup\trainer.py [5460]
+\backend\module2_backup\__init__.py [37]
+\backend\module3\classifier.py [1432]
+\backend\module3\harness_generator.py [12978]
+\backend\module3\klee_runner.py [7164]
+\backend\module3\models.py [1109]
+\backend\module3\output_parser.py [6897]
+\backend\module3\routes.py [3402]
+\backend\module3\service.py [3844]
+\backend\module3\__init__.py [0]
+\backend\module3\module5\dependency_checker.py [6961]
+\backend\module3\module5\ffipn_model.py [4705]
+\backend\module3\module5\fuzz_checker.py [10339]
+\backend\module3\module5\models.py [1409]
+\backend\module3\module5\routes.py [3608]
+\backend\module3\module5\semantic_checker.py [4796]
+\backend\module3\module5\service.py [12956]
+\backend\module3\module5\train_ffipn.py [7116]
+\backend\module3\module5\__init__.py [96]
+\backend\module4\confidence.py [21286]
+\backend\module4\context_extractor.py [10363]
+\backend\module4\diff_utils.py [2330]
+\backend\module4\dynamic_verifier.py [3902]
+\backend\module4\empirical_verifier.py [13496]
+\backend\module4\llm_client.py [3519]
+\backend\module4\models.py [1715]
+\backend\module4\prompt_builder.py [8152]
+\backend\module4\routes.py [7478]
+\backend\module4\secure_templates.py [7792]
+\backend\module4\service.py [18733]
+\backend\module4\__init__.py [0]
+\backend\module5\dependency_checker.py [6961]
+\backend\module5\ffipn_model.py [7541]
+\backend\module5\fuzz_checker.py [12621]
+\backend\module5\label_training_log.py [3306]
+\backend\module5\models.py [2148]
+\backend\module5\routes.py [5920]
+\backend\module5\semantic_checker.py [5891]
+\backend\module5\service.py [23168]
+\backend\module5\train_ffipn.py [10898]
+\backend\module5\__init__.py [96]
+\backend\module5\backup_before_upgrade\ffipn_model.py [7541]
+\backend\module5\backup_before_upgrade\models.py [1409]
+\backend\module5\backup_before_upgrade\routes.py [3608]
+\backend\module5\backup_before_upgrade\semantic_checker.py [4796]
+\backend\module5\backup_before_upgrade\service.py [13814]
+\backend\module5\backup_before_upgrade\train_ffipn.py [7116]
+\backend\module6\routes.py [1018]
+\backend\module6\service.py [4215]
+\backend\module6\__init__.py [183]
+\backend\module7\routes.py [629]
+\backend\module7\service.py [6820]
+\backend\module7\__init__.py [2]
+\backend\module7_evaluation\scripts\fe3_count.py [2062]
+\backend\module7_evaluation\scripts\fe_stats.py [1974]
+\backend\module7_evaluation\scripts\make_charts.py [4361]
+\backend\module7_evaluation\scripts\spotcheck.py [1461]
+\backend\module7_evaluation\scripts\spotcheck_compare.py [1086]
+\backend\tests\test_basic.py [1338]
+\backend\tests\test_module7.py [724]
+=== FRONTEND FILES ===
+\frontend\src\App.jsx [1287]
+\frontend\src\index.js [494]
+\frontend\src\index.js.bak_before_fonts [336]
+\frontend\src\context\AuthContext.jsx [1501]
+\frontend\src\context\ScanContext.jsx [2404]
+\frontend\src\pages\AppShell.jsx [8956]
+\frontend\src\pages\AppShell.jsx.bak_before_compact [8515]
+\frontend\src\pages\AppShell.jsx.bak_before_fonts [8654]
+\frontend\src\pages\AppShell.jsx.bak_before_settings [8388]
+\frontend\src\pages\Dashboard.jsx [39661]
+\frontend\src\pages\Dashboard.jsx.bak_before_detection [40046]
+\frontend\src\pages\Dashboard.jsx.bak_before_filtered [40147]
+\frontend\src\pages\Dashboard.jsx.bak_before_fonts [40235]
+\frontend\src\pages\Dashboard.jsx.bak_before_newscan [39954]
+\frontend\src\pages\Dashboard.jsx.bak_before_settings [39494]
+\frontend\src\pages\Dashboard.jsx.bak_before_shell [51628]
+\frontend\src\pages\DashboardHome.jsx [21681]
+\frontend\src\pages\DashboardHome.jsx.bak_before_btn [15668]
+\frontend\src\pages\DashboardHome.jsx.bak_before_compact [15236]
+\frontend\src\pages\DashboardHome.jsx.bak_before_v2 [15444]
+\frontend\src\pages\DetectionResults.jsx [12431]
+\frontend\src\pages\EvaluationPage.jsx [23898]
+\frontend\src\pages\EvaluationPage.jsx.bak_before_clean [23246]
+\frontend\src\pages\EvaluationPage.jsx.bak_before_labels [23377]
+\frontend\src\pages\EvaluationPage.jsx.bak_before_v1 [16967]
+\frontend\src\pages\Login.jsx [13711]
+\frontend\src\pages\Login.jsx.bak_before_fonts [14111]
+\frontend\src\pages\NewDetectionResults.jsx [18557]
+\frontend\src\pages\NewDetectionResults.jsx.bak_before_select [18617]
+\frontend\src\pages\NewFilteredView.jsx [8919]
+\frontend\src\pages\NewScanPage.jsx [12934]
+\frontend\src\pages\NewScanPage.jsx.bak_before_v2 [9284]
+\frontend\src\pages\PatchGenerationPage.jsx [28805]
+\frontend\src\pages\PatchGenerationPage.jsx.bak_before_fonts [28809]
+\frontend\src\pages\PatchGenerationPage.jsx.bak_before_labels [28816]
+\frontend\src\pages\PatchGenerationPage.jsx.bak_before_select [26303]
+\frontend\src\pages\PatchGenerationPage.jsx.bak_before_v2 [18168]
+\frontend\src\pages\PatchValidationPage.jsx [35061]
+\frontend\src\pages\PatchValidationPage.jsx.bak_before_fb [30068]
+\frontend\src\pages\PatchValidationPage.jsx.bak_before_labels [35728]
+\frontend\src\pages\PatchValidationPage.jsx.bak_before_v2 [27255]
+\frontend\src\pages\PatchValidationPage.jsx.bak_before_v3 [31903]
+\frontend\src\pages\Register.jsx [15579]
+\frontend\src\pages\Register.jsx.bak_before_fonts [16023]
+\frontend\src\pages\Register.jsx.bak_before_ph2 [15699]
+\frontend\src\pages\ReportsPage.jsx [28686]
+\frontend\src\pages\ReportsPage.jsx.bak_before_labels [28746]
+\frontend\src\pages\ReportsPage.jsx.bak_before_printfix [28591]
+\frontend\src\pages\ReportsPage.jsx.bak_before_v2 [27847]
+\frontend\src\pages\ReportsPage.jsx.bak_before_v3 [28014]
+\frontend\src\pages\ScanPage.jsx [5498]
+\frontend\src\pages\ScanSelect.jsx [5062]
+\frontend\src\pages\SettingsPage.jsx [9874]
+\frontend\src\pages\SettingsPage.jsx.bak_before_header [7659]
+\frontend\src\pages\ValidationPage.jsx [24007]
+\frontend\src\pages\ValidationPage.jsx.bak_before_fix1 [23778]
+\frontend\src\pages\ValidationPage.jsx.bak_before_labels [24017]
+\frontend\src\pages\ValidationPage.jsx.bak_before_select [24209]
+\frontend\src\pages\ValidationPage.jsx.bak_before_v2 [16400]
+\frontend\src\services\api.js [8747]
+\frontend\src\services\api.js.bak_before_settings [7944]
+=== ENDPOINTS ===
+\backend\main.py:57: @app.get("/api/health")
+\backend\main.py:69: @app.get("/")
+\backend\auth\routes.py:38: @router.post("/register", status_code=status.HTTP_201_CREATED)
+\backend\auth\routes.py:67: @router.post("/login", response_model=TokenResponse)
+\backend\auth\routes.py:105: @router.get("/me", response_model=UserResponse)
+\backend\auth\routes.py:150: @router.put("/profile")
+\backend\auth\routes.py:164: @router.post("/change-password")
+\backend\auth\routes.py:176: @router.post("/delete-account")
+\backend\module1\routes.py:31: @router.post("/upload-and-analyze", response_model=ScanResponse)
+\backend\module1\routes.py:115: @router.get("/scans", response_model=ScanListResponse)
+\backend\module1\routes.py:128: @router.get("/scans/{scan_id}", response_model=ScanResponse)
+\backend\module1\routes.py:144: @router.get("/health")
+\backend\module2\routes.py:21: @router.post("/detect")
+\backend\module2\routes.py:125: @router.get("/scans")
+\backend\module2\routes.py:132: @router.get("/scans/{scan_id}")
+\backend\module2\routes.py:139: @router.get("/stats")
+\backend\module2_backup\routes.py:30: @router.post("/detect")
+\backend\module2_backup\routes.py:92: @router.get("/scans")
+\backend\module2_backup\routes.py:99: @router.get("/scans/{scan_id}")
+\backend\module3\routes.py:41: @router.post("/validate/{scan_id}/{vulnerability_index}")
+\backend\module3\routes.py:71: @router.post("/validate-all/{scan_id}")
+\backend\module3\routes.py:90: @router.get("/results/{scan_id}")
+\backend\module3\module5\routes.py:42: @router.post("/validate/{scan_id}/{vulnerability_index}/{patch_id}")
+\backend\module3\module5\routes.py:71: @router.get("/result/{scan_id}/{vulnerability_index}/{patch_id}")
+\backend\module3\module5\routes.py:80: @router.get("/results/{scan_id}")
+\backend\module3\module5\routes.py:85: @router.get("/health")
+\backend\module4\routes.py:71: @router.post("/generate/{scan_id}/{vulnerability_index}")
+\backend\module4\routes.py:103: @router.post("/regenerate/{scan_id}/{vulnerability_index}")
+\backend\module4\routes.py:134: @router.post("/patches/{scan_id}/{vulnerability_index}/{patch_id}/accept")
+\backend\module4\routes.py:146: @router.post("/patches/{scan_id}/{vulnerability_index}/{patch_id}/reject")
+\backend\module4\routes.py:158: @router.get("/patches/{scan_id}")
+\backend\module4\routes.py:167: @router.get("/health")
+\backend\module5\routes.py:53: @router.post("/validate/{scan_id}/{vulnerability_index}/{patch_id}")
+\backend\module5\routes.py:85: @router.get("/result/{scan_id}/{vulnerability_index}/{patch_id}")
+\backend\module5\routes.py:94: @router.get("/results/{scan_id}")
+\backend\module5\routes.py:99: @router.post("/label/{scan_id}/{vulnerability_index}/{patch_id}")
+\backend\module5\routes.py:123: @router.post("/reload-model")
+\backend\module5\routes.py:136: @router.get("/health")
+\backend\module5\backup_before_upgrade\routes.py:42: @router.post("/validate/{scan_id}/{vulnerability_index}/{patch_id}")
+\backend\module5\backup_before_upgrade\routes.py:71: @router.get("/result/{scan_id}/{vulnerability_index}/{patch_id}")
+\backend\module5\backup_before_upgrade\routes.py:80: @router.get("/results/{scan_id}")
+\backend\module5\backup_before_upgrade\routes.py:85: @router.get("/health")
+\backend\module6\routes.py:17: @router.get("/report/{scan_id}")
+\backend\module7\routes.py:17: @router.get("/summary")
+=== SCAN-RELATED LINES ===
+\backend\apply_fixes.py:39: "[str(bin_path)], capture_output=True, text=True, timeout=timeout_seconds, stdin=subprocess.DEVNULL)"),
+\backend\make_blind.py:6: keep = ["scan_id", "patch_id", "kind", "vuln_type", "vuln_line", "vuln_code",
+\backend\make_claude_labels.py:11: k = f"{r['scan_id']}:{r['patch_id']}"
+\backend\make_ffipn_corpus.py:4: import subprocess
+\backend\make_ffipn_corpus.py:243: r = subprocess.run([cc, "-fsyntax-only", "-w", str(OUT / m["file"])], capture_output=True, text=True)
+\backend\make_label_page.py:18: "key": r["scan_id"] + ":" + r["patch_id"],
+\backend\persist.py:95: threading.Thread(target=_loop, daemon=True, name="xviser-autosave").start()
+\backend\revalidate_all.py:40: done = {d["scan_id"] + ":" + d["patch_id"] for d in read_jsonl(DST)}
+\backend\revalidate_all.py:41: todo = [x for x in rows if x["scan_id"] + ":" + x["patch_id"] not in done]
+\backend\revalidate_all.py:51: f"{a.base}/api/module5/validate/{x['scan_id']}/{x['vuln_index']}/{x['patch_id']}",
+\backend\run_ffipn_batch.py:60: if "scan_id" not in scan:
+\backend\run_ffipn_batch.py:63: scan_id = scan["scan_id"]
+\backend\run_ffipn_batch.py:70: print(f"   scan {scan_id}: {len(vulns)} findings, patching #0 {v.get('vulnerability_type')} line {v.get('line')}")
+\backend\run_ffipn_batch.py:72: r = requests.post(f"{a.base}/api/module4/generate/{scan_id}/{idx}", headers=hdr,
+\backend\run_ffipn_batch.py:80: r = requests.post(f"{a.base}/api/module5/validate/{scan_id}/{idx}/{c['patch_id']}",
+\backend\run_ffipn_batch.py:86: "scan_id": scan_id, "vuln_index": idx,
+\backend\train_ffipn_real.py:32: lab = labels.get(r["scan_id"] + ":" + r["patch_id"])
+\backend\module1\models.py:12: class StageResult(BaseModel):
+\backend\module1\models.py:13: """Stage execution result"""
+\backend\module1\models.py:14: status: str = "pending"  # pending, running, success, error
+\backend\module1\models.py:20: stages: Dict[str, StageResult] = {}
+\backend\module1\models.py:25: scan_id: str
+\backend\module1\models.py:28: status: str
+\backend\module1\models.py:31: stages: Optional[Dict[str, Any]] = None
+\backend\module1\routes.py:60: scan_id = f"SCAN-{datetime.now().strftime('%Y')}-{str(uuid.uuid4())[:3].upper()}"
+\backend\module1\routes.py:64: file_path = UPLOAD_DIR / f"{scan_id}_{file.filename}"
+\backend\module1\routes.py:91: "scan_id": scan_id,
+\backend\module1\routes.py:97: "stages": result.get("stages", {}),
+\backend\module1\routes.py:101: SCANS[scan_id] = scan_result
+\backend\module1\routes.py:128: @router.get("/scans/{scan_id}", response_model=ScanResponse)
+\backend\module1\routes.py:130: scan_id: str,
+\backend\module1\routes.py:136: if scan_id not in SCANS:
+\backend\module1\routes.py:139: detail=f"Scan '{scan_id}' not found"
+\backend\module1\routes.py:142: return SCANS[scan_id]
+\backend\module1\routes.py:152: "stages": ["AST Generation", "PDG Construction", "Feature Extraction", "Graph Optimization", "Context Preservation"],
+\backend\module1\service.py:37: "stages": {},
+\backend\module1\service.py:44: # Stage 1: AST Generation (always run)
+\backend\module1\service.py:48: result["stages"]["ast"] = {
+\backend\module1\service.py:62: result["stages"]["ast"] = {"status": "error", "error": str(e)}
+\backend\module1\service.py:65: # Stage 2: PDG Construction (standard + deep)
+\backend\module1\service.py:73: result["stages"]["pdg"] = {
+\backend\module1\service.py:83: result["stages"]["pdg"] = {"status": "error", "error": str(e)}
+\backend\module1\service.py:85: # Stage 3: Feature Extraction (deep mode)
+\backend\module1\service.py:94: result["stages"]["features"] = {
+\backend\module1\service.py:102: result["stages"]["features"] = {"status": "error", "error": str(e)}
+\backend\module2\apply_root.py:25: ('        return BuildResult(True, pdg=pdg, n_nodes=n, n_errors=n_err, stage="ok", prefix_lines=plines)',
+\backend\module2\apply_root.py:30: '        return BuildResult(True, pdg=pdg, n_nodes=n, n_errors=n_err, stage="ok", prefix_lines=plines)'),
+\backend\module2\apply_step5.py:51: "            raise ScoringError(f\"{res.stage}: {res.error}\")\n"
+\backend\module2\apply_step6.py:47: "                print(f\"[feature_extraction] SKIP {record.get('function_name')} ({res.stage}: {res.error})\")\n"
+\backend\module2\apply_step6.py:49: "                fail_stages[res.stage] = fail_stages.get(res.stage, 0) + 1\n"
+\backend\module2\apply_step6.py:57: t = t.replace(old, "    skipped = 0\n    fail_stages = {}\n    for i in range(start_idx, len(jsonl_records)):")
+\backend\module2\apply_step6.py:61: t = t.replace(old, 'f"({len(data_list)} built, {skipped} skipped {fail_stages})")')
+\backend\module2\feature_extraction.py:345: in memory with no way to resume, losing all progress on
+\backend\module2\feature_extraction.py:378: fail_stages = {}
+\backend\module2\feature_extraction.py:388: print(f"[feature_extraction] SKIP {record.get('function_name')} ({res.stage}: {res.error})")
+\backend\module2\feature_extraction.py:390: fail_stages[res.stage] = fail_stages.get(res.stage, 0) + 1
+\backend\module2\feature_extraction.py:406: f"({len(data_list)} built, {skipped} skipped {fail_stages})")
+\backend\module2\graph_builder.py:12: 4. any problem -> BuildResult(ok=False, stage=..., error=...), never a half graph
+\backend\module2\graph_builder.py:43: stage: str = ""         # ok | empty_input | parse | pdg | no_function | empty_graph | too_big
+\backend\module2\graph_builder.py:115: return BuildResult(False, stage="empty_input", error="empty source")
+\backend\module2\graph_builder.py:120: return BuildResult(False, stage="parse", error=f"libclang/PDGBuilder unavailable: {e}")
+\backend\module2\graph_builder.py:132: return BuildResult(False, stage="parse", error=str(e), prefix_lines=plines)
+\backend\module2\graph_builder.py:137: return BuildResult(False, n_errors=n_err, stage="no_function",
+\backend\module2\graph_builder.py:142: return BuildResult(False, n_errors=n_err, stage="pdg", error=str(e), prefix_lines=plines)
+\backend\module2\graph_builder.py:146: return BuildResult(False, n_errors=n_err, stage="empty_graph",
+\backend\module2\graph_builder.py:149: return BuildResult(False, n_nodes=n, n_errors=n_err, stage="too_big",
+\backend\module2\graph_builder.py:155: return BuildResult(True, pdg=pdg, n_nodes=n, n_errors=n_err, stage="ok", prefix_lines=plines)
+\backend\module2\model_scorer.py:132: raise ScoringError(f"{res.stage}: {res.error}")
+\backend\module2\parity_test.py:77: diffs.append((r["function_name"], f"old={old.stage}", f"new={new.stage}",
+\backend\module2\routes.py:43: scan_id = f"SCAN-{datetime.now().strftime('%Y%m%d')}-{str(uuid.uuid4())[:6].upper()}"
+\backend\module2\routes.py:45: file_path = UPLOAD_DIR / f"{scan_id}_{file.filename}"
+\backend\module2\routes.py:64: "scan_id": scan_id,
+\backend\module2\routes.py:91: code, v, scan_id, file_name=file.filename
+\backend\module2\routes.py:103: SCANS[scan_id] = result
+\backend\module2\routes.py:132: @router.get("/scans/{scan_id}")
+\backend\module2\routes.py:133: async def get_scan(scan_id: str, current_user: dict = Depends(get_current_user)):
+\backend\module2\routes.py:135: if scan_id not in SCANS:
+\backend\module2\routes.py:136: raise HTTPException(status_code=404, detail=f"Scan '{scan_id}' not found")
+\backend\module2\routes.py:137: return SCANS[scan_id]
+\backend\module2_backup\detector.py:14: "scan_id": f"DET-{file_path.split('/')[-1]}",
+\backend\module2_backup\routes.py:46: scan_id = f"SCAN-{datetime.now().strftime('%Y')}-{str(uuid.uuid4())[:3].upper()}"
+\backend\module2_backup\routes.py:49: file_path = UPLOAD_DIR / f"{scan_id}_{file.filename}"
+\backend\module2_backup\routes.py:70: "scan_id": scan_id,
+\backend\module2_backup\routes.py:81: SCANS[scan_id] = scan_result
+\backend\module2_backup\routes.py:99: @router.get("/scans/{scan_id}")
+\backend\module2_backup\routes.py:100: async def get_scan(scan_id: str, current_user: dict = Depends(get_current_user)):
+\backend\module2_backup\routes.py:102: if scan_id not in SCANS:
+\backend\module2_backup\routes.py:103: raise HTTPException(status_code=404, detail=f"Scan '{scan_id}' not found")
+\backend\module2_backup\routes.py:104: return SCANS[scan_id]
+\backend\module3\classifier.py:16: status = "Potential" if confidence_score >= 0.6 else "Non-Exploitable"
+\backend\module3\klee_runner.py:9: import subprocess
+\backend\module3\klee_runner.py:31: result = subprocess.run(
+\backend\module3\klee_runner.py:35: except subprocess.TimeoutExpired:
+\backend\module3\klee_runner.py:156: "COMPILE_STATUS=$?; "
+\backend\module3\models.py:23: scan_id: str
+\backend\module3\models.py:31: exploitability_status: str          # "Exploitable" | "Potential" | "Non-Exploitable"
+\backend\module3\routes.py:17: VALIDATION_RESULTS = PersistentDict("validation_results")   # scan_id -> list[result dict]
+\backend\module3\routes.py:20: def _get_scan_and_source(scan_id: str):
+\backend\module3\routes.py:25: if scan_id not in SCANS:
+\backend\module3\routes.py:26: raise HTTPException(status_code=404, detail=f"Scan '{scan_id}' not found")
+\backend\module3\routes.py:28: scan = SCANS[scan_id]
+\backend\module3\routes.py:29: file_path = UPLOAD_DIR / f"{scan_id}_{scan['file_name']}"
+\backend\module3\routes.py:41: @router.post("/validate/{scan_id}/{vulnerability_index}")
+\backend\module3\routes.py:43: scan_id: str,
+\backend\module3\routes.py:51: scan, source_code = _get_scan_and_source(scan_id)
+\backend\module3\routes.py:59: source_code, vuln, scan_id, file_name=scan.get("file_name", "")
+\backend\module3\routes.py:62: VALIDATION_RESULTS.setdefault(scan_id, [])
+\backend\module3\routes.py:63: VALIDATION_RESULTS[scan_id] = [
+\backend\module3\routes.py:64: r for r in VALIDATION_RESULTS[scan_id] if r["file_line"] != vuln.get("line")
+\backend\module3\routes.py:66: VALIDATION_RESULTS[scan_id].append(result)
+\backend\module3\routes.py:71: @router.post("/validate-all/{scan_id}")
+\backend\module3\routes.py:72: async def validate_all(scan_id: str, limit: int = 5, current_user: dict = Depends(get_current_user)):
+\backend\module3\routes.py:76: scan, source_code = _get_scan_and_source(scan_id)
+\backend\module3\routes.py:82: source_code, vuln, scan_id, file_name=scan.get("file_name", "")
+\backend\module3\routes.py:86: VALIDATION_RESULTS[scan_id] = results
+\backend\module3\routes.py:87: return {"scan_id": scan_id, "total_validated": len(results), "results": results}
+\backend\module3\routes.py:90: @router.get("/results/{scan_id}")
+\backend\module3\routes.py:91: async def get_results(scan_id: str, current_user: dict = Depends(get_current_user)):
+\backend\module3\routes.py:93: if scan_id not in VALIDATION_RESULTS:
+\backend\module3\routes.py:95: return {"scan_id": scan_id, "results": VALIDATION_RESULTS[scan_id]}
+\backend\module3\service.py:16: def validate_vulnerability(self, source_code: str, vuln: dict, scan_id: str, file_name: str = "") -> dict:
+\backend\module3\service.py:21: vuln_id = f"VUL-{scan_id}-L{vuln.get('line')}"
+\backend\module3\service.py:34: workspace_name = f"{scan_id}_L{vuln.get('line')}"
+\backend\module3\module5\fuzz_checker.py:27: import subprocess
+\backend\module3\module5\fuzz_checker.py:182: compiled = subprocess.run(compile_args, capture_output=True, text=True, timeout=15)
+\backend\module3\module5\fuzz_checker.py:192: compiled = subprocess.run(compile_args, capture_output=True, text=True, timeout=15)
+\backend\module3\module5\fuzz_checker.py:200: run_result = subprocess.run([str(bin_path)], capture_output=True, text=True, timeout=timeout_seconds)
+\backend\module3\module5\fuzz_checker.py:201: except subprocess.TimeoutExpired:
+\backend\module3\module5\models.py:14: status: str                    # short label e.g. "Compiled cleanly" / "Still vulnerable"
+\backend\module3\module5\models.py:20: scan_id: str
+\backend\module3\module5\routes.py:23: def _get_scan_vuln_and_source(scan_id: str, vulnerability_index: int):
+\backend\module3\module5\routes.py:26: if scan_id not in SCANS:
+\backend\module3\module5\routes.py:27: raise HTTPException(status_code=404, detail=f"Scan '{scan_id}' not found")
+\backend\module3\module5\routes.py:29: scan = SCANS[scan_id]
+\backend\module3\module5\routes.py:34: file_path = UPLOAD_DIR / f"{scan_id}_{scan['file_name']}"
+\backend\module3\module5\routes.py:42: @router.post("/validate/{scan_id}/{vulnerability_index}/{patch_id}")
+\backend\module3\module5\routes.py:44: scan_id: str,
+\backend\module3\module5\routes.py:57: _, vuln, source_code, file_path = _get_scan_vuln_and_source(scan_id, vulnerability_index)
+\backend\module3\module5\routes.py:62: scan_id, vulnerability_index, patch_id, vuln, source_code,
+\backend\module3\module5\routes.py:71: @router.get("/result/{scan_id}/{vulnerability_index}/{patch_id}")
+\backend\module3\module5\routes.py:72: async def get_result(scan_id: str, vulnerability_index: int, patch_id: str,
+\backend\module3\module5\routes.py:74: result = module5_service.get_result(scan_id, vulnerability_index, patch_id)
+\backend\module3\module5\routes.py:80: @router.get("/results/{scan_id}")
+\backend\module3\module5\routes.py:81: async def get_all_results(scan_id: str, current_user: dict = Depends(get_current_user)):
+\backend\module3\module5\routes.py:82: return {"scan_id": scan_id, "results": module5_service.get_all_for_scan(scan_id)}
+\backend\module3\module5\service.py:54: # scan_id -> vulnerability_index -> patch_id -> result dict
+\backend\module3\module5\service.py:57: def _get_candidate(self, scan_id: str, vulnerability_index: int, patch_id: str) -> Dict:
+\backend\module3\module5\service.py:58: candidates = module4_service.PATCHES.get(scan_id, {}).get(vulnerability_index)
+\backend\module3\module5\service.py:60: raise KeyError(f"No patches found for scan '{scan_id}' vuln #{vulnerability_index}. Generate patches first.")
+\backend\module3\module5\service.py:109: status = result.get("status")
+\backend\module3\module5\service.py:152: status = "Hung/timeout" if r["hung"] else ("Crashed" if r["crashed"] else "Stable")
+\backend\module3\module5\service.py:155: def validate_patch(self, scan_id: str, vulnerability_index: int, patch_id: str,
+\backend\module3\module5\service.py:158: candidate = self._get_candidate(scan_id, vulnerability_index, patch_id)
+\backend\module3\module5\service.py:211: "scan_id": scan_id,
+\backend\module3\module5\service.py:223: self.RESULTS.setdefault(scan_id, {}).setdefault(vulnerability_index, {})[patch_id] = result
+\backend\module3\module5\service.py:234: "scan_id": result["scan_id"], "vulnerability_index": result["vulnerability_index"],
+\backend\module3\module5\service.py:245: def get_result(self, scan_id: str, vulnerability_index: int, patch_id: str) -> Optional[Dict]:
+\backend\module3\module5\service.py:246: return self.RESULTS.get(scan_id, {}).get(vulnerability_index, {}).get(patch_id)
+\backend\module3\module5\service.py:248: def get_all_for_scan(self, scan_id: str) -> Dict:
+\backend\module3\module5\service.py:249: return self.RESULTS.get(scan_id, {})
+\backend\module4\confidence.py:271: status = dynamic_result.get("status")
+\backend\module4\confidence.py:273: if status == "Exploitable":
+\backend\module4\confidence.py:282: elif status == "requested_no_evidence":
+\backend\module4\empirical_verifier.py:21: import subprocess
+\backend\module4\empirical_verifier.py:104: return subprocess.run(args, capture_output=True, text=True, timeout=15)
+\backend\module4\empirical_verifier.py:165: except subprocess.TimeoutExpired:
+\backend\module4\models.py:29: status: str = "pending"        # "pending" | "accepted" | "rejected", FR-M8.6
+\backend\module4\models.py:34: scan_id: str
+\backend\module4\models.py:49: scan_id: str
+\backend\module4\models.py:52: status: str
+\backend\module4\prompt_builder.py:70: status = exploit_evidence.get("exploitability_status")
+\backend\module4\prompt_builder.py:71: if status:
+\backend\module4\prompt_builder.py:72: lines.append(f"- Status: {status}")
+\backend\module4\routes.py:24: def _get_scan_vuln_and_source(scan_id: str, vulnerability_index: int):
+\backend\module4\routes.py:29: if scan_id not in SCANS:
+\backend\module4\routes.py:30: raise HTTPException(status_code=404, detail=f"Scan '{scan_id}' not found")
+\backend\module4\routes.py:32: scan = SCANS[scan_id]
+\backend\module4\routes.py:37: file_path = UPLOAD_DIR / f"{scan_id}_{scan['file_name']}"
+\backend\module4\routes.py:48: def _get_all_exploit_evidence(scan_id: str) -> list:
+\backend\module4\routes.py:56: return VALIDATION_RESULTS.get(scan_id, [])
+\backend\module4\routes.py:61: def _get_exploit_evidence(scan_id: str, file_line: int):
+\backend\module4\routes.py:65: for result in _get_all_exploit_evidence(scan_id):
+\backend\module4\routes.py:71: @router.post("/generate/{scan_id}/{vulnerability_index}")
+\backend\module4\routes.py:73: scan_id: str,
+\backend\module4\routes.py:83: scan, vuln, source_code, file_path = _get_scan_vuln_and_source(scan_id, vulnerability_index)
+\backend\module4\routes.py:84: exploit_evidence = _get_exploit_evidence(scan_id, vuln.get("line"))
+\backend\module4\routes.py:86: all_exploit_evidence = _get_all_exploit_evidence(scan_id)
+\backend\module4\routes.py:94: scan_id, vulnerability_index, vuln, source_code, file_path,
+\backend\module4\routes.py:103: @router.post("/regenerate/{scan_id}/{vulnerability_index}")
+\backend\module4\routes.py:105: scan_id: str,
+\backend\module4\routes.py:111: scan, vuln, source_code, file_path = _get_scan_vuln_and_source(scan_id, vulnerability_index)
+\backend\module4\routes.py:112: exploit_evidence = _get_exploit_evidence(scan_id, vuln.get("line"))
+\backend\module4\routes.py:114: all_exploit_evidence = _get_all_exploit_evidence(scan_id)
+\backend\module4\routes.py:122: scan_id, vulnerability_index, vuln, source_code, file_path,
+\backend\module4\routes.py:134: @router.post("/patches/{scan_id}/{vulnerability_index}/{patch_id}/accept")
+\backend\module4\routes.py:136: scan_id: str, vulnerability_index: int, patch_id: str,
+\backend\module4\routes.py:139: """FR-M8.6: accepted patches move to the validation stage (Module 5, not yet built)."""
+\backend\module4\routes.py:141: return module4_service.set_patch_status(scan_id, vulnerability_index, patch_id, "accepted")
+\backend\module4\routes.py:146: @router.post("/patches/{scan_id}/{vulnerability_index}/{patch_id}/reject")
+\backend\module4\routes.py:148: scan_id: str, vulnerability_index: int, patch_id: str,
+\backend\module4\routes.py:153: return module4_service.set_patch_status(scan_id, vulnerability_index, patch_id, "rejected")
+\backend\module4\routes.py:158: @router.get("/patches/{scan_id}")
+\backend\module4\routes.py:159: async def list_patches(scan_id: str, current_user: dict = Depends(get_current_user)):
+\backend\module4\routes.py:161: patches = module4_service.get_patches(scan_id)
+\backend\module4\routes.py:164: return {"scan_id": scan_id, "patches": patches}
+\backend\module4\service.py:33: # scan_id -> vulnerability_index -> list[patch candidate dict]
+\backend\module4\service.py:189: def generate_patches(self, scan_id: str, vulnerability_index: int, vuln: Dict,
+\backend\module4\service.py:237: self.PATCHES.setdefault(scan_id, {})[vulnerability_index] = candidates
+\backend\module4\service.py:240: "scan_id": scan_id,
+\backend\module4\service.py:249: def regenerate_patches(self, scan_id: str, vulnerability_index: int, vuln: Dict,
+\backend\module4\service.py:257: existing = self.PATCHES.get(scan_id, {}).get(vulnerability_index)
+\backend\module4\service.py:310: self.PATCHES[scan_id][vulnerability_index].append(new_candidate)
+\backend\module4\service.py:313: "scan_id": scan_id,
+\backend\module4\service.py:319: "candidates": self.PATCHES[scan_id][vulnerability_index],
+\backend\module4\service.py:322: def set_patch_status(self, scan_id: str, vulnerability_index: int, patch_id: str, status: str) -> Dict:
+\backend\module4\service.py:323: candidates = self.PATCHES.get(scan_id, {}).get(vulnerability_index)
+\backend\module4\service.py:331: if status == "accepted":
+\backend\module4\service.py:342: "scan_id": scan_id,
+\backend\module4\service.py:352: def get_patches(self, scan_id: str) -> Dict[int, List[Dict]]:
+\backend\module4\service.py:353: return self.PATCHES.get(scan_id, {})
+=== FILE \backend\module1\routes.py ===
+"""
+Module 1 API Routes
+"""
+from fastapi import APIRouter, HTTPException, UploadFile, File, Form, Depends, status
+from typing import List, Optional
+from datetime import datetime
+import os
+import uuid
+import sys
+from pathlib import Path
+
+# FIXED: Absolute imports
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from .models import ScanResponse, ScanListResponse
+from .service import module1_service
+from auth.routes import get_current_user
+from config import UPLOAD_DIR, ALLOWED_EXTENSIONS
+
+router = APIRouter(prefix="/api/module1", tags=["Module 1: Code Representation"])
+
+# In-memory scan storage
+from persist import PersistentDict
+SCANS = PersistentDict("scans_module1")
+
+def validate_file(filename: str) -> bool:
+    """Validate file extension"""
+    ext = Path(filename).suffix.lower()
+    return ext in ALLOWED_EXTENSIONS
+
+@router.post("/upload-and-analyze", response_model=ScanResponse)
+async def upload_and_analyze(
+    file: UploadFile = File(..., description="C/C++ source file (.c, .cpp, .h, .hpp, .zip)"),
+    scan_mode: str = Form(default="fast", description="Scan mode: fast, standard, deep"),
+    current_user: dict = Depends(get_current_user)
+):
+    """
+    Upload C/C++ file and run Module 1 analysis
+    """
+    
+    if not file or not file.filename:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="No file provided"
+        )
+    
+    if not validate_file(file.filename):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Invalid file type. Allowed: {', '.join(ALLOWED_EXTENSIONS)}"
+        )
+    
+    if scan_mode not in ["fast", "standard", "deep"]:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid scan mode. Use: fast, standard, deep"
+        )
+    
+    # Generate scan ID
+    scan_id = f"SCAN-{datetime.now().strftime('%Y')}-{str(uuid.uuid4())[:3].upper()}"
+    
+    # Save uploaded file
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    file_path = UPLOAD_DIR / f"{scan_id}_{file.filename}"
+    
+    try:
+        content = await file.read()
+        
+        with open(file_path, "wb") as f:
+            f.write(content)
+        
+        file_size = os.path.getsize(file_path)
+        if file_size > 100 * 1024 * 1024:
+            os.remove(file_path)
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="File size exceeds 100MB limit"
+            )
+        
+        import time
+        start_time = time.time()
+        
+        result = module1_service.analyze_file(
+            file_path=str(file_path),
+            scan_mode=scan_mode
+        )
+        
+        processing_time = round(time.time() - start_time, 2)
+        
+        scan_result = {
+            "scan_id": scan_id,
+            "file_name": file.filename,
+            "scan_mode": scan_mode,
+            "status": "completed",
+            "processing_time": processing_time,
+            "timestamp": datetime.now().isoformat(),
+            "stages": result.get("stages", {}),
+            "summary": result.get("summary", {})
+        }
+        
+        SCANS[scan_id] = scan_result
+        
+        return scan_result
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        if os.path.exists(file_path):
+            os.remove(file_path)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Analysis failed: {str(e)}"
+        )
+
+@router.get("/scans", response_model=ScanListResponse)
+async def list_scans(current_user: dict = Depends(get_current_user)):
+    """
+    Get all scans (sorted by timestamp, newest first)
+    """
+    scans_list = list(SCANS.values())
+    scans_list.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
+    
+    return ScanListResponse(
+        scans=scans_list,
+        total=len(scans_list)
+    )
+
+@router.get("/scans/{scan_id}", response_model=ScanResponse)
+async def get_scan(
+    scan_id: str,
+    current_user: dict = Depends(get_current_user)
+):
+    """
+    Get specific scan by ID
+    """
+    if scan_id not in SCANS:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Scan '{scan_id}' not found"
+        )
+    
+    return SCANS[scan_id]
+
+@router.get("/health")
+async def module1_health():
+    """
+    Module 1 health check
+    """
+    return {
+        "module": "Module 1: Code Representation",
+        "status": "operational",
+        "stages": ["AST Generation", "PDG Construction", "Feature Extraction", "Graph Optimization", "Context Preservation"],
+        "supported_files": list(ALLOWED_EXTENSIONS),
+        "scan_modes": ["fast", "standard", "deep"]
+    }
+=== FILE \backend\module1\service.py ===
+"""
+Module 1 Service Layer
+"""
+import sys
+import os
+from pathlib import Path
+from typing import Dict, Any
+
+# FIXED: Add project root to path
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = BACKEND_DIR.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from module1_code_representation.src.ast_generator_OLD import ASTGenerator
+from module1_code_representation.src.pdg_builder_OLD import PDGBuilder
+from module1_code_representation.src.feature_extractor import FeatureExtractor
+from module1_code_representation.src.graph_optimizer import GraphOptimizer
+from module1_code_representation.src.context_preserver import ContextPreserver
+from config import SCAN_MODES
+
+class Module1Service:
+    """Service for Module 1 operations"""
+    
+    def __init__(self):
+        self.ast_generator = ASTGenerator(verbose=False)
+        self.pdg_builder = PDGBuilder(verbose=False)
+        self.feature_extractor = FeatureExtractor(embedding_dim=256)
+        self.graph_optimizer = GraphOptimizer()
+        self.context_preserver = ContextPreserver()
+    
+    def analyze_file(self, file_path: str, scan_mode: str) -> Dict[str, Any]:
+        """
+        Analyze C/C++ file through Module 1 pipeline
+        """
+        mode_config = SCAN_MODES.get(scan_mode, SCAN_MODES["fast"])
+        result = {
+            "stages": {},
+            "summary": {
+                "scan_mode": scan_mode,
+                "file_name": os.path.basename(file_path)
+            }
+        }
+        
+        # Stage 1: AST Generation (always run)
+        try:
+            ast_result = self.ast_generator.generate_ast(file_path, save_json=False)
+            
+            result["stages"]["ast"] = {
+                "status": "success",
+                "total_nodes": ast_result["statistics"]["total_nodes"],
+                "functions_found": ast_result["statistics"]["function_count"],
+                "functions_list": [
+                    f.get("name", "") 
+                    for f in ast_result.get("functions", [])[:10]
+                ],
+                "diagnostics": ast_result.get("translation_unit_diagnostics", 0)
+            }
+            result["summary"]["ast_nodes"] = ast_result["statistics"]["total_nodes"]
+            result["summary"]["functions"] = ast_result["statistics"]["function_count"]
+            
+        except Exception as e:
+            result["stages"]["ast"] = {"status": "error", "error": str(e)}
+            return result
+        
+        # Stage 2: PDG Construction (standard + deep)
+        if mode_config.get("pdg", False):
+            try:
+                translation_unit = self.ast_generator.parse_file(file_path)
+                pdg = self.pdg_builder.build_pdg(translation_unit, ast_result)
+                
+                import networkx as nx
+                
+                result["stages"]["pdg"] = {
+                    "status": "success",
+                    "nodes": pdg.number_of_nodes(),
+                    "edges": pdg.number_of_edges(),
+                    "density": round(nx.density(pdg), 4)
+                }
+                result["summary"]["pdg_nodes"] = pdg.number_of_nodes()
+                result["summary"]["pdg_edges"] = pdg.number_of_edges()
+                
+            except Exception as e:
+                result["stages"]["pdg"] = {"status": "error", "error": str(e)}
+        
+        # Stage 3: Feature Extraction (deep mode)
+        if mode_config.get("features", False):
+            try:
+                if 'pdg' not in locals():
+                    translation_unit = self.ast_generator.parse_file(file_path)
+                    pdg = self.pdg_builder.build_pdg(translation_unit, ast_result)
+                
+                features = self.feature_extractor.extract_all_features(pdg)
+                
+                result["stages"]["features"] = {
+                    "status": "success",
+                    "nodes_with_features": len(features["node_features"]),
+                    "edges_with_features": len(features["edge_features"]),
+                    "embedding_dim": self.feature_extractor.embedding_dim
+                }
+                
+            except Exception as e:
+                result["stages"]["features"] = {"status": "error", "error": str(e)}
+        
+        return result
+
+# Singleton
+module1_service = Module1Service()
+=== FILE \backend\module2\routes.py ===
+"""
+Module 2: Vulnerability Detection with Graph Transformer + CodeBERT
+"""
+from fastapi import APIRouter, HTTPException, UploadFile, File, Form, Depends
+from datetime import datetime
+import os, uuid, sys, json
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from .detector import GraphGPSDetector
+from auth.routes import get_current_user
+from config import UPLOAD_DIR, ALLOWED_EXTENSIONS
+
+router = APIRouter(prefix="/api/module2", tags=["Module 2: Vulnerability Detection"])
+
+detector = GraphGPSDetector()
+from persist import PersistentDict
+SCANS = PersistentDict("scans_module2")
+
+@router.post("/detect")
+async def detect_vulnerabilities(
+    file: UploadFile = File(...),
+    scan_mode: str = Form(default="fast"),
+    current_user: dict = Depends(get_current_user)
+):
+    """
+    Detect vulnerabilities using Graph Transformer + CodeBERT
+    
+    Features:
+    - Graph Transformer attention
+    - CodeBERT semantic embeddings
+    - Risk level classification
+    - Fix suggestions
+    """
+    if not file or not file.filename:
+        raise HTTPException(status_code=400, detail="No file")
+    
+    ext = Path(file.filename).suffix.lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise HTTPException(status_code=400, detail=f"Invalid type: {ext}")
+    
+    scan_id = f"SCAN-{datetime.now().strftime('%Y%m%d')}-{str(uuid.uuid4())[:6].upper()}"
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    file_path = UPLOAD_DIR / f"{scan_id}_{file.filename}"
+    
+    try:
+        content = await file.read()
+        code = content.decode('utf-8', errors='ignore')
+        
+        with open(file_path, "wb") as f:
+            f.write(content)
+        
+        import time
+        start = time.time()
+        
+        # Run detection
+        vulns = detector.analyze_code(code)
+        heatmap = detector.generate_heatmap(code)
+        
+        processing_time = round(time.time() - start, 2)
+        
+        result = {
+            "scan_id": scan_id,
+            "file_name": file.filename,
+            "scan_mode": scan_mode,
+            "status": "completed",
+            "processing_time": processing_time,
+            "timestamp": datetime.now().isoformat(),
+            "total_vulnerabilities": len(vulns),
+            "vulnerabilities": vulns[:50],
+            "heatmap": heatmap[:50],
+            "severity_breakdown": {
+                "critical": len([v for v in vulns if v['risk_level'] == 'CRITICAL']),
+                "high": len([v for v in vulns if v['risk_level'] == 'HIGH']),
+                "medium": len([v for v in vulns if v['risk_level'] == 'MEDIUM']),
+                "low": len([v for v in vulns if v['risk_level'] == 'LOW']),
+            },
+            "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+        }
+        
+        # Save scan
+        # FR-M4.3: Standard/Deep scan modes automatically run
+        # Module 3 (Exploit Validation) right after detection.
+        if scan_mode in ("standard", "deep") and vulns:
+            try:
+                from module3.service import module3_service
+                validation_results = []
+                for v in vulns[:5]:  # capped - KLEE runs take real time
+                    vr = module3_service.validate_vulnerability(
+                        code, v, scan_id, file_name=file.filename
+                    )
+                    validation_results.append(vr)
+                result["validation_results"] = validation_results
+            except Exception as ve:
+                result["validation_results"] = []
+                result["validation_error"] = str(ve)
+
+        if scan_mode == "deep":
+            result["patch_generation_status"] = "not_implemented_yet"
+
+        # Save scan
+        SCANS[scan_id] = result
+        # Save to JSON for history
+        history_file = Path(__file__).resolve().parent.parent / "data" / "scans.json"
+        try:
+            if history_file.exists():
+                with open(history_file, 'r') as f:
+                    history = json.load(f)
+            else:
+                history = []
+            history.insert(0, result)
+            with open(history_file, 'w') as f:
+                json.dump(history[:50], f, indent=2)
+        except:
+            pass
+        
+        return result
+        
+    except Exception as e:
+        if os.path.exists(file_path):
+            os.remove(file_path)
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/scans")
+async def list_scans(current_user: dict = Depends(get_current_user)):
+    """Get all scans"""
+    scans_list = list(SCANS.values())
+    scans_list.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
+    return {"scans": scans_list, "total": len(scans_list)}
+
+@router.get("/scans/{scan_id}")
+async def get_scan(scan_id: str, current_user: dict = Depends(get_current_user)):
+    """Get specific scan"""
+    if scan_id not in SCANS:
+        raise HTTPException(status_code=404, detail=f"Scan '{scan_id}' not found")
+    return SCANS[scan_id]
+
+@router.get("/stats")
+async def get_stats(current_user: dict = Depends(get_current_user)):
+    """Get vulnerability statistics"""
+    all_vulns = []
+    for scan in SCANS.values():
+        all_vulns.extend(scan.get('vulnerabilities', []))
+    
+    return {
+        "total_scans": len(SCANS),
+        "total_vulnerabilities": len(all_vulns),
+        "by_type": {},
+        "by_risk": {
+            "critical": len([v for v in all_vulns if v.get('risk_level') == 'CRITICAL']),
+            "high": len([v for v in all_vulns if v.get('risk_level') == 'HIGH']),
+            "medium": len([v for v in all_vulns if v.get('risk_level') == 'MEDIUM']),
+            "low": len([v for v in all_vulns if v.get('risk_level') == 'LOW']),
+        }
+    }
+=== FILE \backend\module2_backup\routes.py ===
+"""
+Module 2 API Routes
+"""
+from fastapi import APIRouter, HTTPException, UploadFile, File, Form, Depends, status
+from datetime import datetime
+import os
+import uuid
+import sys
+from pathlib import Path
+
+# FIX: Absolute import
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from .service import module2_service
+from auth.routes import get_current_user
+from config import UPLOAD_DIR, ALLOWED_EXTENSIONS
+
+router = APIRouter(prefix="/api/module2", tags=["Module 2: Vulnerability Detection"])
+
+from config import UPLOAD_DIR, ALLOWED_EXTENSIONS
+
+router = APIRouter(prefix="/api/module2", tags=["Module 2: Vulnerability Detection"])
+
+SCANS = {}
+
+def validate_file(filename: str) -> bool:
+    ext = Path(filename).suffix.lower()
+    return ext in ALLOWED_EXTENSIONS
+
+@router.post("/detect")
+async def detect_vulnerabilities(
+    file: UploadFile = File(..., description="C/C++ source file"),
+    scan_mode: str = Form(default="fast"),
+    current_user: dict = Depends(get_current_user)
+):
+    """
+    Upload file and run vulnerability detection (Module 1 + Module 2)
+    """
+    
+    if not file or not file.filename:
+        raise HTTPException(status_code=400, detail="No file provided")
+    
+    if not validate_file(file.filename):
+        raise HTTPException(status_code=400, detail=f"Invalid file type")
+    
+    scan_id = f"SCAN-{datetime.now().strftime('%Y')}-{str(uuid.uuid4())[:3].upper()}"
+    
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    file_path = UPLOAD_DIR / f"{scan_id}_{file.filename}"
+    
+    try:
+        content = await file.read()
+        with open(file_path, "wb") as f:
+            f.write(content)
+        
+        import time
+        start_time = time.time()
+        
+        result = module2_service.detect_vulnerabilities(
+            file_path=str(file_path),
+            scan_mode=scan_mode
+        )
+        
+        processing_time = round(time.time() - start_time, 2)
+        
+        if 'error' in result:
+            raise HTTPException(status_code=500, detail=result['error'])
+        
+        scan_result = {
+            "scan_id": scan_id,
+            "file_name": file.filename,
+            "scan_mode": scan_mode,
+            "status": "completed",
+            "processing_time": processing_time,
+            "timestamp": datetime.now().isoformat(),
+            "module1": result.get('module1', {}),
+            "module2": result.get('module2', {}),
+            "total_vulnerabilities": result['module2']['summary']['total_vulnerabilities']
+        }
+        
+        SCANS[scan_id] = scan_result
+        
+        return scan_result
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        if os.path.exists(file_path):
+            os.remove(file_path)
+        raise HTTPException(status_code=500, detail=f"Detection failed: {str(e)}")
+
+@router.get("/scans")
+async def list_scans(current_user: dict = Depends(get_current_user)):
+    """Get all detection scans"""
+    scans_list = list(SCANS.values())
+    scans_list.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
+    return {"scans": scans_list, "total": len(scans_list)}
+
+@router.get("/scans/{scan_id}")
+async def get_scan(scan_id: str, current_user: dict = Depends(get_current_user)):
+    """Get specific scan"""
+    if scan_id not in SCANS:
+        raise HTTPException(status_code=404, detail=f"Scan '{scan_id}' not found")
+    return SCANS[scan_id]
+=== Dashboard.jsx ===
+import { useState, useEffect } from 'react';
+import { useScans } from '../context/ScanContext';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import api from '../services/api';
+import ValidationPage from './ValidationPage';
+import PatchGenerationPage from './PatchGenerationPage';
+import PatchValidationPage from './PatchValidationPage';
+import ReportsPage from './ReportsPage';
+import EvaluationPage from './EvaluationPage';
+import SettingsPage from './SettingsPage';
+import AppShell from './AppShell';
+import DashboardHome from './DashboardHome';
+import NewScanPage from './NewScanPage';
+import NewDetectionResults from './NewDetectionResults';
+import NewFilteredView from './NewFilteredView';
+
+// â”€â”€â”€ Icons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+const Icon = ({ d, size = 18, color }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color || 'currentColor'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+);
+
+const icons = {
+  dashboard: "M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z",
+  scan: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z",
+  graph: "M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z",
+  logout: "M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9",
+  alert: "M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01",
+  upload: "M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12",
+  shield: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+  chevron: "M9 18l6-6-6-6",
+  zap: "M13 2L3 14h9l-1 8 10-12h-9l1-8z",
+  clock: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2",
+  check: "M9 12l2 2 4-4",
+  target: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 18a6 6 0 100-12 6 6 0 000 12zM12 14a2 2 0 100-4 2 2 0 000 4z",
+  pie: "M21.21 15.89A10 10 0 118 2.83M22 12A10 10 0 0012 2v10z",
+  eye: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 9a3 3 0 100 6 3 3 0 000-6z",
+  bar: "M18 20V10M12 20V4M6 20v-6",
+  layers: "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5",
+  x: "M18 6L6 18M6 6l12 12",
+  file: "M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6",
+  flask: "M9 2v6.5L3.5 18a2 2 0 001.7 3h13.6a2 2 0 001.7-3L15 8.5V2M9 2h6M9 15h6",
+  report: "M9 12h6M9 16h6M9 8h1M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6",
+};
+
+const navItems = [
+  { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+  { id: 'scan', label: 'New Scan', icon: 'scan' },
+  { id: 'results', label: 'Detection Results', icon: 'graph' },
+  { id: 'validation', label: 'Exploit Validation', icon: 'shield' },
+  { id: 'patch', label: 'Patch Generation', icon: 'zap' },
+  { id: 'ffipn', label: 'Patch Validation', icon: 'flask' },
+  { id: 'reports', label: 'Reports', icon: 'report' },
+  { id: 'evaluation', label: 'Evaluation', icon: 'bar' },
+  { id: 'settings', label: 'Profile & Settings', icon: 'bar' },
+];
+
+// â”€â”€â”€ PIE CHART COMPONENT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// eslint-disable-next-line no-unused-vars
+function PieChart({ critical, high, medium, low }) {
+  const total = critical + high + medium + low || 1;
+  const data = [
+    { label: 'Critical', value: critical, color: '#ff4757' },
+    { label: 'High', value: high, color: '#ffa502' },
+    { label: 'Medium', value: medium, color: '#00d4ff' },
+    { label: 'Low', value: low, color: '#2ed573' },
+  ];
+
+  let cumulative = 0;
+  const slices = data.map(d => {
+    const start = cumulative;
+    cumulative += (d.value / total) * 360;
+    return { ...d, start, end: cumulative };
+  });
+
+  const polarToCartesian = (cx, cy, r, angle) => {
+    const rad = (angle - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  };
+
+  const describeArc = (cx, cy, r, startAngle, endAngle) => {
+    if (endAngle - startAngle >= 360) {
+      const s = polarToCartesian(cx, cy, r, 0);
+      const e = polarToCartesian(cx, cy, r, 359.9);
+      return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 1 1 ${e.x} ${e.y} Z`;
+    }
+    const s = polarToCartesian(cx, cy, r, startAngle);
+    const e = polarToCartesian(cx, cy, r, endAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+    return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 ${largeArc} 1 ${e.x} ${e.y} Z`;
+  };
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 24, justifyContent: 'center' }}>
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        {slices.map((s, i) => (
+          <path key={i} d={describeArc(70, 70, 60, s.start, s.end)} fill={s.color} opacity="0.9" />
+        ))}
+        <circle cx="70" cy="70" r="35" fill="#0d1117" />
+        <text x="70" y="66" textAnchor="middle" fill="#fff" fontSize="16" fontWeight="700">{critical + high + medium + low}</text>
+        <text x="70" y="82" textAnchor="middle" fill="#7a8a9e" fontSize="10">Total</text>
+      </svg>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        {data.map(d => (
+          <div key={d.label} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ width: 10, height: 10, borderRadius: 2, background: d.color }} />
+            <span style={{ color: '#7a8a9e', fontSize: 12 }}>{d.label}</span>
+            <span style={{ color: d.color, fontWeight: 700, fontSize: 14, marginLeft: 'auto' }}>{d.value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// â”€â”€â”€ VULNERABILITY TYPE BREAKDOWN (replaces broken heatmap preview) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Aggregates vulnerability types from ALL scans and shows a ranked bar chart.
+// This is far more useful: shows WHAT kinds of bugs your codebase has most.
+// eslint-disable-next-line no-unused-vars
+function VulnTypeBreakdown({ scans }) {
+  // Count each vulnerability type across all scans
+  const typeCounts = {};
+  scans.forEach(scan => {
+    (scan.vulnerabilities || []).forEach(v => {
+      const t = v.vulnerability_type || 'Unknown';
+      typeCounts[t] = (typeCounts[t] || 0) + 1;
+    });
+  });
+
+  const sorted = Object.entries(typeCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6); // top 6 types
+
+  const maxVal = sorted[0]?.[1] || 1;
+
+  // Color by rank
+  const rankColors = ['#ff4757', '#ffa502', '#ffd700', '#00d4ff', '#2ed573', '#a29bfe'];
+
+  if (sorted.length === 0) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: 140, gap: 8 }}>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1e2d3d" strokeWidth="1.5">
+          <path d="M18 20V10M12 20V4M6 20v-6" />
+        </svg>
+        <p style={{ color: '#3a4a5e', fontSize: 12, textAlign: 'center' }}>
+          Run a scan to see<br />vulnerability type breakdown
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+      {sorted.map(([type, count], i) => {
+        const pct = Math.round((count / maxVal) * 100);
+        const color = rankColors[i] || '#7a8a9e';
+        // Shorten long type names
+        const label = type.length > 28 ? type.slice(0, 26) + 'â€¦' : type;
+        return (
+          <div key={type} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {/* Rank badge */}
+            <span style={{
+              minWidth: 18, height: 18, borderRadius: 4,
+              background: `${color}20`, color, fontSize: 9, fontWeight: 700,
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}>#{i + 1}</span>
+
+            {/* Bar */}
+            <div style={{ flex: 1 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 3 }}>
+                <span style={{ color: '#b0c0d0', fontSize: 10, fontWeight: 500 }}>{label}</span>
+                <span style={{ color, fontSize: 10, fontWeight: 700 }}>{count}x</span>
+              </div>
+              <div style={{ height: 5, background: '#1a1f2b', borderRadius: 3, overflow: 'hidden' }}>
+                <div style={{
+                  height: '100%',
+                  width: `${pct}%`,
+                  background: color,
+                  borderRadius: 3,
+                  transition: 'width 0.6s ease',
+                }} />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// â”€â”€â”€ SCAN PAGE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// onScanComplete(scanData) â€” parent calls this to navigate to Detection Results
+// eslint-disable-next-line no-unused-vars
+function ScanPage({ onScanComplete }) {
+  const { addScan } = useScans();
+  const [scanMode, setScanMode] = useState('fast');
+  const [file, setFile] = useState(null);
+  const [dragActive, setDragActive] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  // Brief success flash before redirect
+  const [scanDone, setScanDone] = useState(false);
+
+  const handleDrag = (e) => { e.preventDefault(); e.stopPropagation(); setDragActive(e.type === 'dragenter' || e.type === 'dragover'); };
+  const handleDrop = (e) => {
+    e.preventDefault(); e.stopPropagation(); setDragActive(false);
+    if (e.dataTransfer.files?.[0]) { setFile(e.dataTransfer.files[0]); setError(null); setScanDone(false); }
+  };
+  const handleFileSelect = (e) => {
+    if (e.target.files?.[0]) { setFile(e.target.files[0]); setError(null); setScanDone(false); }
+  };
+
+  const handleScan = async () => {
+    if (!file) { setError('Please select a file'); return; }
+    setLoading(true); setError(null); setScanDone(false);
+    try {
+      const data = await api.uploadAndAnalyze(file, scanMode);
+      // Save to context (persists to localStorage via ScanContext)
+      addScan(data);
+      setScanDone(true);
+      // Short delay so user sees success flash, then navigate to Detection Results
+      setTimeout(() => {
+        if (onScanComplete) onScanComplete(data);
+      }, 900);
+    } catch (err) {
+      setError(err.message || 'Scan failed');
+    } finally { setLoading(false); }
+  };
+
+  return (
+    <div style={{ maxWidth: 900, margin: '0 auto' }}>
+      <div style={{ marginBottom: 24 }}>
+        <h1 style={st.pageTitle}>New Scan</h1>
+        <p style={st.pageSubtitle}>Upload C/C++ file</p>
+      </div>
+
+      {/* Upload */}
+      <div onDragEnter={handleDrag} onDragLeave={handleDrag} onDragOver={handleDrag} onDrop={handleDrop}
+        style={{ ...st.uploadArea, borderColor: dragActive ? '#00d4ff' : file ? '#2ed573' : '#1e2d3d' }}>
+        <input type="file" accept=".c,.cpp,.h,.hpp,.zip" onChange={handleFileSelect} style={{ display: 'none' }} id="fileInput" />
+        <label htmlFor="fileInput" style={{ cursor: 'pointer', textAlign: 'center', display: 'block' }}>
+          <Icon d={icons.upload} size={40} color="#00d4ff" />
+          {file ? (
+            <>
+              <p style={{ color: '#2ed573', fontWeight: 600, marginTop: 12 }}>{file.name}</p>
+              <p style={{ color: '#7a8a9e', fontSize: 13 }}>{(file.size / 1024).toFixed(1)} KB</p>
+            </>
+          ) : (
+            <>
+              <p style={{ color: '#fff', fontWeight: 600, marginTop: 12 }}>Drop your C/C++ file here</p>
+              <p style={{ color: '#7a8a9e', fontSize: 13 }}>.c .cpp .h .zip supported</p>
+            </>
+          )}
+        </label>
+      </div>
+
+      {/* Scan Mode */}
+      <div style={{ marginTop: 20 }}>
+        <p style={st.sectionLabel}>Scan Mode</p>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {[
+            { id: 'fast', label: 'Fast', desc: 'AST only â€” quickest scan', icon: 'zap' },
+            { id: 'standard', label: 'Standard', desc: '+ PDG â€” full graph-based detection', icon: 'clock' },
+            { id: 'deep', label: 'Deep', desc: '+ Auto exploit validation & patch generation', icon: 'shield' },
+          ].map(m => (
+            <div key={m.id} onClick={() => setScanMode(m.id)} style={{
+              flex: 1, padding: 14, borderRadius: 10, cursor: 'pointer',
+              border: scanMode === m.id ? '2px solid #00d4ff' : '1px solid #1e2d3d',
+              background: scanMode === m.id ? 'rgba(0,212,255,0.08)' : '#111922',
+            }}>
+              <Icon d={icons[m.icon]} size={18} color={scanMode === m.id ? '#00d4ff' : '#7a8a9e'} />
+              <p style={{ color: '#fff', fontWeight: 600, fontSize: 14, margin: '8px 0 2px' }}>{m.label}</p>
+              <p style={{ color: '#7a8a9e', fontSize: 12 }}>{m.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <button onClick={handleScan} disabled={loading || !file || scanDone} style={{ ...st.btnPrimary, marginTop: 20, opacity: loading || !file || scanDone ? 0.5 : 1 }}>
+        {loading ? 'â³ Analyzing...' : scanDone ? 'âœ… Done! Redirectingâ€¦' : 'Start Analysis'}
+      </button>
+
+      {error && <div style={st.errorBox}>âš  {error}</div>}
+
+      {/* Success flash â€” shown for ~0.9s before redirect */}
+      {scanDone && (
+        <div style={{
+          marginTop: 20, padding: '18px 20px', borderRadius: 12,
+          background: 'rgba(46,213,115,0.08)', border: '1px solid rgba(46,213,115,0.3)',
+          display: 'flex', alignItems: 'center', gap: 14,
+        }}>
+          <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(46,213,115,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>âœ…</div>
+          <div>
+            <p style={{ color: '#2ed573', fontWeight: 700, fontSize: 15, margin: 0 }}>Scan Complete!</p>
+            <p style={{ color: '#7a8a9e', fontSize: 12, margin: '2px 0 0' }}>Opening Detection Resultsâ€¦</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// â”€â”€â”€ FILTERED DETECTION VIEW (shown when stat card clicked) â”€â”€â”€â”€â”€
+// eslint-disable-next-line no-unused-vars
+function FilteredDetectionView({ filter, scans, onBack }) {
+  // filter: 'critical' | 'high' | 'medium' | 'low' | 'total'
+  const filterLabel = {
+    critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low', total: 'All',
+  };
+  const filterColor = {
+    critical: '#ff4757', high: '#ffa502', medium: '#ffd700', low: '#2ed573', total: '#00d4ff',
+  };
+
+  // Collect all matching vulnerabilities with file info
+  const rows = [];
+  scans.forEach(scan => {
+    (scan.vulnerabilities || []).forEach(v => {
+      const risk = (v.risk_level || '').toLowerCase();
+      if (filter === 'total' || risk === filter) {
+        rows.push({
+          ...v,
+          file_name: scan.file_name || scan.fileName || 'Unknown file',
+          scan_id: scan.scan_id || scan.id || 'â€”',
+        });
+      }
+    });
+  });
+
+  // Group by file for summary
+  const fileMap = {};
+  rows.forEach(r => {
+    if (!fileMap[r.file_name]) fileMap[r.file_name] = 0;
+    fileMap[r.file_name]++;
+  });
+
+  const color = filterColor[filter] || '#00d4ff';
+  const label = filterLabel[filter] || 'All';
+
+  return (
+    <div style={{ maxWidth: 980, margin: '0 auto' }}>
+      {/* Header */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 24 }}>
+        <button onClick={onBack} style={{
+          background: '#111922', border: '1px solid #1e2d3d', borderRadius: 8,
+          color: '#7a8a9e', cursor: 'pointer', padding: '6px 12px', fontSize: 12,
+          display: 'flex', alignItems: 'center', gap: 6,
+        }}>
+          â† Back
+        </button>
+        <div>
+          <h1 style={{ ...st.pageTitle, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ color, fontSize: 28, fontWeight: 800 }}>{rows.length}</span>
+            <span style={{ color: '#fff' }}>{label} Vulnerabilities</span>
+          </h1>
+          <p style={st.pageSubtitle}>
+            Across {Object.keys(fileMap).length} file(s) Â· {scans.length} total scan(s)
+          </p>
+        </div>
+      </div>
+
+      {/* File Summary Cards */}
+      {Object.keys(fileMap).length > 0 && (
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 20 }}>
+          {Object.entries(fileMap).map(([fname, cnt]) => (
+            <div key={fname} style={{
+              background: '#111922', border: `1px solid ${color}40`, borderRadius: 10,
+              padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 10,
+            }}>
+              <Icon d={icons.file} size={14} color={color} />
+              <div>
+                <p style={{ color: '#e0e8f0', fontSize: 12, fontWeight: 600, margin: 0 }}>{fname}</p>
+                <p style={{ color, fontSize: 11, margin: '2px 0 0' }}>{cnt} {label.toLowerCase()} vuln{cnt !== 1 ? 's' : ''}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Vulnerabilities Table */}
+      <div style={st.card}>
+        {rows.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: 40 }}>
+            <p style={{ color: '#2ed573', fontSize: 15 }}>âœ… No {label.toLowerCase()} vulnerabilities found</p>
+          </div>
+        ) : (
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr style={{ borderBottom: '2px solid #1e2d3d' }}>
+                  {['#', 'File', 'Line', 'Vulnerability Type', 'Risk', 'Confidence', 'Fix Suggestion'].map(h => (
+                    <th key={h} style={st.th}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((v, i) => {
+                  const risk = (v.risk_level || '').toUpperCase();
+                  const conf = v.confidence_score || 0;
+                  const rColor = risk === 'CRITICAL' ? '#ff4757' : risk === 'HIGH' ? '#ffa502' : risk === 'MEDIUM' ? '#ffd700' : '#2ed573';
+                  return (
+                    <tr key={i} style={{ borderBottom: '1px solid #1a1f2b' }}>
+                      <td style={{ ...st.td, color: '#5a6a7e' }}>{i + 1}</td>
+                      <td style={{ ...st.td, color: '#00d4ff', fontFamily: 'monospace', fontSize: 11 }}>{v.file_name}</td>
+                      <td style={{ ...st.td, color: '#00d4ff', fontFamily: 'monospace' }}>:{v.line}</td>
+                      <td style={{ ...st.td, color: '#e0e8f0', fontWeight: 500 }}>{v.vulnerability_type}</td>
+                      <td style={st.td}>
+                        <span style={{
+                          padding: '3px 10px', borderRadius: 4, fontSize: 11, fontWeight: 700,
+                          background: `${rColor}20`, color: rColor,
+                        }}>{risk || 'MEDIUM'}</span>
+                      </td>
+                      <td style={{ ...st.td, minWidth: 130 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <div style={{ flex: 1, height: 5, background: '#1a1f2b', borderRadius: 2 }}>
+                            <div style={{ height: '100%', width: `${conf * 100}%`, background: conf >= 0.8 ? '#ff4757' : '#ffa502', borderRadius: 2 }} />
+                          </div>
+                          <span style={{ color: conf >= 0.8 ? '#ff4757' : '#ffa502', fontWeight: 700, fontSize: 12, minWidth: 36 }}>
+                            {(conf * 100).toFixed(0)}%
+                          </span>
+                        </div>
+                      </td>
+                      <td style={{ ...st.td, color: '#2ed573', fontSize: 11 }}>{v.suggested_fix || 'Review code'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// â”€â”€â”€ MAIN DASHBOARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+export default function Dashboard() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  // âœ… FIX: Get scans from ScanContext â€” single source of truth
+  const { scans } = useScans();
+  const [active, setActive] = useState('dashboard');
+  const [collapsed, setCollapsed] = useState(false);
+  const [statFilter, setStatFilter] = useState(null);
+  // Tracks which scan_id to auto-select when Detection Results opens
+  const [focusScanId, setFocusScanId] = useState(null);
+  const [pendingFinding, setPendingFinding] = useState(null);
+  const [validationFocus, setValidationFocus] = useState(null); // {scan_id, vulnerability_index} â€” set by "Validate this patch" in Patch Generation
+
+  // âœ… FIX: Compute stats live from ScanContext, not from api.getStats()
+  const stats = {
+    critical: scans.reduce((acc, s) => acc + (s.severity_breakdown?.critical || 0), 0),
+    high: scans.reduce((acc, s) => acc + (s.severity_breakdown?.high || 0), 0),
+    medium: scans.reduce((acc, s) => acc + (s.severity_breakdown?.medium || 0), 0),
+    low: scans.reduce((acc, s) => acc + (s.severity_breakdown?.low || 0), 0),
+    total: scans.reduce((acc, s) => acc + (s.total_vulnerabilities || 0), 0),
+    scansToday: scans.length,
+  };
+
+  const handleLogout = () => { logout(); navigate('/login'); };
+
+  // Called by ScanPage after successful scan â†’ jump to Detection Results, auto-select latest
+  const handleScanComplete = (scanData) => {
+    setFocusScanId(scanData.scan_id || null);
+    setStatFilter(null);
+    setActive('results');
+  };
+
+  // When a stat card is clicked â†’ go to dashboard with filter active
+  const handleStatClick = (filterKey) => {
+    setStatFilter(filterKey);
+    setActive('dashboard');
+  };
+
+  const renderContent = () => {
+    // If a stat card was clicked, show filtered detection view inside dashboard
+    if (active === 'dashboard' && statFilter) {
+      return (
+        <NewFilteredView
+          filter={statFilter}
+          scans={scans}
+          onBack={() => setStatFilter(null)}
+        />
+      );
+    }
+
+    switch (active) {
+      case 'dashboard':
+        return (
+          <DashboardHome
+            scans={scans}
+            user={user}
+            stats={stats}
+            onNewScan={() => setActive('scan')}
+            onStatClick={handleStatClick}
+            onOpenPage={(id) => { setStatFilter(null); setActive(id); }}
+          />
+        );
+      case 'scan': return <NewScanPage onScanComplete={handleScanComplete} />;
+      case 'results': return <NewDetectionResults scans={scans} focusScanId={focusScanId} />;
+      case 'validation':
+        return (
+          <ValidationPage
+            scans={scans}
+            focusScanId={focusScanId}
+            onProceedToPatch={(finding) => { setPendingFinding(finding); setActive('patch'); }}
+          />
+        );
+      case 'patch':
+        return (
+          <PatchGenerationPage
+            scans={scans}
+            pendingFinding={pendingFinding}
+            onFindingConsumed={() => setPendingFinding(null)}
+            onProceedToValidation={(scanId, vulnIndex) => {
+              setValidationFocus({ scan_id: scanId, vulnerability_index: vulnIndex });
+              setActive('ffipn');
+            }}
+          />
+        );
+      case 'ffipn':
+        return (
+          <PatchValidationPage
+            scans={scans}
+            focusPatch={validationFocus}
+            onFocusConsumed={() => setValidationFocus(null)}
+            onSendForRefinement={(scanId, vulnIndex) => {
+              setPendingFinding({ scan_id: scanId, vulnerability_index: vulnIndex });
+              setActive('patch');
+            }}
+          />
+        );
+      case 'reports':
+        return <ReportsPage scans={scans} />;
+      case 'evaluation': return <EvaluationPage />;
+      case 'settings': return <SettingsPage user={user} />;
+      default: return <NewScanPage onScanComplete={handleScanComplete} />;
+    }
+  };
+
+  const pageTitle = statFilter
+    ? `Detection Results â€” ${statFilter.charAt(0).toUpperCase() + statFilter.slice(1)}`
+    : navItems.find(n => n.id === active)?.label || 'Dashboard';
+
+  return (
+    <AppShell
+      navItems={navItems}
+      active={active}
+      title={pageTitle}
+      collapsed={collapsed}
+      onToggle={() => setCollapsed(!collapsed)}
+      onSelect={(id) => { setActive(id); setStatFilter(null); }}
+      user={user}
+      onLogout={handleLogout}
+    >
+      {renderContent()}
+    </AppShell>
+  );
+}
+
+// â”€â”€â”€ INLINE DETECTION RESULTS PAGE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// eslint-disable-next-line no-unused-vars
+function DetectionResultsPage({ scans, focusScanId }) {
+  const { clearScans } = useScans();
+
+  // Auto-select: if focusScanId provided pick that scan, else pick latest
+  const initialSel = focusScanId
+    ? scans.find(s => s.scan_id === focusScanId) || scans[scans.length - 1]
+    : scans[scans.length - 1];
+
+  const [sel, setSel] = useState(initialSel || null);
+  const [tab, setTab] = useState('vulns');
+
+  // When focusScanId changes (new scan done), switch to that scan
+  useEffect(() => {
+    if (focusScanId) {
+      const found = scans.find(s => s.scan_id === focusScanId);
+      if (found) setSel(found);
+    }
+  }, [focusScanId, scans]);
+
+  // Fallback: if sel is null but scans exist, pick latest
+  useEffect(() => {
+    if (!sel && scans.length > 0) setSel(scans[scans.length - 1]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scans]);
+
+  if (scans.length === 0) {
+    return (
+      <div style={{ textAlign: 'center', padding: 80, color: '#7a8a9e' }}>
+        <div style={{ fontSize: 48, marginBottom: 16 }}>ðŸ“‹</div>
+        <h2 style={{ color: '#e0e8f0', fontSize: 20, margin: '0 0 8px' }}>No Detection Results</h2>
+        <p style={{ fontSize: 14, maxWidth: 400, margin: '0 auto', lineHeight: 1.6 }}>
+          Run a scan from <strong style={{ color: '#00d4ff' }}>New Scan</strong> page.
+        </p>
+      </div>
+    );
+  }
+
+  const d = sel || scans[scans.length - 1];
+  const vulns = d.vulnerabilities || [];
+  const heat = d.heatmap || [];
+
+  return (
+    <div style={{ maxWidth: 980, margin: '0 auto' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+        <div>
+          <h1 style={{ color: '#fff', fontSize: 22, fontWeight: 700, margin: 0 }}>Detection Results</h1>
+          <p style={{ color: '#7a8a9e', fontSize: 13, margin: '4px 0 0' }}>{scans.length} scan(s) Â· Select to view details</p>
+        </div>
+        <button onClick={clearScans} style={{
+          padding: '8px 16px', borderRadius: 8, border: '1px solid rgba(255,71,87,0.3)',
+          background: 'rgba(255,71,87,0.06)', color: '#ff4757', cursor: 'pointer', fontSize: 12, fontWeight: 500,
+        }}>ðŸ—‘ Clear All</button>
+      </div>
+
+      {/* Scan selector â€” newest first, with NEW badge on latest */}
+      <div style={{ display: 'flex', gap: 6, marginBottom: 20, flexWrap: 'wrap', padding: 12, background: '#0d1117', borderRadius: 10, border: '1px solid #1a1f2b' }}>
+        {[...scans].reverse().slice(0, 15).map((scan, i) => {
+          const isSelected = sel?.scan_id === scan.scan_id;
+          const isLatest = i === 0;
+          return (
+            <button key={scan.scan_id || i} onClick={() => setSel(scan)} style={{
+              padding: '8px 14px', borderRadius: 8, fontSize: 11, fontWeight: 500, cursor: 'pointer',
+              border: isSelected ? '2px solid #00d4ff' : '1px solid #1e2d3d',
+              background: isSelected ? 'rgba(0,212,255,0.08)' : '#111922',
+              color: isSelected ? '#00d4ff' : '#8a9ab0',
+              position: 'relative',
+            }}>
+              {isLatest && (
+                <span style={{
+                  position: 'absolute', top: -7, right: -7,
+                  background: '#2ed573', color: '#000', fontSize: 8, fontWeight: 800,
+                  padding: '1px 5px', borderRadius: 4, letterSpacing: 0.5,
+                }}>NEW</span>
+              )}
+              <span style={{ fontFamily: 'monospace' }}>{(scan.scan_id || scan.id || '').slice(-12)}</span>
+              <span style={{ marginLeft: 8, fontWeight: 700, color: (scan.total_vulnerabilities || 0) > 0 ? '#ff4757' : '#2ed573' }}>
+                {scan.total_vulnerabilities || 0}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Scan info */}
+      <div style={{ background: '#111922', border: '1px solid #1e2d3d', borderLeft: '4px solid #2ed573', borderRadius: 10, padding: 16, marginBottom: 16 }}>
+        <h3 style={{ color: '#2ed573', margin: 0, fontSize: 15 }}>âœ… Scan Complete</h3>
+        <p style={{ color: '#7a8a9e', fontSize: 12, margin: '6px 0 0' }}>
+          <span style={{ color: '#00d4ff', fontFamily: 'monospace' }}>{d.scan_id}</span>
+          <span style={{ margin: '0 8px' }}>Â·</span>
+          {d.file_name || d.fileName}
+          <span style={{ margin: '0 8px' }}>Â·</span>
+          {d.processing_time || '?'}s
+          <span style={{ margin: '0 8px' }}>Â·</span>
+          <span style={{ textTransform: 'capitalize', padding: '2px 8px', borderRadius: 4, background: 'rgba(0,212,255,0.1)', color: '#00d4ff', fontSize: 11 }}>{d.scan_mode || 'fast'}</span>
+        </p>
+      </div>
+
+      {/* Stats */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 16 }}>
+        {[
+          { l: 'Total', v: d.total_vulnerabilities || 0, c: '#00d4ff' },
+          { l: 'Critical', v: (d.severity_breakdown || {}).critical || 0, c: '#ff4757' },
+          { l: 'High', v: (d.severity_breakdown || {}).high || 0, c: '#ffa502' },
+          { l: 'Medium', v: (d.severity_breakdown || {}).medium || 0, c: '#ffd700' },
+        ].map(x => (
+          <div key={x.l} style={{ background: '#111922', border: '1px solid #1e2d3d', borderTop: `3px solid ${x.c}`, borderRadius: 8, padding: '14px 16px', textAlign: 'center' }}>
+            <p style={{ color: '#7a8a9e', fontSize: 10, textTransform: 'uppercase', letterSpacing: 0.5, margin: '0 0 6px' }}>{x.l}</p>
+            <p style={{ color: x.c, fontSize: 28, fontWeight: 700, margin: 0 }}>{x.v}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Tabs */}
+      <div style={{ display: 'flex', borderBottom: '1px solid #1e2d3d', marginBottom: 16 }}>
+        {['vulns', 'heatmap'].map(t => (
+          <button key={t} onClick={() => setTab(t)} style={{
+            padding: '12px 24px', background: 'none', border: 'none',
+            borderBottom: tab === t ? '2px solid #00d4ff' : '2px solid transparent',
+            color: tab === t ? '#00d4ff' : '#7a8a9e', fontWeight: 600, fontSize: 13, cursor: 'pointer',
+          }}>{t === 'vulns' ? 'ðŸ” Vulnerabilities' : 'ðŸ”¥ Rule-based Risk Highlights'}</button>
+        ))}
+      </div>
+
+      {/* Vulnerabilities */}
+      {tab === 'vulns' && (
+        <div style={{ background: '#111922', border: '1px solid #1e2d3d', borderRadius: 10, padding: 20, overflowX: 'auto' }}>
+          <p style={{ color: '#7a8a9e', fontSize: 11, marginBottom: 16 }}>
+            ðŸ“ <strong style={{ color: '#b0c0d0' }}>Vulnerability Localization</strong> â€” Rule-based detection + GraphGPS model evidence (model score is evidence only; final detection is rule-based)
+          </p>
+          {vulns.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: 30 }}><p style={{ color: '#2ed573', fontSize: 15 }}>âœ… No vulnerabilities detected</p></div>
+          ) : (
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr style={{ borderBottom: '2px solid #1e2d3d' }}>
+                  {['#', 'Line', 'Vulnerability Type', 'Risk Level', 'Confidence', 'Model score', 'Suggested Fix'].map(h => (
+                    <th key={h} style={{ textAlign: 'left', padding: '10px 12px', color: '#6a7a8e', fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {vulns.map((v, i) => {
+                  const risk = (v.risk_level || '').toUpperCase();
+                  const conf = v.confidence_score || 0;
+                  return (
+                    <tr key={i} style={{ borderBottom: '1px solid #1a1f2b' }}>
+                      <td style={{ padding: '10px 12px', color: '#5a6a7e', fontSize: 12 }}>{i + 1}</td>
+                      <td style={{ padding: '10px 12px', color: '#00d4ff', fontFamily: 'monospace', fontWeight: 600, fontSize: 13 }}>:{v.line}</td>
+                      <td style={{ padding: '10px 12px', color: '#e0e8f0', fontWeight: 500, fontSize: 13 }}>{v.vulnerability_type}</td>
+                      <td style={{ padding: '10px 12px' }}>
+                        <span style={{
+                          padding: '4px 10px', borderRadius: 5, fontSize: 11, fontWeight: 700,
+                          background: risk === 'CRITICAL' ? 'rgba(255,71,87,0.15)' : risk === 'HIGH' ? 'rgba(255,165,2,0.15)' : 'rgba(0,212,255,0.12)',
+                          color: risk === 'CRITICAL' ? '#ff4757' : risk === 'HIGH' ? '#ffa502' : '#00d4ff',
+                        }}>{risk || 'MEDIUM'}</span>
+                      </td>
+                      <td style={{ padding: '10px 12px', minWidth: 140 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <div style={{ flex: 1, height: 6, background: '#1a1f2b', borderRadius: 3 }}>
+                            <div style={{ height: '100%', width: `${conf * 100}%`, background: conf >= 0.8 ? '#ff4757' : conf >= 0.6 ? '#ffa502' : '#00d4ff', borderRadius: 3 }} />
+                          </div>
+                          <span style={{ fontWeight: 700, color: conf >= 0.8 ? '#ff4757' : conf >= 0.6 ? '#ffa502' : '#00d4ff', fontSize: 13, minWidth: 40, textAlign: 'right' }}>
+                            {(conf * 100).toFixed(0)}%
+                          </span>
+                        </div>
+                      </td>
+                      <td style={{ padding: '10px 12px', fontSize: 12, color: '#b0c0d0', minWidth: 110 }}>
+                        {v.model_probability != null ? (<span style={{ fontWeight: 700 }}>{(Number(v.model_probability) * 100).toFixed(0)}%</span>) : '-'}
+                        {v.model_function ? (<div style={{ color: '#6a7a8e', fontSize: 10 }}>{v.model_function}</div>) : null}
+                      </td>
+                      <td style={{ padding: '10px 12px', color: '#2ed573', fontSize: 12, maxWidth: 220 }}>{v.suggested_fix || 'Review code'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+
+      {/* Heatmap */}
+      {tab === 'heatmap' && (
+        <div style={{ background: '#111922', border: '1px solid #1e2d3d', borderRadius: 10, padding: 20 }}>
+          <p style={{ color: '#7a8a9e', fontSize: 11, marginBottom: 16 }}>
+            ðŸ”¥ <strong style={{ color: '#b0c0d0' }}>Rule-based Risk Highlights</strong> â€” Color intensity shows rule-based risk per line. Model score is evidence only; final detection is rule-based.
+          </p>
+          <div style={{ display: 'flex', gap: 24, marginBottom: 18, flexWrap: 'wrap' }}>
+            {[
+              { c: '#ff4757', l: 'â‰¥80% Critical' }, { c: '#ffa502', l: '60-79% High' },
+              { c: '#ffd700', l: '40-59% Medium' }, { c: '#00d4ff', l: '<40% Low' },
+            ].map(x => (
+              <div key={x.l} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ width: 16, height: 16, borderRadius: 4, background: x.c }} />
+                <span style={{ color: '#b0c0d0', fontSize: 11, fontWeight: 500 }}>{x.l}</span>
+              </div>
+            ))}
+          </div>
+          {heat.length === 0 ? (
+            <p style={{ color: '#7a8a9e', textAlign: 'center', padding: 30 }}>No risk-highlight data for this scan</p>
+          ) : (
+            <div style={{ background: '#0d1117', borderRadius: 8, padding: '8px 12px' }}>
+              {heat.slice(0, 30).map((h, i) => {
+                const imp = h.importance || 0;
+                const color = imp >= 0.8 ? '#ff4757' : imp >= 0.6 ? '#ffa502' : imp >= 0.4 ? '#ffd700' : '#00d4ff';
+                return (
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '6px 4px', borderBottom: i < heat.length - 1 ? '1px solid #1a1f2b' : 'none' }}>
+                    <span style={{ color: '#5a6a7e', fontSize: 11, fontFamily: 'monospace', fontWeight: 600, minWidth: 30 }}>L{h.line}</span>
+                    <div style={{ flex: 1, height: 10, background: '#1a1f2b', borderRadius: 5, overflow: 'hidden' }}>
+                      <div style={{ height: '100%', width: `${Math.max(imp * 100, 3)}%`, background: color, borderRadius: 5, transition: 'width 0.4s' }} />
+                    </div>
+                    <span style={{ color, fontSize: 12, fontWeight: 700, minWidth: 38, textAlign: 'right' }}>{(imp * 100).toFixed(0)}%</span>
+                    <span style={{ color: '#b0c0d0', fontSize: 11, fontFamily: 'monospace', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {(h.code || '').substring(0, 45)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// â”€â”€â”€ Styles â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+const st = {
+  pageTitle: { fontSize: 26, fontWeight: 700, color: '#ffffff', margin: 0, letterSpacing: '-0.3px' },
+  pageSubtitle: { fontSize: 13, color: '#7a8a9e', margin: '2px 0 0' },
+  sectionLabel: { color: '#b0c0d0', fontWeight: 600, fontSize: 13, marginBottom: 10 },
+  statCard: { background: '#111922', border: '1px solid #1e2d3d', borderRadius: 12, padding: '16px 18px' },
+  statLabel: { fontSize: 10, color: '#7a8a9e', fontWeight: 500, margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: 0.5 },
+  statValue: { fontSize: 26, fontWeight: 700, margin: 0 },
+  card: { background: '#111922', border: '1px solid #1e2d3d', borderRadius: 12, padding: 20 },
+  cardTitle: { color: '#fff', fontSize: 15, fontWeight: 600, margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 8 },
+  miniCard: { background: '#111922', border: '1px solid #1e2d3d', borderRadius: 10, padding: '12px 14px', textAlign: 'center' },
+  btnPrimary: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 18px', background: '#00d4ff', color: '#000', border: 'none', borderRadius: 8, fontWeight: 600, fontSize: 13, cursor: 'pointer' },
+  uploadArea: { border: '2px dashed #1e2d3d', borderRadius: 12, padding: '36px 20px', textAlign: 'center', background: '#111922', transition: 'all 0.2s' },
+  errorBox: { padding: '10px 14px', color: '#ff4757', background: 'rgba(255,71,87,0.08)', border: '1px solid rgba(255,71,87,0.25)', borderRadius: 8, marginTop: 12, fontSize: 12 },
+  th: { textAlign: 'left', padding: '8px 10px', color: '#7a8a9e', fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 },
+  td: { padding: '8px 10px', color: '#b0c0d0', fontSize: 12 },
+};
+=== AppShell.jsx ===
+/* Har page ke liye line-icon (id ke hisaab se) */
+const NAV_ICONS = {
+  dashboard: <><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></>,
+  scan: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
+  results: <><circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="8" r="2.5" /><circle cx="12" cy="18" r="2.5" /><path d="M8 7l8 1M7 8l4 8M17 10l-4 6" /></>,
+  validation: <><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>,
+  patch: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  ffipn: <><path d="M9 3h6M10 3v6L5 19a2 2 0 002 3h10a2 2 0 002-3l-5-10V3" /><path d="M8 15h8" /></>,
+  reports: <><path d="M6 2h9l5 5v15H6z" /><path d="M14 2v6h6M9 13h6M9 17h6" /></>,
+  evaluation: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  settings: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3h0a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5h0a1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8v0a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" /></>,
+};
+
+export function NavIcon({ id, size = 16 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {NAV_ICONS[id] || NAV_ICONS.dashboard}
+    </svg>
+  );
+}
+
+function LogoMark({ size = 30 }) {
+  return (
+    <svg className="xvs-logo" width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 1.5l12.6 7.25v14.5L16 30.5 3.4 23.25V8.75L16 1.5z" stroke="#2BE37C" strokeWidth="1.8" strokeLinejoin="round" fill="rgba(43,227,124,0.08)" />
+      <path d="M10.6 10.6l4 4M17.4 17.4l4 4M21.4 10.6l-4 4M14.6 17.4l-4 4" stroke="#2BE37C" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="16" cy="16" r="2.6" fill="#2BE37C" />
+    </svg>
+  );
+}
+
+export default function AppShell({ navItems, active, title, collapsed, onToggle, onSelect, user, onLogout, children }) {
+  const name = user?.fullName || 'User';
+  return (
+    <div className="xvs-root">
+      <style>{CSS}</style>
+
+      <aside id="app-sidebar" className={'xvs-side' + (collapsed ? ' xvs-collapsed' : '')}>
+        <div className="xvs-brandrow">
+          <LogoMark />
+          {!collapsed && <span className="xvs-word">X-<b>VISER</b></span>}
+          <button type="button" className="xvs-toggle" onClick={onToggle} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ transform: collapsed ? 'rotate(180deg)' : 'none' }}>
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <nav className="xvs-nav">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              title={collapsed ? item.label : undefined}
+              onClick={() => onSelect(item.id)}
+              className={'xvs-navitem' + (active === item.id ? ' on' : '')}
+            >
+              <NavIcon id={item.id} />
+              {!collapsed && <span>{item.label}</span>}
+            </button>
+          ))}
+        </nav>
+
+        <div className="xvs-userbox">
+          <div className="xvs-userrow">
+            <div className="xvs-avatar">{name[0].toUpperCase()}</div>
+            {!collapsed && (
+              <div className="xvs-usertext">
+                <div className="xvs-username">{name}</div>
+                <div className="xvs-userrole">Security Analyst</div>
+              </div>
+            )}
+          </div>
+          <button type="button" className="xvs-navitem xvs-signout" onClick={onLogout} title={collapsed ? 'Sign out' : undefined}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+            </svg>
+            {!collapsed && <span>Sign out</span>}
+          </button>
+        </div>
+      </aside>
+
+      <div className="xvs-col">
+        <header id="app-header" className="xvs-header">
+          <div className="xvs-crumb"><span>X-VISER</span><i>/</i><b>{title}</b></div>
+          <div className="xvs-avatar xvs-avatar-sm" title={name}>{name[0].toUpperCase()}</div>
+        </header>
+        <main id="app-main" className="xvs-main">{children}</main>
+      </div>
+    </div>
+  );
+}
+
+/* Fonts Google Fonts se aate hain (internet chahiye); warna Segoe UI / Consolas par fallback. */
+const CSS = `
+
+.xvs-root, .xvs-root * { box-sizing: border-box; }
+.xvs-root {
+  --g: #2BE37C; --g-dim: #123A27; --g-deep: #06281A; --ink: #020403; --panel: #050A07; --mute: #8FA399;
+  --sans: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Space Mono', Consolas, 'Courier New', monospace;
+  display: flex; min-height: 100vh; background: var(--ink); color: #fff; font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.xvs-side { width: 224px; flex-shrink: 0; background: #030705; border-right: 1px solid var(--g-dim); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow: hidden; transition: width .2s; }
+.xvs-side.xvs-collapsed { width: 68px; }
+.xvs-brandrow { height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 18px; border-bottom: 1px solid var(--g-dim); }
+.xvs-collapsed .xvs-brandrow { padding: 0; justify-content: center; flex-direction: column; gap: 4px; height: 76px; }
+.xvs-logo { flex: none; filter: drop-shadow(0 0 8px rgba(43,227,124,0.4)); }
+.xvs-word { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; display: inline-block; transform: skewX(-8deg); white-space: nowrap; }
+.xvs-word b { color: var(--g); font-weight: 700; }
+.xvs-toggle { margin-left: auto; background: none; border: none; color: var(--mute); cursor: pointer; padding: 6px; display: flex; }
+.xvs-collapsed .xvs-toggle { margin-left: 0; }
+.xvs-toggle:hover { color: var(--g); }
+.xvs-nav { flex: 1; padding: 14px 0; overflow-y: auto; }
+.xvs-navitem { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 18px; background: transparent; border: none; border-left: 3px solid transparent; color: var(--mute); font-family: var(--sans); font-size: 13.5px; font-weight: 500; cursor: pointer; text-align: left; white-space: nowrap; transition: color .15s, background .15s; }
+.xvs-collapsed .xvs-navitem { justify-content: center; padding: 12px 0; }
+.xvs-navitem:hover { color: #fff; background: rgba(43,227,124,0.04); }
+.xvs-navitem.on { color: #fff; background: rgba(43,227,124,0.08); border-left-color: var(--g); }
+.xvs-navitem.on svg { color: var(--g); }
+.xvs-navitem:focus-visible, .xvs-toggle:focus-visible { outline: 2px solid rgba(43,227,124,0.7); outline-offset: -2px; }
+.xvs-userbox { border-top: 1px solid var(--g-dim); padding: 14px 0 10px; }
+.xvs-userrow { display: flex; align-items: center; gap: 10px; padding: 0 20px 8px; }
+.xvs-collapsed .xvs-userrow { justify-content: center; padding: 0 0 8px; }
+.xvs-avatar { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid rgba(43,227,124,0.5); background: rgba(43,227,124,0.1); color: var(--g); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.xvs-avatar-sm { width: 32px; height: 32px; font-size: 13px; }
+.xvs-usertext { min-width: 0; }
+.xvs-username { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xvs-userrole { font-size: 11px; color: var(--mute); }
+.xvs-signout { padding-top: 9px; padding-bottom: 9px; }
+
+.xvs-col { flex: 1; min-width: 0; position: relative; }
+.xvs-col::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 460px; background: radial-gradient(800px 360px at 20% 0%, rgba(43,227,124,0.10), transparent 70%); pointer-events: none; }
+.xvs-header { position: sticky; top: 0; z-index: 10; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid var(--g-dim); background: rgba(2,4,3,0.88); backdrop-filter: blur(6px); }
+.xvs-crumb { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); display: flex; gap: 10px; align-items: center; }
+.xvs-crumb i { font-style: normal; color: #3d5246; }
+.xvs-crumb b { color: #fff; font-weight: 700; }
+.xvs-main { position: relative; padding: 24px 28px 48px; max-width: 1240px; }
+`;
+=== api.js ===
+/**
+ * X-VISER API Service
+ * FastAPI Backend Integration
+ */
+
+const API_BASE = 'http://localhost:5000/api';
+
+class ApiService {
+  constructor() {
+    this.token = localStorage.getItem('token');
+  }
+
+  setToken(token) {
+    this.token = token;
+    if (token) {
+      localStorage.setItem('token', token);
+    } else {
+      localStorage.removeItem('token');
+    }
+  }
+
+  getHeaders(isFormData = false) {
+    const headers = {};
+    if (!isFormData) {
+      headers['Content-Type'] = 'application/json';
+    }
+    if (this.token) {
+      headers['Authorization'] = `Bearer ${this.token}`;
+    }
+    return headers;
+  }
+
+  async handleResponse(response) {
+    const data = await response.json();
+    if (!response.ok) {
+      const msg = data.detail || data.error || JSON.stringify(data);
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  // â”€â”€â”€ Auth Endpoints â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  async register(fullName, email, password) {
+    const res = await fetch(`${API_BASE}/auth/register`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ fullName, email, password }),
+    });
+    return this.handleResponse(res);
+  }
+
+  async login(email, password) {
+    const res = await fetch(`${API_BASE}/auth/login`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await this.handleResponse(res);
+    if (data.access_token) {
+      this.setToken(data.access_token);
+    }
+    return data;
+  }
+
+  async updateProfile(fullName, organization) {
+    const res = await fetch(`${API_BASE}/auth/profile`, {
+      method: 'PUT',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ fullName, organization }),
+    });
+    return this.handleResponse(res);
+  }
+
+  async changePassword(currentPassword, newPassword) {
+    const res = await fetch(`${API_BASE}/auth/change-password`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+    return this.handleResponse(res);
+  }
+
+  async deleteAccount(password) {
+    const res = await fetch(`${API_BASE}/auth/delete-account`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ password }),
+    });
+    return this.handleResponse(res);
+  }
+
+  async getProfile() {
+    const res = await fetch(`${API_BASE}/auth/me`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  // â”€â”€â”€ Module 2: Detect Vulnerabilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  async uploadAndAnalyze(file, scanMode = 'fast') {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('scan_mode', scanMode);
+
+    const res = await fetch(`${API_BASE}/module2/detect`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${this.token}`,
+      },
+      body: formData,
+    });
+    return this.handleResponse(res);
+  }
+
+  // â”€â”€â”€ Module 2: Get Scans â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  async getScans() {
+    const res = await fetch(`${API_BASE}/module2/scans`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  async getScan(scanId) {
+    const res = await fetch(`${API_BASE}/module2/scans/${scanId}`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  // â”€â”€â”€ Module 2: Stats â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  async getStats() {
+    const res = await fetch(`${API_BASE}/module2/stats`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+    // â”€â”€â”€ Module 3: Exploit Validation (KLEE) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  async validateAllFindings(scanId, limit = 5) {
+    const res = await fetch(`${API_BASE}/module3/validate-all/${scanId}?limit=${limit}`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  async validateOneFinding(scanId, vulnerabilityIndex) {
+    const res = await fetch(`${API_BASE}/module3/validate/${scanId}/${vulnerabilityIndex}`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  async getValidationResults(scanId) {
+    const res = await fetch(`${API_BASE}/module3/results/${scanId}`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+  
+    // â”€â”€â”€ Module 4: LLM-Enhanced Patch Generation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  async generatePatches(scanId, vulnerabilityIndex, deepVerification = false) {
+    const res = await fetch(
+      `${API_BASE}/module4/generate/${scanId}/${vulnerabilityIndex}?deep_verification=${deepVerification}`,
+      { method: 'POST', headers: this.getHeaders() }
+    );
+    return this.handleResponse(res);
+  }
+
+  async regeneratePatches(scanId, vulnerabilityIndex, feedback = null, deepVerification = false) {
+    const res = await fetch(`${API_BASE}/module4/regenerate/${scanId}/${vulnerabilityIndex}`, {
+      method: 'POST',
+      headers: { ...this.getHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ feedback, deep_verification: deepVerification }),
+    });
+    return this.handleResponse(res);
+  }
+
+  async acceptPatch(scanId, vulnerabilityIndex, patchId) {
+    const res = await fetch(`${API_BASE}/module4/patches/${scanId}/${vulnerabilityIndex}/${patchId}/accept`, {
+      method: 'POST', headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  async rejectPatch(scanId, vulnerabilityIndex, patchId) {
+    const res = await fetch(`${API_BASE}/module4/patches/${scanId}/${vulnerabilityIndex}/${patchId}/reject`, {
+      method: 'POST', headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  async listPatches(scanId) {
+    const res = await fetch(`${API_BASE}/module4/patches/${scanId}`, { headers: this.getHeaders() });
+    return this.handleResponse(res);
+  }
+
+    // â”€â”€â”€ Module 5: Hybrid Patch Validation (FFIPN) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  async validatePatchFFIPN(scanId, vulnerabilityIndex, patchId, runFuzz = true, fuzzIterations = 200) {
+    const res = await fetch(`${API_BASE}/module5/validate/${scanId}/${vulnerabilityIndex}/${patchId}`, {
+      method: 'POST',
+      headers: { ...this.getHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ run_fuzz: runFuzz, fuzz_iterations: fuzzIterations }),
+    });
+    return this.handleResponse(res);
+  }
+
+  async getFFIPNResult(scanId, vulnerabilityIndex, patchId) {
+    const res = await fetch(`${API_BASE}/module5/result/${scanId}/${vulnerabilityIndex}/${patchId}`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  // Powers the thumbs up/down widget on the Patch Validation FFIPN
+  // dashboard - label is 1 (good patch) or 0 (not a good patch).
+  // Writes straight into backend/data/ffipn_training_log.jsonl so the
+  // next `python -m module5.train_ffipn` run can use it.
+  async labelPatch(scanId, vulnerabilityIndex, patchId, label) {
+    const res = await fetch(`${API_BASE}/module5/label/${scanId}/${vulnerabilityIndex}/${patchId}`, {
+      method: 'POST',
+      headers: { ...this.getHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ label }),
+    });
+    return this.handleResponse(res);
+  }
+
+    // â”€â”€â”€ Module 6: Explainable Reporting â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  async getScanReport(scanId) {
+    const res = await fetch(`${API_BASE}/module6/report/${scanId}`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  // Module 7: Evaluation & Benchmarking
+  async getModule7Summary() {
+    const res = await fetch(`${API_BASE}/module7/summary`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  // â”€â”€â”€ Logout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  logout() {
+    this.setToken(null);
+  }
+}
+
+// Singleton instance
+const api = new ApiService();
+export default api;
+=== Dashboard.jsx.bak_before_newscan ===
+import { useState, useEffect } from 'react';
+import { useScans } from '../context/ScanContext';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import api from '../services/api';
+import ValidationPage from './ValidationPage';
+import PatchGenerationPage from './PatchGenerationPage';
+import PatchValidationPage from './PatchValidationPage';
+import ReportsPage from './ReportsPage';
+import EvaluationPage from './EvaluationPage';
+import AppShell from './AppShell';
+import DashboardHome from './DashboardHome';
+
+// â”€â”€â”€ Icons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+const Icon = ({ d, size = 18, color }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color || 'currentColor'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+);
+
+const icons = {
+  dashboard: "M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z",
+  scan: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z",
+  graph: "M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z",
+  logout: "M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9",
+  alert: "M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01",
+  upload: "M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12",
+  shield: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+  chevron: "M9 18l6-6-6-6",
+  zap: "M13 2L3 14h9l-1 8 10-12h-9l1-8z",
+  clock: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2",
+  check: "M9 12l2 2 4-4",
+  target: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 18a6 6 0 100-12 6 6 0 000 12zM12 14a2 2 0 100-4 2 2 0 000 4z",
+  pie: "M21.21 15.89A10 10 0 118 2.83M22 12A10 10 0 0012 2v10z",
+  eye: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 9a3 3 0 100 6 3 3 0 000-6z",
+  bar: "M18 20V10M12 20V4M6 20v-6",
+  layers: "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5",
+  x: "M18 6L6 18M6 6l12 12",
+  file: "M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6",
+  flask: "M9 2v6.5L3.5 18a2 2 0 001.7 3h13.6a2 2 0 001.7-3L15 8.5V2M9 2h6M9 15h6",
+  report: "M9 12h6M9 16h6M9 8h1M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6",
+};
+
+const navItems = [
+  { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+  { id: 'scan', label: 'New Scan', icon: 'scan' },
+  { id: 'results', label: 'Detection Results', icon: 'graph' },
+  { id: 'validation', label: 'Exploit Validation', icon: 'shield' },
+  { id: 'patch', label: 'Patch Generation', icon: 'zap' },
+  { id: 'ffipn', label: 'Patch Validation', icon: 'flask' },
+  { id: 'reports', label: 'Reports', icon: 'report' },
+  { id: 'evaluation', label: 'Evaluation', icon: 'bar' },
+];
+
+// â”€â”€â”€ PIE CHART COMPONENT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// eslint-disable-next-line no-unused-vars
+function PieChart({ critical, high, medium, low }) {
+  const total = critical + high + medium + low || 1;
+  const data = [
+    { label: 'Critical', value: critical, color: '#ff4757' },
+    { label: 'High', value: high, color: '#ffa502' },
+    { label: 'Medium', value: medium, color: '#00d4ff' },
+    { label: 'Low', value: low, color: '#2ed573' },
+  ];
+
+  let cumulative = 0;
+  const slices = data.map(d => {
+    const start = cumulative;
+    cumulative += (d.value / total) * 360;
+    return { ...d, start, end: cumulative };
+  });
+
+  const polarToCartesian = (cx, cy, r, angle) => {
+    const rad = (angle - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  };
+
+  const describeArc = (cx, cy, r, startAngle, endAngle) => {
+    if (endAngle - startAngle >= 360) {
+      const s = polarToCartesian(cx, cy, r, 0);
+      const e = polarToCartesian(cx, cy, r, 359.9);
+      return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 1 1 ${e.x} ${e.y} Z`;
+    }
+    const s = polarToCartesian(cx, cy, r, startAngle);
+    const e = polarToCartesian(cx, cy, r, endAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+    return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 ${largeArc} 1 ${e.x} ${e.y} Z`;
+  };
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 24, justifyContent: 'center' }}>
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        {slices.map((s, i) => (
+          <path key={i} d={describeArc(70, 70, 60, s.start, s.end)} fill={s.color} opacity="0.9" />
+        ))}
+        <circle cx="70" cy="70" r="35" fill="#0d1117" />
+        <text x="70" y="66" textAnchor="middle" fill="#fff" fontSize="16" fontWeight="700">{critical + high + medium + low}</text>
+        <text x="70" y="82" textAnchor="middle" fill="#7a8a9e" fontSize="10">Total</text>
+      </svg>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        {data.map(d => (
+          <div key={d.label} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ width: 10, height: 10, borderRadius: 2, background: d.color }} />
+            <span style={{ color: '#7a8a9e', fontSize: 12 }}>{d.label}</span>
+            <span style={{ color: d.color, fontWeight: 700, fontSize: 14, marginLeft: 'auto' }}>{d.value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// â”€â”€â”€ VULNERABILITY TYPE BREAKDOWN (replaces broken heatmap preview) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Aggregates vulnerability types from ALL scans and shows a ranked bar chart.
+// This is far more useful: shows WHAT kinds of bugs your codebase has most.
+// eslint-disable-next-line no-unused-vars
+function VulnTypeBreakdown({ scans }) {
+  // Count each vulnerability type across all scans
+  const typeCounts = {};
+  scans.forEach(scan => {
+    (scan.vulnerabilities || []).forEach(v => {
+      const t = v.vulnerability_type || 'Unknown';
+      typeCounts[t] = (typeCounts[t] || 0) + 1;
+    });
+  });
+
+  const sorted = Object.entries(typeCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6); // top 6 types
+
+  const maxVal = sorted[0]?.[1] || 1;
+
+  // Color by rank
+  const rankColors = ['#ff4757', '#ffa502', '#ffd700', '#00d4ff', '#2ed573', '#a29bfe'];
+
+  if (sorted.length === 0) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: 140, gap: 8 }}>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1e2d3d" strokeWidth="1.5">
+          <path d="M18 20V10M12 20V4M6 20v-6" />
+        </svg>
+        <p style={{ color: '#3a4a5e', fontSize: 12, textAlign: 'center' }}>
+          Run a scan to see<br />vulnerability type breakdown
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+      {sorted.map(([type, count], i) => {
+        const pct = Math.round((count / maxVal) * 100);
+        const color = rankColors[i] || '#7a8a9e';
+        // Shorten long type names
+        const label = type.length > 28 ? type.slice(0, 26) + 'â€¦' : type;
+        return (
+          <div key={type} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {/* Rank badge */}
+            <span style={{
+              minWidth: 18, height: 18, borderRadius: 4,
+              background: `${color}20`, color, fontSize: 9, fontWeight: 700,
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}>#{i + 1}</span>
+
+            {/* Bar */}
+            <div style={{ flex: 1 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 3 }}>
+                <span style={{ color: '#b0c0d0', fontSize: 10, fontWeight: 500 }}>{label}</span>
+                <span style={{ color, fontSize: 10, fontWeight: 700 }}>{count}x</span>
+              </div>
+              <div style={{ height: 5, background: '#1a1f2b', borderRadius: 3, overflow: 'hidden' }}>
+                <div style={{
+                  height: '100%',
+                  width: `${pct}%`,
+                  background: color,
+                  borderRadius: 3,
+                  transition: 'width 0.6s ease',
+                }} />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// â”€â”€â”€ SCAN PAGE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// onScanComplete(scanData) â€” parent calls this to navigate to Detection Results
+function ScanPage({ onScanComplete }) {
+  const { addScan } = useScans();
+  const [scanMode, setScanMode] = useState('fast');
+  const [file, setFile] = useState(null);
+  const [dragActive, setDragActive] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  // Brief success flash before redirect
+  const [scanDone, setScanDone] = useState(false);
+
+  const handleDrag = (e) => { e.preventDefault(); e.stopPropagation(); setDragActive(e.type === 'dragenter' || e.type === 'dragover'); };
+  const handleDrop = (e) => {
+    e.preventDefault(); e.stopPropagation(); setDragActive(false);
+    if (e.dataTransfer.files?.[0]) { setFile(e.dataTransfer.files[0]); setError(null); setScanDone(false); }
+  };
+  const handleFileSelect = (e) => {
+    if (e.target.files?.[0]) { setFile(e.target.files[0]); setError(null); setScanDone(false); }
+  };
+
+  const handleScan = async () => {
+    if (!file) { setError('Please select a file'); return; }
+    setLoading(true); setError(null); setScanDone(false);
+    try {
+      const data = await api.uploadAndAnalyze(file, scanMode);
+      // Save to context (persists to localStorage via ScanContext)
+      addScan(data);
+      setScanDone(true);
+      // Short delay so user sees success flash, then navigate to Detection Results
+      setTimeout(() => {
+        if (onScanComplete) onScanComplete(data);
+      }, 900);
+    } catch (err) {
+      setError(err.message || 'Scan failed');
+    } finally { setLoading(false); }
+  };
+
+  return (
+    <div style={{ maxWidth: 900, margin: '0 auto' }}>
+      <div style={{ marginBottom: 24 }}>
+        <h1 style={st.pageTitle}>New Scan</h1>
+        <p style={st.pageSubtitle}>Upload C/C++ file</p>
+      </div>
+
+      {/* Upload */}
+      <div onDragEnter={handleDrag} onDragLeave={handleDrag} onDragOver={handleDrag} onDrop={handleDrop}
+        style={{ ...st.uploadArea, borderColor: dragActive ? '#00d4ff' : file ? '#2ed573' : '#1e2d3d' }}>
+        <input type="file" accept=".c,.cpp,.h,.hpp,.zip" onChange={handleFileSelect} style={{ display: 'none' }} id="fileInput" />
+        <label htmlFor="fileInput" style={{ cursor: 'pointer', textAlign: 'center', display: 'block' }}>
+          <Icon d={icons.upload} size={40} color="#00d4ff" />
+          {file ? (
+            <>
+              <p style={{ color: '#2ed573', fontWeight: 600, marginTop: 12 }}>{file.name}</p>
+              <p style={{ color: '#7a8a9e', fontSize: 13 }}>{(file.size / 1024).toFixed(1)} KB</p>
+            </>
+          ) : (
+            <>
+              <p style={{ color: '#fff', fontWeight: 600, marginTop: 12 }}>Drop your C/C++ file here</p>
+              <p style={{ color: '#7a8a9e', fontSize: 13 }}>.c .cpp .h .zip supported</p>
+            </>
+          )}
+        </label>
+      </div>
+
+      {/* Scan Mode */}
+      <div style={{ marginTop: 20 }}>
+        <p style={st.sectionLabel}>Scan Mode</p>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {[
+            { id: 'fast', label: 'Fast', desc: 'AST only â€” quickest scan', icon: 'zap' },
+            { id: 'standard', label: 'Standard', desc: '+ PDG â€” full graph-based detection', icon: 'clock' },
+            { id: 'deep', label: 'Deep', desc: '+ Auto exploit validation & patch generation', icon: 'shield' },
+          ].map(m => (
+            <div key={m.id} onClick={() => setScanMode(m.id)} style={{
+              flex: 1, padding: 14, borderRadius: 10, cursor: 'pointer',
+              border: scanMode === m.id ? '2px solid #00d4ff' : '1px solid #1e2d3d',
+              background: scanMode === m.id ? 'rgba(0,212,255,0.08)' : '#111922',
+            }}>
+              <Icon d={icons[m.icon]} size={18} color={scanMode === m.id ? '#00d4ff' : '#7a8a9e'} />
+              <p style={{ color: '#fff', fontWeight: 600, fontSize: 14, margin: '8px 0 2px' }}>{m.label}</p>
+              <p style={{ color: '#7a8a9e', fontSize: 12 }}>{m.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <button onClick={handleScan} disabled={loading || !file || scanDone} style={{ ...st.btnPrimary, marginTop: 20, opacity: loading || !file || scanDone ? 0.5 : 1 }}>
+        {loading ? 'â³ Analyzing...' : scanDone ? 'âœ… Done! Redirectingâ€¦' : 'Start Analysis'}
+      </button>
+
+      {error && <div style={st.errorBox}>âš  {error}</div>}
+
+      {/* Success flash â€” shown for ~0.9s before redirect */}
+      {scanDone && (
+        <div style={{
+          marginTop: 20, padding: '18px 20px', borderRadius: 12,
+          background: 'rgba(46,213,115,0.08)', border: '1px solid rgba(46,213,115,0.3)',
+          display: 'flex', alignItems: 'center', gap: 14,
+        }}>
+          <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(46,213,115,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>âœ…</div>
+          <div>
+            <p style={{ color: '#2ed573', fontWeight: 700, fontSize: 15, margin: 0 }}>Scan Complete!</p>
+            <p style={{ color: '#7a8a9e', fontSize: 12, margin: '2px 0 0' }}>Opening Detection Resultsâ€¦</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// â”€â”€â”€ FILTERED DETECTION VIEW (shown when stat card clicked) â”€â”€â”€â”€â”€
+function FilteredDetectionView({ filter, scans, onBack }) {
+  // filter: 'critical' | 'high' | 'medium' | 'low' | 'total'
+  const filterLabel = {
+    critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low', total: 'All',
+  };
+  const filterColor = {
+    critical: '#ff4757', high: '#ffa502', medium: '#ffd700', low: '#2ed573', total: '#00d4ff',
+  };
+
+  // Collect all matching vulnerabilities with file info
+  const rows = [];
+  scans.forEach(scan => {
+    (scan.vulnerabilities || []).forEach(v => {
+      const risk = (v.risk_level || '').toLowerCase();
+      if (filter === 'total' || risk === filter) {
+        rows.push({
+          ...v,
+          file_name: scan.file_name || scan.fileName || 'Unknown file',
+          scan_id: scan.scan_id || scan.id || 'â€”',
+        });
+      }
+    });
+  });
+
+  // Group by file for summary
+  const fileMap = {};
+  rows.forEach(r => {
+    if (!fileMap[r.file_name]) fileMap[r.file_name] = 0;
+    fileMap[r.file_name]++;
+  });
+
+  const color = filterColor[filter] || '#00d4ff';
+  const label = filterLabel[filter] || 'All';
+
+  return (
+    <div style={{ maxWidth: 980, margin: '0 auto' }}>
+      {/* Header */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 24 }}>
+        <button onClick={onBack} style={{
+          background: '#111922', border: '1px solid #1e2d3d', borderRadius: 8,
+          color: '#7a8a9e', cursor: 'pointer', padding: '6px 12px', fontSize: 12,
+          display: 'flex', alignItems: 'center', gap: 6,
+        }}>
+          â† Back
+        </button>
+        <div>
+          <h1 style={{ ...st.pageTitle, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ color, fontSize: 28, fontWeight: 800 }}>{rows.length}</span>
+            <span style={{ color: '#fff' }}>{label} Vulnerabilities</span>
+          </h1>
+          <p style={st.pageSubtitle}>
+            Across {Object.keys(fileMap).length} file(s) Â· {scans.length} total scan(s)
+          </p>
+        </div>
+      </div>
+
+      {/* File Summary Cards */}
+      {Object.keys(fileMap).length > 0 && (
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 20 }}>
+          {Object.entries(fileMap).map(([fname, cnt]) => (
+            <div key={fname} style={{
+              background: '#111922', border: `1px solid ${color}40`, borderRadius: 10,
+              padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 10,
+            }}>
+              <Icon d={icons.file} size={14} color={color} />
+              <div>
+                <p style={{ color: '#e0e8f0', fontSize: 12, fontWeight: 600, margin: 0 }}>{fname}</p>
+                <p style={{ color, fontSize: 11, margin: '2px 0 0' }}>{cnt} {label.toLowerCase()} vuln{cnt !== 1 ? 's' : ''}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Vulnerabilities Table */}
+      <div style={st.card}>
+        {rows.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: 40 }}>
+            <p style={{ color: '#2ed573', fontSize: 15 }}>âœ… No {label.toLowerCase()} vulnerabilities found</p>
+          </div>
+        ) : (
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr style={{ borderBottom: '2px solid #1e2d3d' }}>
+                  {['#', 'File', 'Line', 'Vulnerability Type', 'Risk', 'Confidence', 'Fix Suggestion'].map(h => (
+                    <th key={h} style={st.th}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((v, i) => {
+                  const risk = (v.risk_level || '').toUpperCase();
+                  const conf = v.confidence_score || 0;
+                  const rColor = risk === 'CRITICAL' ? '#ff4757' : risk === 'HIGH' ? '#ffa502' : risk === 'MEDIUM' ? '#ffd700' : '#2ed573';
+                  return (
+                    <tr key={i} style={{ borderBottom: '1px solid #1a1f2b' }}>
+                      <td style={{ ...st.td, color: '#5a6a7e' }}>{i + 1}</td>
+                      <td style={{ ...st.td, color: '#00d4ff', fontFamily: 'monospace', fontSize: 11 }}>{v.file_name}</td>
+                      <td style={{ ...st.td, color: '#00d4ff', fontFamily: 'monospace' }}>:{v.line}</td>
+                      <td style={{ ...st.td, color: '#e0e8f0', fontWeight: 500 }}>{v.vulnerability_type}</td>
+                      <td style={st.td}>
+                        <span style={{
+                          padding: '3px 10px', borderRadius: 4, fontSize: 11, fontWeight: 700,
+                          background: `${rColor}20`, color: rColor,
+                        }}>{risk || 'MEDIUM'}</span>
+                      </td>
+                      <td style={{ ...st.td, minWidth: 130 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <div style={{ flex: 1, height: 5, background: '#1a1f2b', borderRadius: 2 }}>
+                            <div style={{ height: '100%', width: `${conf * 100}%`, background: conf >= 0.8 ? '#ff4757' : '#ffa502', borderRadius: 2 }} />
+                          </div>
+                          <span style={{ color: conf >= 0.8 ? '#ff4757' : '#ffa502', fontWeight: 700, fontSize: 12, minWidth: 36 }}>
+                            {(conf * 100).toFixed(0)}%
+                          </span>
+                        </div>
+                      </td>
+                      <td style={{ ...st.td, color: '#2ed573', fontSize: 11 }}>{v.suggested_fix || 'Review code'}</td>
+                    </tr>
+                  );
+                })}

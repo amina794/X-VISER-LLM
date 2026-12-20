@@ -1,0 +1,941 @@
+{
+  "file_path": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+  "file_name": "sample_program.cpp",
+  "language": "C++",
+  "ast_tree": {
+    "kind": "CursorKind.TRANSLATION_UNIT",
+    "kind_id": 350,
+    "spelling": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+    "display_name": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+    "location": {
+      "file": null,
+      "line": 0,
+      "column": 0
+    },
+    "extent": {
+      "start_line": 1,
+      "end_line": 37
+    },
+    "type": "TypeKind.INVALID",
+    "type_spelling": "",
+    "children": [
+      {
+        "kind": "CursorKind.CLASS_DECL",
+        "kind_id": 4,
+        "spelling": "DataProcessor",
+        "display_name": "DataProcessor",
+        "location": {
+          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+          "line": 4,
+          "column": 7
+        },
+        "extent": {
+          "start_line": 4,
+          "end_line": 30
+        },
+        "type": "TypeKind.RECORD",
+        "type_spelling": "DataProcessor",
+        "children": [
+          {
+            "kind": "CursorKind.CXX_ACCESS_SPEC_DECL",
+            "kind_id": 39,
+            "spelling": "",
+            "display_name": "",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+              "line": 5,
+              "column": 1
+            },
+            "extent": {
+              "start_line": 5,
+              "end_line": 5
+            },
+            "type": "TypeKind.INVALID",
+            "type_spelling": "",
+            "children": [],
+            "depth": 2,
+            "child_count": 0
+          },
+          {
+            "kind": "CursorKind.FIELD_DECL",
+            "kind_id": 6,
+            "spelling": "data",
+            "display_name": "data",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+              "line": 6,
+              "column": 11
+            },
+            "extent": {
+              "start_line": 6,
+              "end_line": 6
+            },
+            "type": "TypeKind.POINTER",
+            "type_spelling": "char *",
+            "children": [],
+            "depth": 2,
+            "child_count": 0
+          },
+          {
+            "kind": "CursorKind.FIELD_DECL",
+            "kind_id": 6,
+            "spelling": "size",
+            "display_name": "size",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+              "line": 7,
+              "column": 12
+            },
+            "extent": {
+              "start_line": 7,
+              "end_line": 7
+            },
+            "type": "TypeKind.TYPEDEF",
+            "type_spelling": "size_t",
+            "children": [
+              {
+                "kind": "CursorKind.TYPE_REF",
+                "kind_id": 43,
+                "spelling": "size_t",
+                "display_name": "size_t",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                  "line": 7,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 7,
+                  "end_line": 7
+                },
+                "type": "TypeKind.TYPEDEF",
+                "type_spelling": "size_t",
+                "children": [],
+                "depth": 3,
+                "child_count": 0
+              }
+            ],
+            "depth": 2,
+            "child_count": 1
+          },
+          {
+            "kind": "CursorKind.CXX_ACCESS_SPEC_DECL",
+            "kind_id": 39,
+            "spelling": "",
+            "display_name": "",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+              "line": 9,
+              "column": 1
+            },
+            "extent": {
+              "start_line": 9,
+              "end_line": 9
+            },
+            "type": "TypeKind.INVALID",
+            "type_spelling": "",
+            "children": [],
+            "depth": 2,
+            "child_count": 0
+          },
+          {
+            "kind": "CursorKind.CONSTRUCTOR",
+            "kind_id": 24,
+            "spelling": "DataProcessor",
+            "display_name": "DataProcessor(const char *)",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+              "line": 10,
+              "column": 5
+            },
+            "extent": {
+              "start_line": 10,
+              "end_line": 14
+            },
+            "type": "TypeKind.FUNCTIONPROTO",
+            "type_spelling": "void (const char *)",
+            "children": [
+              {
+                "kind": "CursorKind.PARM_DECL",
+                "kind_id": 10,
+                "spelling": "input",
+                "display_name": "input",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                  "line": 10,
+                  "column": 31
+                },
+                "extent": {
+                  "start_line": 10,
+                  "end_line": 10
+                },
+                "type": "TypeKind.POINTER",
+                "type_spelling": "const char *",
+                "children": [],
+                "depth": 3,
+                "child_count": 0
+              },
+              {
+                "kind": "CursorKind.COMPOUND_STMT",
+                "kind_id": 202,
+                "spelling": "",
+                "display_name": "",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                  "line": 10,
+                  "column": 38
+                },
+                "extent": {
+                  "start_line": 10,
+                  "end_line": 14
+                },
+                "type": "TypeKind.INVALID",
+                "type_spelling": "",
+                "children": [
+                  {
+                    "kind": "CursorKind.BINARY_OPERATOR",
+                    "kind_id": 114,
+                    "spelling": "=",
+                    "display_name": "=",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                      "line": 11,
+                      "column": 9
+                    },
+                    "extent": {
+                      "start_line": 11,
+                      "end_line": 11
+                    },
+                    "type": "TypeKind.DEPENDENT",
+                    "type_spelling": "<dependent type>",
+                    "children": [
+                      {
+                        "kind": "CursorKind.MEMBER_REF_EXPR",
+                        "kind_id": 102,
+                        "spelling": "size",
+                        "display_name": "size",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                          "line": 11,
+                          "column": 9
+                        },
+                        "extent": {
+                          "start_line": 11,
+                          "end_line": 11
+                        },
+                        "type": "TypeKind.TYPEDEF",
+                        "type_spelling": "size_t",
+                        "children": [],
+                        "depth": 5,
+                        "child_count": 0
+                      }
+                    ],
+                    "depth": 4,
+                    "child_count": 1
+                  },
+                  {
+                    "kind": "CursorKind.BINARY_OPERATOR",
+                    "kind_id": 114,
+                    "spelling": "=",
+                    "display_name": "=",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                      "line": 12,
+                      "column": 9
+                    },
+                    "extent": {
+                      "start_line": 12,
+                      "end_line": 12
+                    },
+                    "type": "TypeKind.POINTER",
+                    "type_spelling": "char *",
+                    "children": [
+                      {
+                        "kind": "CursorKind.MEMBER_REF_EXPR",
+                        "kind_id": 102,
+                        "spelling": "data",
+                        "display_name": "data",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                          "line": 12,
+                          "column": 9
+                        },
+                        "extent": {
+                          "start_line": 12,
+                          "end_line": 12
+                        },
+                        "type": "TypeKind.POINTER",
+                        "type_spelling": "char *",
+                        "children": [],
+                        "depth": 5,
+                        "child_count": 0
+                      },
+                      {
+                        "kind": "CursorKind.CXX_NEW_EXPR",
+                        "kind_id": 134,
+                        "spelling": "",
+                        "display_name": "",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                          "line": 12,
+                          "column": 16
+                        },
+                        "extent": {
+                          "start_line": 12,
+                          "end_line": 12
+                        },
+                        "type": "TypeKind.POINTER",
+                        "type_spelling": "char *",
+                        "children": [
+                          {
+                            "kind": "CursorKind.BINARY_OPERATOR",
+                            "kind_id": 114,
+                            "spelling": "+",
+                            "display_name": "+",
+                            "location": {
+                              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                              "line": 12,
+                              "column": 25
+                            },
+                            "extent": {
+                              "start_line": 12,
+                              "end_line": 12
+                            },
+                            "type": "TypeKind.TYPEDEF",
+                            "type_spelling": "size_t",
+                            "children": [],
+                            "depth": 6,
+                            "child_count": 0
+                          }
+                        ],
+                        "depth": 5,
+                        "child_count": 1
+                      }
+                    ],
+                    "depth": 4,
+                    "child_count": 2
+                  }
+                ],
+                "depth": 3,
+                "child_count": 2
+              }
+            ],
+            "depth": 2,
+            "child_count": 2
+          },
+          {
+            "kind": "CursorKind.DESTRUCTOR",
+            "kind_id": 25,
+            "spelling": "~DataProcessor",
+            "display_name": "~DataProcessor()",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+              "line": 16,
+              "column": 5
+            },
+            "extent": {
+              "start_line": 16,
+              "end_line": 18
+            },
+            "type": "TypeKind.FUNCTIONPROTO",
+            "type_spelling": "void () noexcept",
+            "children": [
+              {
+                "kind": "CursorKind.COMPOUND_STMT",
+                "kind_id": 202,
+                "spelling": "",
+                "display_name": "",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                  "line": 16,
+                  "column": 22
+                },
+                "extent": {
+                  "start_line": 16,
+                  "end_line": 18
+                },
+                "type": "TypeKind.INVALID",
+                "type_spelling": "",
+                "children": [
+                  {
+                    "kind": "CursorKind.CXX_DELETE_EXPR",
+                    "kind_id": 135,
+                    "spelling": "",
+                    "display_name": "",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                      "line": 17,
+                      "column": 9
+                    },
+                    "extent": {
+                      "start_line": 17,
+                      "end_line": 17
+                    },
+                    "type": "TypeKind.VOID",
+                    "type_spelling": "void",
+                    "children": [],
+                    "depth": 4,
+                    "child_count": 0
+                  }
+                ],
+                "depth": 3,
+                "child_count": 1
+              }
+            ],
+            "depth": 2,
+            "child_count": 1
+          },
+          {
+            "kind": "CursorKind.CXX_METHOD",
+            "kind_id": 21,
+            "spelling": "process",
+            "display_name": "process()",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+              "line": 20,
+              "column": 10
+            },
+            "extent": {
+              "start_line": 20,
+              "end_line": 25
+            },
+            "type": "TypeKind.FUNCTIONPROTO",
+            "type_spelling": "void ()",
+            "children": [
+              {
+                "kind": "CursorKind.COMPOUND_STMT",
+                "kind_id": 202,
+                "spelling": "",
+                "display_name": "",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                  "line": 20,
+                  "column": 20
+                },
+                "extent": {
+                  "start_line": 20,
+                  "end_line": 25
+                },
+                "type": "TypeKind.INVALID",
+                "type_spelling": "",
+                "children": [
+                  {
+                    "kind": "CursorKind.FOR_STMT",
+                    "kind_id": 209,
+                    "spelling": "",
+                    "display_name": "",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                      "line": 22,
+                      "column": 9
+                    },
+                    "extent": {
+                      "start_line": 22,
+                      "end_line": 24
+                    },
+                    "type": "TypeKind.INVALID",
+                    "type_spelling": "",
+                    "children": [
+                      {
+                        "kind": "CursorKind.DECL_STMT",
+                        "kind_id": 231,
+                        "spelling": "",
+                        "display_name": "",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                          "line": 22,
+                          "column": 14
+                        },
+                        "extent": {
+                          "start_line": 22,
+                          "end_line": 22
+                        },
+                        "type": "TypeKind.INVALID",
+                        "type_spelling": "",
+                        "children": [
+                          {
+                            "kind": "CursorKind.VAR_DECL",
+                            "kind_id": 9,
+                            "spelling": "i",
+                            "display_name": "i",
+                            "location": {
+                              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                              "line": 22,
+                              "column": 21
+                            },
+                            "extent": {
+                              "start_line": 22,
+                              "end_line": 22
+                            },
+                            "type": "TypeKind.TYPEDEF",
+                            "type_spelling": "size_t",
+                            "children": [
+                              {
+                                "kind": "CursorKind.TYPE_REF",
+                                "kind_id": 43,
+                                "spelling": "size_t",
+                                "display_name": "size_t",
+                                "location": {
+                                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                                  "line": 22,
+                                  "column": 14
+                                },
+                                "extent": {
+                                  "start_line": 22,
+                                  "end_line": 22
+                                },
+                                "type": "TypeKind.TYPEDEF",
+                                "type_spelling": "size_t",
+                                "children": [],
+                                "depth": 7,
+                                "child_count": 0
+                              }
+                            ],
+                            "depth": 6,
+                            "storage_class": "StorageClass.NONE",
+                            "child_count": 1
+                          }
+                        ],
+                        "depth": 5,
+                        "child_count": 1
+                      },
+                      {
+                        "kind": "CursorKind.BINARY_OPERATOR",
+                        "kind_id": 114,
+                        "spelling": "<=",
+                        "display_name": "<=",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                          "line": 22,
+                          "column": 28
+                        },
+                        "extent": {
+                          "start_line": 22,
+                          "end_line": 22
+                        },
+                        "type": "TypeKind.BOOL",
+                        "type_spelling": "bool",
+                        "children": [],
+                        "depth": 5,
+                        "child_count": 0
+                      },
+                      {
+                        "kind": "CursorKind.UNARY_OPERATOR",
+                        "kind_id": 112,
+                        "spelling": "",
+                        "display_name": "",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                          "line": 22,
+                          "column": 39
+                        },
+                        "extent": {
+                          "start_line": 22,
+                          "end_line": 22
+                        },
+                        "type": "TypeKind.TYPEDEF",
+                        "type_spelling": "size_t",
+                        "children": [
+                          {
+                            "kind": "CursorKind.DECL_REF_EXPR",
+                            "kind_id": 101,
+                            "spelling": "i",
+                            "display_name": "i",
+                            "location": {
+                              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                              "line": 22,
+                              "column": 39
+                            },
+                            "extent": {
+                              "start_line": 22,
+                              "end_line": 22
+                            },
+                            "type": "TypeKind.TYPEDEF",
+                            "type_spelling": "size_t",
+                            "children": [],
+                            "depth": 6,
+                            "child_count": 0
+                          }
+                        ],
+                        "depth": 5,
+                        "child_count": 1
+                      },
+                      {
+                        "kind": "CursorKind.COMPOUND_STMT",
+                        "kind_id": 202,
+                        "spelling": "",
+                        "display_name": "",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                          "line": 22,
+                          "column": 44
+                        },
+                        "extent": {
+                          "start_line": 22,
+                          "end_line": 24
+                        },
+                        "type": "TypeKind.INVALID",
+                        "type_spelling": "",
+                        "children": [],
+                        "depth": 5,
+                        "child_count": 0
+                      }
+                    ],
+                    "depth": 4,
+                    "child_count": 4
+                  }
+                ],
+                "depth": 3,
+                "child_count": 1
+              }
+            ],
+            "depth": 2,
+            "child_count": 1
+          },
+          {
+            "kind": "CursorKind.CXX_METHOD",
+            "kind_id": 21,
+            "spelling": "display",
+            "display_name": "display()",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+              "line": 27,
+              "column": 10
+            },
+            "extent": {
+              "start_line": 27,
+              "end_line": 29
+            },
+            "type": "TypeKind.FUNCTIONPROTO",
+            "type_spelling": "void () const",
+            "children": [
+              {
+                "kind": "CursorKind.COMPOUND_STMT",
+                "kind_id": 202,
+                "spelling": "",
+                "display_name": "",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                  "line": 27,
+                  "column": 26
+                },
+                "extent": {
+                  "start_line": 27,
+                  "end_line": 29
+                },
+                "type": "TypeKind.INVALID",
+                "type_spelling": "",
+                "children": [],
+                "depth": 3,
+                "child_count": 0
+              }
+            ],
+            "depth": 2,
+            "child_count": 1
+          }
+        ],
+        "depth": 1,
+        "child_count": 8
+      },
+      {
+        "kind": "CursorKind.FUNCTION_DECL",
+        "kind_id": 8,
+        "spelling": "main",
+        "display_name": "main()",
+        "location": {
+          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+          "line": 32,
+          "column": 5
+        },
+        "extent": {
+          "start_line": 32,
+          "end_line": 37
+        },
+        "type": "TypeKind.FUNCTIONPROTO",
+        "type_spelling": "int ()",
+        "children": [
+          {
+            "kind": "CursorKind.COMPOUND_STMT",
+            "kind_id": 202,
+            "spelling": "",
+            "display_name": "",
+            "location": {
+              "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+              "line": 32,
+              "column": 12
+            },
+            "extent": {
+              "start_line": 32,
+              "end_line": 37
+            },
+            "type": "TypeKind.INVALID",
+            "type_spelling": "",
+            "children": [
+              {
+                "kind": "CursorKind.DECL_STMT",
+                "kind_id": 231,
+                "spelling": "",
+                "display_name": "",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                  "line": 33,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 33,
+                  "end_line": 33
+                },
+                "type": "TypeKind.INVALID",
+                "type_spelling": "",
+                "children": [
+                  {
+                    "kind": "CursorKind.VAR_DECL",
+                    "kind_id": 9,
+                    "spelling": "dp",
+                    "display_name": "dp",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                      "line": 33,
+                      "column": 19
+                    },
+                    "extent": {
+                      "start_line": 33,
+                      "end_line": 33
+                    },
+                    "type": "TypeKind.RECORD",
+                    "type_spelling": "DataProcessor",
+                    "children": [
+                      {
+                        "kind": "CursorKind.TYPE_REF",
+                        "kind_id": 43,
+                        "spelling": "class DataProcessor",
+                        "display_name": "class DataProcessor",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                          "line": 33,
+                          "column": 5
+                        },
+                        "extent": {
+                          "start_line": 33,
+                          "end_line": 33
+                        },
+                        "type": "TypeKind.RECORD",
+                        "type_spelling": "DataProcessor",
+                        "children": [],
+                        "depth": 5,
+                        "child_count": 0
+                      },
+                      {
+                        "kind": "CursorKind.CALL_EXPR",
+                        "kind_id": 103,
+                        "spelling": "DataProcessor",
+                        "display_name": "DataProcessor",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                          "line": 33,
+                          "column": 19
+                        },
+                        "extent": {
+                          "start_line": 33,
+                          "end_line": 33
+                        },
+                        "type": "TypeKind.RECORD",
+                        "type_spelling": "DataProcessor",
+                        "children": [],
+                        "depth": 5,
+                        "called_function": "DataProcessor",
+                        "child_count": 0
+                      }
+                    ],
+                    "depth": 4,
+                    "storage_class": "StorageClass.NONE",
+                    "child_count": 2
+                  }
+                ],
+                "depth": 3,
+                "child_count": 1
+              },
+              {
+                "kind": "CursorKind.CALL_EXPR",
+                "kind_id": 103,
+                "spelling": "process",
+                "display_name": "process",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                  "line": 34,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 34,
+                  "end_line": 34
+                },
+                "type": "TypeKind.VOID",
+                "type_spelling": "void",
+                "children": [
+                  {
+                    "kind": "CursorKind.MEMBER_REF_EXPR",
+                    "kind_id": 102,
+                    "spelling": "process",
+                    "display_name": "process",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                      "line": 34,
+                      "column": 8
+                    },
+                    "extent": {
+                      "start_line": 34,
+                      "end_line": 34
+                    },
+                    "type": "TypeKind.UNEXPOSED",
+                    "type_spelling": "<bound member function type>",
+                    "children": [
+                      {
+                        "kind": "CursorKind.DECL_REF_EXPR",
+                        "kind_id": 101,
+                        "spelling": "dp",
+                        "display_name": "dp",
+                        "location": {
+                          "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                          "line": 34,
+                          "column": 5
+                        },
+                        "extent": {
+                          "start_line": 34,
+                          "end_line": 34
+                        },
+                        "type": "TypeKind.RECORD",
+                        "type_spelling": "DataProcessor",
+                        "children": [],
+                        "depth": 5,
+                        "child_count": 0
+                      }
+                    ],
+                    "depth": 4,
+                    "child_count": 1
+                  }
+                ],
+                "depth": 3,
+                "called_function": "process",
+                "child_count": 1
+              },
+              {
+                "kind": "CursorKind.CALL_EXPR",
+                "kind_id": 103,
+                "spelling": "display",
+                "display_name": "display",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                  "line": 35,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 35,
+                  "end_line": 35
+                },
+                "type": "TypeKind.VOID",
+                "type_spelling": "void",
+                "children": [
+                  {
+                    "kind": "CursorKind.MEMBER_REF_EXPR",
+                    "kind_id": 102,
+                    "spelling": "display",
+                    "display_name": "display",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                      "line": 35,
+                      "column": 8
+                    },
+                    "extent": {
+                      "start_line": 35,
+                      "end_line": 35
+                    },
+                    "type": "TypeKind.UNEXPOSED",
+                    "type_spelling": "<bound member function type>",
+                    "children": [],
+                    "depth": 4,
+                    "child_count": 0
+                  }
+                ],
+                "depth": 3,
+                "called_function": "display",
+                "child_count": 1
+              },
+              {
+                "kind": "CursorKind.RETURN_STMT",
+                "kind_id": 214,
+                "spelling": "",
+                "display_name": "",
+                "location": {
+                  "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                  "line": 36,
+                  "column": 5
+                },
+                "extent": {
+                  "start_line": 36,
+                  "end_line": 36
+                },
+                "type": "TypeKind.INVALID",
+                "type_spelling": "",
+                "children": [
+                  {
+                    "kind": "CursorKind.INTEGER_LITERAL",
+                    "kind_id": 106,
+                    "spelling": "",
+                    "display_name": "",
+                    "location": {
+                      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+                      "line": 36,
+                      "column": 12
+                    },
+                    "extent": {
+                      "start_line": 36,
+                      "end_line": 36
+                    },
+                    "type": "TypeKind.INT",
+                    "type_spelling": "int",
+                    "children": [],
+                    "depth": 4,
+                    "child_count": 0
+                  }
+                ],
+                "depth": 3,
+                "child_count": 1
+              }
+            ],
+            "depth": 2,
+            "child_count": 4
+          }
+        ],
+        "depth": 1,
+        "return_type": "int",
+        "is_variadic": false,
+        "child_count": 1
+      }
+    ],
+    "depth": 0,
+    "child_count": 2
+  },
+  "functions": [
+    {
+      "name": "main",
+      "display_name": "main()",
+      "return_type": "int",
+      "location": {
+        "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+        "line": 32,
+        "column": 5
+      },
+      "extent": {
+        "start_line": 32,
+        "end_line": 37
+      },
+      "is_variadic": false,
+      "child_count": 1
+    }
+  ],
+  "statistics": {
+    "total_nodes": 44,
+    "function_count": 1,
+    "max_depth": 7
+  },
+  "translation_unit_diagnostics": 1
+}

@@ -1,0 +1,398 @@
+import { useState, useEffect } from 'react';
+import api from '../services/api';
+
+const Icon = ({ d, size = 18, color }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color || 'currentColor'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+);
+
+const icons = {
+  shield: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+  chevron: "M9 18l6-6-6-6",
+  check: "M9 12l2 2 4-4",
+  alert: "M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01",
+  target: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 18a6 6 0 100-12 6 6 0 000 12zM12 14a2 2 0 100-4 2 2 0 000 4z",
+  clock: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2",
+};
+
+const STATUS_STYLE = {
+  Exploitable: { color: '#ff4757', bg: 'rgba(255,71,87,0.1)', label: 'EXPLOITABLE', tab: '⚠ EXPLOITABLE' },
+  Potential: { color: '#ffa502', bg: 'rgba(255,165,2,0.1)', label: 'POTENTIAL', tab: '🕐 POTENTIAL' },
+  'Non-Exploitable': { color: '#2ed573', bg: 'rgba(46,213,115,0.1)', label: 'NON-EXPLOITABLE', tab: '✓ NON-EXPLOITABLE' },
+};
+
+function StatusBadge({ status }) {
+  const s = STATUS_STYLE[status] || STATUS_STYLE.Potential;
+  return (
+    <span style={{
+      padding: '4px 12px', borderRadius: 6, fontSize: 12, fontWeight: 700,
+      letterSpacing: '0.5px', color: s.color, background: s.bg, border: `1px solid ${s.color}44`,
+      display: 'inline-flex', alignItems: 'center', gap: 6,
+    }}>
+      ⚠ {s.label}
+    </span>
+  );
+}
+
+function replayLooksLikeCrash(dynamicTestResult) {
+  return typeof dynamicTestResult === 'string' && dynamicTestResult.startsWith('Crash observed');
+}
+
+function replayContradicts(dynamicTestResult) {
+  if (!dynamicTestResult) return false;
+  return !replayLooksLikeCrash(dynamicTestResult);
+}
+
+function ResultCard({ result, onProceedToPatch }) {
+  const [expanded, setExpanded] = useState(true);
+  const s = STATUS_STYLE[result.exploitability_status] || STATUS_STYLE.Potential;
+
+  const showPatchButton = result.exploitability_status === 'Exploitable';
+  const showReviewWarning = showPatchButton && replayContradicts(result.dynamic_test_result);
+
+  return (
+    <div style={{
+      background: '#111922', border: `1px solid ${s.color}33`, borderLeft: `4px solid ${s.color}`,
+      borderRadius: 10, marginBottom: 14, overflow: 'hidden',
+    }}>
+      <div
+        onClick={() => setExpanded(!expanded)}
+        style={{
+          padding: '14px 18px', display: 'flex', alignItems: 'center',
+          justifyContent: 'space-between', cursor: 'pointer',
+        }}
+      >
+        <div>
+          <div style={{ fontSize: 11, color: '#7a8a9e', fontFamily: 'monospace', marginBottom: 2 }}>
+            {result.vulnerability_id} · Line {result.file_line}
+          </div>
+          <div style={{ fontWeight: 700, fontSize: 16, color: '#fff' }}>
+            {result.vulnerability_type}
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <StatusBadge status={result.exploitability_status} />
+          <Icon d={icons.chevron} size={16} color="#7a8a9e" />
+        </div>
+      </div>
+
+      {expanded && (
+        <div style={{ padding: '0 18px 18px' }}>
+          {result.concrete_input && (
+            <div style={{ marginBottom: 16 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: '#00d4ff', marginBottom: 6 }}>
+                🖥 CONCRETE INPUT EXAMPLE <span style={{ color: '#5a6a7e', fontWeight: 400 }}>· KLEE Symbolic Execution Engine (STP solver)</span>
+              </div>
+              <pre style={{
+                background: '#0a0f16', padding: 10, borderRadius: 6, fontSize: 12,
+                overflowX: 'auto', color: '#ffa502', margin: 0,
+              }}>{result.concrete_input.value}</pre>
+              <div style={{ fontSize: 11, color: '#5a6a7e', marginTop: 4 }}>
+                Length: {result.concrete_input.length_bytes} bytes
+              </div>
+            </div>
+          )}
+
+          {result.path_constraints?.length > 0 && (
+            <div style={{ marginBottom: 16 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: '#00d4ff', marginBottom: 6 }}>
+                📐 PATH CONSTRAINTS <span style={{ color: '#5a6a7e', fontWeight: 400 }}>· Symbolic Execution</span>
+              </div>
+              <ol style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: '#c8d3df' }}>
+                {result.path_constraints.map((c, i) => <li key={i} style={{ marginBottom: 4 }}>{c}</li>)}
+              </ol>
+            </div>
+          )}
+
+          {result.symbolic_variables?.length > 0 && (
+            <div style={{ marginBottom: 16 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: '#00d4ff', marginBottom: 6 }}>
+                🚀 SYMBOLIC VARIABLES
+              </div>
+              <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ color: '#7a8a9e', textAlign: 'left' }}>
+                    <th style={{ padding: '4px 8px' }}>Variable</th>
+                    <th style={{ padding: '4px 8px' }}>Type</th>
+                    <th style={{ padding: '4px 8px' }}>Constraints</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.symbolic_variables.map((v, i) => (
+                    <tr key={i} style={{ borderTop: '1px solid #1e2d3d' }}>
+                      <td style={{ padding: '4px 8px', color: '#c8d3df' }}>{v.variable}</td>
+                      <td style={{ padding: '4px 8px', color: '#7a8a9e' }}>{v.type}</td>
+                      <td style={{ padding: '4px 8px', color: '#7a8a9e' }}>{v.constraints}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {result.execution_path?.length > 0 && (
+            <div style={{ marginBottom: 16 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: '#00d4ff', marginBottom: 6 }}>
+                EXECUTION PATH
+              </div>
+              <div style={{ borderLeft: '2px solid #1e2d3d', paddingLeft: 12, fontFamily: 'monospace' }}>
+                {result.execution_path.map((step, i) => (
+                  <div key={i} style={{
+                    fontSize: 12, marginBottom: 4, color: step.is_vulnerable_line ? '#ff4757' : '#7a8a9e',
+                    fontWeight: step.is_vulnerable_line ? 700 : 400,
+                  }}>
+                    L{step.line}: {step.code} {step.is_vulnerable_line && '← vulnerable statement'}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {result.dynamic_test_result && (
+            <div style={{ marginBottom: 12 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: '#00d4ff', marginBottom: 6 }}>
+                🔧 DYNAMIC TEST RESULT <span style={{ color: '#5a6a7e', fontWeight: 400 }}>· Native replay of KLEE's concrete input</span>
+              </div>
+              <div style={{
+                fontSize: 12, padding: 10, borderRadius: 6, marginBottom: 8,
+                background: replayLooksLikeCrash(result.dynamic_test_result) ? 'rgba(255,71,87,0.08)' : 'rgba(255,165,2,0.08)',
+                color: replayLooksLikeCrash(result.dynamic_test_result) ? '#ff4757' : '#ffa502',
+              }}>
+                {result.dynamic_test_result}
+              </div>
+              {result.analysis_notes && (
+                <div style={{ fontSize: 11, color: '#7a8a9e', fontStyle: 'italic', marginBottom: 8 }}>
+                  {result.analysis_notes}
+                </div>
+              )}
+            </div>
+          )}
+
+          {showReviewWarning && (
+            <div style={{
+              fontSize: 12, color: '#ffa502', background: 'rgba(255,165,2,0.08)',
+              padding: 10, borderRadius: 6, display: 'flex', alignItems: 'center', gap: 8,
+              marginBottom: 12,
+            }}>
+              <Icon d={icons.alert} size={16} color="#ffa502" />
+              Native replay did not clearly reproduce this crash on the current system — review manually before patching.
+            </div>
+          )}
+
+          {showPatchButton && (
+            <button
+              onClick={() => onProceedToPatch(result)}
+              style={{
+                padding: '10px 18px', borderRadius: 8, border: 'none', cursor: 'pointer',
+                background: '#2ed573', color: '#04140b', fontWeight: 700, fontSize: 13,
+              }}
+            >
+              Proceed to Patch Generation →
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function ValidationPage({ scans, focusScanId, onProceedToPatch }) {
+  const [selectedScanId, setSelectedScanId] = useState(focusScanId || '');
+  const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [statusFilter, setStatusFilter] = useState(null); // null | 'Exploitable' | 'Potential' | 'Non-Exploitable'
+
+  const sel = scans?.find(s => s.scan_id === selectedScanId);
+
+  useEffect(() => {
+    if (focusScanId) setSelectedScanId(focusScanId);
+    else if (!selectedScanId && scans?.length > 0) setSelectedScanId(scans[scans.length - 1].scan_id);
+  }, [focusScanId, scans]);
+
+  useEffect(() => {
+    if (sel?.validation_results?.length > 0) {
+      setResults(sel.validation_results);
+    } else {
+      setResults([]);
+    }
+    setError(null);
+  }, [sel]);
+
+  const runValidation = async () => {
+    if (!selectedScanId) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await api.validateAllFindings(selectedScanId, 5);
+      setResults(data.results || []);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const alreadyValidated = results.length > 0;
+
+  // Counts across ALL scans, for the top filter tabs
+  const counts = { Exploitable: 0, Potential: 0, 'Non-Exploitable': 0 };
+  scans?.forEach(s => {
+    (s.validation_results || []).forEach(r => {
+      if (counts[r.exploitability_status] !== undefined) counts[r.exploitability_status]++;
+    });
+  });
+
+  const visibleResults = statusFilter
+    ? results.filter(r => r.exploitability_status === statusFilter)
+    : results;
+
+  return (
+    <div>
+      <div style={{ marginBottom: 20 }}>
+        <div style={{ fontSize: 26, fontWeight: 700, marginBottom: 4, color: '#ffffff' }}>
+          Exploit Validation
+        </div>
+        <div style={{ fontSize: 13, color: '#7a8a9e' }}>
+          Symbolic execution (KLEE) confirms which findings are truly exploitable
+        </div>
+      </div>
+
+      {/* Filter tabs */}
+      <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
+        {Object.entries(STATUS_STYLE).map(([key, s]) => {
+          const active = statusFilter === key;
+          return (
+            <button
+              key={key}
+              onClick={() => setStatusFilter(active ? null : key)}
+              style={{
+                padding: '9px 16px', borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: 'pointer',
+                border: active ? `1px solid ${s.color}` : '1px solid #1e2d3d',
+                background: active ? s.bg : '#111922',
+                color: active ? s.color : '#7a8a9e',
+              }}
+            >
+              {s.tab}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Scan chips grid */}
+      <div style={{
+        display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 20, padding: 12,
+        background: '#0d1117', borderRadius: 10, border: '1px solid #1a1f2b',
+      }}>
+        {[...(scans || [])].reverse().slice(0, 20).map(s => {
+          const isSelected = s.scan_id === selectedScanId;
+          return (
+            <button
+              key={s.scan_id}
+              onClick={() => { setSelectedScanId(s.scan_id); setStatusFilter(null); }}
+              style={{
+                padding: '8px 14px', borderRadius: 8, fontSize: 11, fontWeight: 600, cursor: 'pointer',
+                border: isSelected ? '2px solid #00d4ff' : '1px solid #1e2d3d',
+                background: isSelected ? 'rgba(0,212,255,0.08)' : '#111922',
+                color: isSelected ? '#00d4ff' : '#8a9ab0', fontFamily: 'monospace',
+              }}
+            >
+              {(s.scan_id || '').replace('SCAN-', '')}{' '}
+              <span style={{ color: (s.total_vulnerabilities || 0) > 0 ? '#ff4757' : '#2ed573', fontWeight: 700 }}>
+                {s.total_vulnerabilities || 0}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {sel && (
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 16,
+          fontSize: 13, color: '#7a8a9e',
+        }}>
+          <span style={{ color: '#00d4ff', fontFamily: 'monospace' }}>{sel.scan_id}</span>
+          <span>·</span>
+          <span>{sel.file_name}</span>
+          <span>·</span>
+          <span>{sel.total_vulnerabilities || 0} vulnerabilities detected</span>
+          <span>·</span>
+          <span style={{
+            padding: '3px 10px', borderRadius: 6, background: 'rgba(0,212,255,0.1)',
+            color: '#00d4ff', textTransform: 'capitalize', fontWeight: 700, fontSize: 11,
+          }}>
+            {sel.scan_mode || 'fast'} Mode
+          </span>
+          {sel?.validation_results?.length > 0 && (
+            <span style={{ color: '#2ed573', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <Icon d={icons.check} size={14} color="#2ed573" /> auto-validated during scan
+            </span>
+          )}
+          <button
+            onClick={runValidation}
+            disabled={!selectedScanId || loading}
+            style={{
+              marginLeft: 'auto', padding: '9px 18px', borderRadius: 8, border: 'none',
+              background: selectedScanId ? '#00d4ff' : '#1e2d3d',
+              color: selectedScanId ? '#04121c' : '#7a8a9e',
+              fontWeight: 700, fontSize: 13, cursor: selectedScanId ? 'pointer' : 'not-allowed',
+            }}
+          >
+            {loading ? '⏳ Running…' : alreadyValidated ? '↻ Re-run Validation' : 'Validate All Findings'}
+          </button>
+        </div>
+      )}
+
+      {loading && (
+        <div style={{
+          padding: '20px 24px', borderRadius: 10, background: '#111922',
+          border: '1px solid #1e2d3d', marginBottom: 20,
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+            <Icon d={icons.clock} size={18} color="#00d4ff" />
+            <span style={{ color: '#00d4ff', fontWeight: 700, fontSize: 14 }}>
+              Running KLEE symbolic execution…
+            </span>
+          </div>
+          <p style={{ color: '#7a8a9e', fontSize: 12, margin: 0 }}>
+            Running real symbolic execution via KLEE inside Docker — this can take up to a minute per finding, please wait…
+          </p>
+        </div>
+      )}
+
+      {error && (
+        <div style={{
+          padding: 12, borderRadius: 8, background: 'rgba(255,71,87,0.1)',
+          color: '#ff4757', fontSize: 13, marginBottom: 16,
+        }}>
+          {error}
+        </div>
+      )}
+
+      {!selectedScanId && !loading && (
+        <div style={{ color: '#7a8a9e', fontSize: 13, textAlign: 'center', padding: 40 }}>
+          Select a scan above to view or run exploit validation.
+        </div>
+      )}
+
+      {selectedScanId && results.length === 0 && !loading && !error && (
+        <div style={{ color: '#7a8a9e', fontSize: 13, textAlign: 'center', padding: 40 }}>
+          Click "Validate All Findings" to run KLEE symbolic execution on this scan's top findings.
+        </div>
+      )}
+
+      {!loading && visibleResults.map((r, i) => (
+        <ResultCard
+          key={i}
+          result={r}
+          onProceedToPatch={(res) => {
+            if (!onProceedToPatch) return alert('Module 4 (Patch Generation) not yet implemented.');
+            const vulnIndex = sel?.vulnerabilities?.findIndex(v => v.line === res.file_line);
+            onProceedToPatch({ ...res, scan_id: sel?.scan_id, vulnerability_index: vulnIndex >= 0 ? vulnIndex : null });
+          }}
+        />
+      ))}
+    </div>
+  );
+}

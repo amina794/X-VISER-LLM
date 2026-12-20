@@ -1,0 +1,68 @@
+{
+  "1. compact labels match meta CSV": {
+    "result": "PASS",
+    "detail": "97946/97946 labels identical"
+  },
+  "2. leaky nodes neutralised in training data": {
+    "result": "PASS",
+    "detail": "5258/5258 sampled leaky nodes equal the 'FUNC' vector"
+  },
+  "3. no function in two splits": {
+    "result": "PASS",
+    "detail": "train 77986 / val 10318 / test 9642; all 97946 accounted for"
+  },
+  "4. no Juliet test case in two splits": {
+    "result": "PASS",
+    "detail": "320 / 40 / 40 test-case groups, no overlap"
+  },
+  "5. test metrics recomputed from scratch": {
+    "result": "PASS",
+    "detail": "recomputed F1 0.7026 (TP 2603 FP 1961 FN 243 TN 4835) vs saved F1 0.7026"
+  },
+  "6. threshold chosen on validation, not test": {
+    "result": "PASS",
+    "detail": "re-derived on validation: 0.56 (val F1 0.6678); saved threshold 0.56"
+  },
+  "6b. how much a test-tuned threshold would have 'helped'": {
+    "result": "INFO",
+    "detail": "best possible on test: thr 0.57 -> F1 0.7027; reported (val-tuned) F1 0.7026 - a small gap means the reported number is not cherry-picked"
+  },
+  "7. exported .pth equals best checkpoint": {
+    "result": "PASS",
+    "detail": "115 tensors compared"
+  },
+  "8. model is not collapsed": {
+    "result": "PASS",
+    "detail": "prob std 0.369; min 0.000, max 1.000; 4564 predicted vulnerable / 5078 safe"
+  },
+  "9. batch size does not change predictions": {
+    "result": "PASS",
+    "detail": "max |p(batch=1) - p(batch=64)| = 2.38e-07 on 300 test graphs"
+  },
+  "10. original shards + unpatched model give the same answer": {
+    "result": "PASS",
+    "detail": "300/300 identical decisions; max probability difference 0.0000 (fp16 storage rounding)"
+  },
+  "11. graph size alone does not explain the result": {
+    "result": "PASS",
+    "detail": "size-only model F1 0.4707 (P 0.3705 R 0.6451) vs GraphGPS F1 0.7026"
+  },
+  "12a. identical graphs with OPPOSITE labels": {
+    "result": "INFO",
+    "detail": "0/97946 functions (0.0%) share an exact graph with a function of the other label - no model can separate these (97946 distinct graphs in total)"
+  },
+  "12b. test graphs with an exact copy in training": {
+    "result": "INFO",
+    "detail": "0/9642 (0.0%)"
+  },
+  "13. still works on test graphs never seen in training": {
+    "result": "PASS",
+    "detail": "F1 0.7026 (P 0.5703 R 0.9146, n=9642) vs logistic-regression baseline 0.632"
+  },
+  "_summary": {
+    "failed_checks": [],
+    "seconds": 101,
+    "model": "best.step0014.pt",
+    "threshold": 0.56
+  }
+}

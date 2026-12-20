@@ -1,0 +1,1294 @@
+{
+  "nodes": [
+    {
+      "id": "1010624351",
+      "type": "OTHER",
+      "kind": "CursorKind.TRANSLATION_UNIT",
+      "name": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "line": 0,
+      "column": 0,
+      "file": null,
+      "in_degree": 0,
+      "out_degree": 2,
+      "out_AST_CHILD": 2
+    },
+    {
+      "id": "2739177553",
+      "type": "TYPE_DECL",
+      "kind": "CursorKind.CLASS_DECL",
+      "name": "DataProcessor",
+      "line": 4,
+      "column": 7,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 8,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 8
+    },
+    {
+      "id": "3527159257",
+      "type": "OTHER",
+      "kind": "CursorKind.CXX_ACCESS_SPEC_DECL",
+      "name": "",
+      "line": 5,
+      "column": 1,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "2607687432",
+      "type": "VAR_DECL",
+      "kind": "CursorKind.FIELD_DECL",
+      "name": "data",
+      "line": 6,
+      "column": 11,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "1156112991",
+      "type": "VAR_DECL",
+      "kind": "CursorKind.FIELD_DECL",
+      "name": "size",
+      "line": 7,
+      "column": 12,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "49658603",
+      "type": "OTHER",
+      "kind": "CursorKind.TYPE_REF",
+      "name": "size_t",
+      "line": 22,
+      "column": 14,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 3,
+      "out_degree": 0,
+      "in_AST_CHILD": 2,
+      "in_CONTROL_DEPENDENCE": 1
+    },
+    {
+      "id": "727090532",
+      "type": "OTHER",
+      "kind": "CursorKind.CXX_ACCESS_SPEC_DECL",
+      "name": "",
+      "line": 9,
+      "column": 1,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "3392859017",
+      "type": "OTHER",
+      "kind": "CursorKind.CONSTRUCTOR",
+      "name": "DataProcessor",
+      "line": 10,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 2,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 2
+    },
+    {
+      "id": "1875561806",
+      "type": "VAR_DECL",
+      "kind": "CursorKind.PARM_DECL",
+      "name": "input",
+      "line": 10,
+      "column": 31,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "1598096681",
+      "type": "STATEMENT",
+      "kind": "CursorKind.COMPOUND_STMT",
+      "name": "",
+      "line": 10,
+      "column": 38,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 3,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 3
+    },
+    {
+      "id": "4000986848",
+      "type": "EXPRESSION",
+      "kind": "CursorKind.BINARY_OPERATOR",
+      "name": "=",
+      "line": 11,
+      "column": 9,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 2,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 2
+    },
+    {
+      "id": "1988007449",
+      "type": "VAR_REF",
+      "kind": "CursorKind.MEMBER_REF_EXPR",
+      "name": "size",
+      "line": 11,
+      "column": 9,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "1242738519",
+      "type": "OTHER",
+      "kind": "CursorKind.UNEXPOSED_EXPR",
+      "name": "",
+      "line": 11,
+      "column": 16,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 2,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 2
+    },
+    {
+      "id": "4186571293",
+      "type": "VAR_REF",
+      "kind": "CursorKind.DECL_REF_EXPR",
+      "name": "",
+      "line": 11,
+      "column": 16,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "157747141",
+      "type": "OTHER",
+      "kind": "CursorKind.OVERLOADED_DECL_REF",
+      "name": "strlen",
+      "line": 11,
+      "column": 16,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "1868869256",
+      "type": "VAR_REF",
+      "kind": "CursorKind.DECL_REF_EXPR",
+      "name": "input",
+      "line": 11,
+      "column": 23,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "2433604392",
+      "type": "EXPRESSION",
+      "kind": "CursorKind.BINARY_OPERATOR",
+      "name": "=",
+      "line": 12,
+      "column": 9,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 2,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 2
+    },
+    {
+      "id": "73075681",
+      "type": "VAR_REF",
+      "kind": "CursorKind.MEMBER_REF_EXPR",
+      "name": "data",
+      "line": 12,
+      "column": 9,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "523399441",
+      "type": "OTHER",
+      "kind": "CursorKind.CXX_NEW_EXPR",
+      "name": "",
+      "line": 12,
+      "column": 16,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "328293693",
+      "type": "EXPRESSION",
+      "kind": "CursorKind.BINARY_OPERATOR",
+      "name": "+",
+      "line": 12,
+      "column": 25,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 2,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 2
+    },
+    {
+      "id": "3955567241",
+      "type": "OTHER",
+      "kind": "CursorKind.UNEXPOSED_EXPR",
+      "name": "size",
+      "line": 12,
+      "column": 25,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "2197139878",
+      "type": "VAR_REF",
+      "kind": "CursorKind.MEMBER_REF_EXPR",
+      "name": "size",
+      "line": 12,
+      "column": 25,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "3336171119",
+      "type": "OTHER",
+      "kind": "CursorKind.UNEXPOSED_EXPR",
+      "name": "",
+      "line": 12,
+      "column": 32,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "1971890940",
+      "type": "OTHER",
+      "kind": "CursorKind.INTEGER_LITERAL",
+      "name": "",
+      "line": 12,
+      "column": 32,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "4196172848",
+      "type": "OTHER",
+      "kind": "CursorKind.UNEXPOSED_EXPR",
+      "name": "",
+      "line": 13,
+      "column": 9,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 3,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 3
+    },
+    {
+      "id": "2418349807",
+      "type": "VAR_REF",
+      "kind": "CursorKind.DECL_REF_EXPR",
+      "name": "",
+      "line": 13,
+      "column": 9,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "1082138039",
+      "type": "OTHER",
+      "kind": "CursorKind.OVERLOADED_DECL_REF",
+      "name": "strcpy",
+      "line": 13,
+      "column": 9,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "2154674792",
+      "type": "VAR_REF",
+      "kind": "CursorKind.MEMBER_REF_EXPR",
+      "name": "data",
+      "line": 13,
+      "column": 16,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "1143854748",
+      "type": "VAR_REF",
+      "kind": "CursorKind.DECL_REF_EXPR",
+      "name": "input",
+      "line": 13,
+      "column": 22,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "3596543683",
+      "type": "OTHER",
+      "kind": "CursorKind.DESTRUCTOR",
+      "name": "~DataProcessor",
+      "line": 16,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "1346689153",
+      "type": "STATEMENT",
+      "kind": "CursorKind.COMPOUND_STMT",
+      "name": "",
+      "line": 16,
+      "column": 22,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "642420276",
+      "type": "OTHER",
+      "kind": "CursorKind.CXX_DELETE_EXPR",
+      "name": "",
+      "line": 17,
+      "column": 9,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "665209093",
+      "type": "OTHER",
+      "kind": "CursorKind.UNEXPOSED_EXPR",
+      "name": "data",
+      "line": 17,
+      "column": 18,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "3329315745",
+      "type": "VAR_REF",
+      "kind": "CursorKind.MEMBER_REF_EXPR",
+      "name": "data",
+      "line": 17,
+      "column": 18,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "1762408537",
+      "type": "FUNCTION_DECL",
+      "kind": "CursorKind.CXX_METHOD",
+      "name": "process",
+      "line": 20,
+      "column": 10,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "2062861688",
+      "type": "STATEMENT",
+      "kind": "CursorKind.COMPOUND_STMT",
+      "name": "",
+      "line": 20,
+      "column": 20,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "2507369498",
+      "type": "CONTROL_FLOW",
+      "kind": "CursorKind.FOR_STMT",
+      "name": "",
+      "line": 22,
+      "column": 9,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "is_control": true,
+      "in_degree": 1,
+      "out_degree": 13,
+      "in_AST_CHILD": 1,
+      "out_CONTROL_DEPENDENCE": 13
+    },
+    {
+      "id": "2769505418",
+      "type": "OTHER",
+      "kind": "CursorKind.DECL_STMT",
+      "name": "",
+      "line": 22,
+      "column": 14,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_CONTROL_DEPENDENCE": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "512530963",
+      "type": "VAR_DECL",
+      "kind": "CursorKind.VAR_DECL",
+      "name": "i",
+      "line": 22,
+      "column": 21,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 2,
+      "out_degree": 4,
+      "in_AST_CHILD": 1,
+      "in_CONTROL_DEPENDENCE": 1,
+      "out_AST_CHILD": 2,
+      "out_DATA_FLOW": 2
+    },
+    {
+      "id": "120874203",
+      "type": "OTHER",
+      "kind": "CursorKind.UNEXPOSED_EXPR",
+      "name": "",
+      "line": 22,
+      "column": 25,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 2,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "in_CONTROL_DEPENDENCE": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "445308569",
+      "type": "OTHER",
+      "kind": "CursorKind.INTEGER_LITERAL",
+      "name": "",
+      "line": 22,
+      "column": 25,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 2,
+      "out_degree": 0,
+      "in_AST_CHILD": 1,
+      "in_CONTROL_DEPENDENCE": 1
+    },
+    {
+      "id": "2592930716",
+      "type": "EXPRESSION",
+      "kind": "CursorKind.BINARY_OPERATOR",
+      "name": "<=",
+      "line": 22,
+      "column": 28,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 2,
+      "in_CONTROL_DEPENDENCE": 1,
+      "out_AST_CHILD": 2
+    },
+    {
+      "id": "1906132165",
+      "type": "OTHER",
+      "kind": "CursorKind.UNEXPOSED_EXPR",
+      "name": "i",
+      "line": 22,
+      "column": 28,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 2,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "in_CONTROL_DEPENDENCE": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "3485796499",
+      "type": "VAR_REF",
+      "kind": "CursorKind.DECL_REF_EXPR",
+      "name": "i",
+      "line": 22,
+      "column": 28,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 3,
+      "out_degree": 0,
+      "in_AST_CHILD": 1,
+      "in_CONTROL_DEPENDENCE": 1,
+      "in_DATA_FLOW": 1
+    },
+    {
+      "id": "305540867",
+      "type": "OTHER",
+      "kind": "CursorKind.UNEXPOSED_EXPR",
+      "name": "size",
+      "line": 22,
+      "column": 33,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 2,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "in_CONTROL_DEPENDENCE": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "2361727591",
+      "type": "VAR_REF",
+      "kind": "CursorKind.MEMBER_REF_EXPR",
+      "name": "size",
+      "line": 22,
+      "column": 33,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 2,
+      "out_degree": 0,
+      "in_AST_CHILD": 1,
+      "in_CONTROL_DEPENDENCE": 1
+    },
+    {
+      "id": "3151956782",
+      "type": "EXPRESSION",
+      "kind": "CursorKind.UNARY_OPERATOR",
+      "name": "",
+      "line": 22,
+      "column": 39,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_CONTROL_DEPENDENCE": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "1131419959",
+      "type": "VAR_REF",
+      "kind": "CursorKind.DECL_REF_EXPR",
+      "name": "i",
+      "line": 22,
+      "column": 39,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 3,
+      "out_degree": 0,
+      "in_AST_CHILD": 1,
+      "in_CONTROL_DEPENDENCE": 1,
+      "in_DATA_FLOW": 1
+    },
+    {
+      "id": "3599017891",
+      "type": "STATEMENT",
+      "kind": "CursorKind.COMPOUND_STMT",
+      "name": "",
+      "line": 22,
+      "column": 44,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_CONTROL_DEPENDENCE": 1
+    },
+    {
+      "id": "3911641664",
+      "type": "FUNCTION_DECL",
+      "kind": "CursorKind.CXX_METHOD",
+      "name": "display",
+      "line": 27,
+      "column": 10,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "3618880701",
+      "type": "STATEMENT",
+      "kind": "CursorKind.COMPOUND_STMT",
+      "name": "",
+      "line": 27,
+      "column": 26,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "2143078125",
+      "type": "FUNCTION_DECL",
+      "kind": "CursorKind.FUNCTION_DECL",
+      "name": "main",
+      "line": 32,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "3942110094",
+      "type": "STATEMENT",
+      "kind": "CursorKind.COMPOUND_STMT",
+      "name": "",
+      "line": 32,
+      "column": 12,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 4,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 4
+    },
+    {
+      "id": "323259791",
+      "type": "OTHER",
+      "kind": "CursorKind.DECL_STMT",
+      "name": "",
+      "line": 33,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "3518522736",
+      "type": "VAR_DECL",
+      "kind": "CursorKind.VAR_DECL",
+      "name": "dp",
+      "line": 33,
+      "column": 19,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 4,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 2,
+      "out_DATA_FLOW": 2
+    },
+    {
+      "id": "3872312267",
+      "type": "OTHER",
+      "kind": "CursorKind.TYPE_REF",
+      "name": "class DataProcessor",
+      "line": 33,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "996033829",
+      "type": "CALL_EXPR",
+      "kind": "CursorKind.CALL_EXPR",
+      "name": "DataProcessor",
+      "line": 33,
+      "column": 19,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "3265195778",
+      "type": "OTHER",
+      "kind": "CursorKind.UNEXPOSED_EXPR",
+      "name": "",
+      "line": 33,
+      "column": 22,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "684063602",
+      "type": "OTHER",
+      "kind": "CursorKind.STRING_LITERAL",
+      "name": "\"Hello, World!\"",
+      "line": 33,
+      "column": 22,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    },
+    {
+      "id": "2050254543",
+      "type": "CALL_EXPR",
+      "kind": "CursorKind.CALL_EXPR",
+      "name": "process",
+      "line": 34,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "3370386857",
+      "type": "VAR_REF",
+      "kind": "CursorKind.MEMBER_REF_EXPR",
+      "name": "process",
+      "line": 34,
+      "column": 8,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "1696975444",
+      "type": "VAR_REF",
+      "kind": "CursorKind.DECL_REF_EXPR",
+      "name": "dp",
+      "line": 34,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 2,
+      "out_degree": 0,
+      "in_AST_CHILD": 1,
+      "in_DATA_FLOW": 1
+    },
+    {
+      "id": "658988451",
+      "type": "CALL_EXPR",
+      "kind": "CursorKind.CALL_EXPR",
+      "name": "display",
+      "line": 35,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "1515948136",
+      "type": "VAR_REF",
+      "kind": "CursorKind.MEMBER_REF_EXPR",
+      "name": "display",
+      "line": 35,
+      "column": 8,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "1730619739",
+      "type": "OTHER",
+      "kind": "CursorKind.UNEXPOSED_EXPR",
+      "name": "dp",
+      "line": 35,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "672036853",
+      "type": "VAR_REF",
+      "kind": "CursorKind.DECL_REF_EXPR",
+      "name": "dp",
+      "line": 35,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 2,
+      "out_degree": 0,
+      "in_AST_CHILD": 1,
+      "in_DATA_FLOW": 1
+    },
+    {
+      "id": "1223682853",
+      "type": "CONTROL_FLOW",
+      "kind": "CursorKind.RETURN_STMT",
+      "name": "",
+      "line": 36,
+      "column": 5,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 1,
+      "in_AST_CHILD": 1,
+      "out_AST_CHILD": 1
+    },
+    {
+      "id": "2245092130",
+      "type": "OTHER",
+      "kind": "CursorKind.INTEGER_LITERAL",
+      "name": "",
+      "line": 36,
+      "column": 12,
+      "file": "C:\\Users\\Amina\\Desktop\\xvisor1\\module1_code_representation\\sample_code\\sample_program.cpp",
+      "in_degree": 1,
+      "out_degree": 0,
+      "in_AST_CHILD": 1
+    }
+  ],
+  "edges": [
+    {
+      "source": "1010624351",
+      "target": "2739177553",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1010624351",
+      "target": "2143078125",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2739177553",
+      "target": "3527159257",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2739177553",
+      "target": "2607687432",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2739177553",
+      "target": "1156112991",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2739177553",
+      "target": "727090532",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2739177553",
+      "target": "3392859017",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2739177553",
+      "target": "3596543683",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2739177553",
+      "target": "1762408537",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2739177553",
+      "target": "3911641664",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1156112991",
+      "target": "49658603",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3392859017",
+      "target": "1875561806",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3392859017",
+      "target": "1598096681",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1598096681",
+      "target": "4000986848",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1598096681",
+      "target": "2433604392",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1598096681",
+      "target": "4196172848",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "4000986848",
+      "target": "1988007449",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "4000986848",
+      "target": "1242738519",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1242738519",
+      "target": "4186571293",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1242738519",
+      "target": "1868869256",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "4186571293",
+      "target": "157747141",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2433604392",
+      "target": "73075681",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2433604392",
+      "target": "523399441",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "523399441",
+      "target": "328293693",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "328293693",
+      "target": "3955567241",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "328293693",
+      "target": "3336171119",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3955567241",
+      "target": "2197139878",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3336171119",
+      "target": "1971890940",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "4196172848",
+      "target": "2418349807",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "4196172848",
+      "target": "2154674792",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "4196172848",
+      "target": "1143854748",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2418349807",
+      "target": "1082138039",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3596543683",
+      "target": "1346689153",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1346689153",
+      "target": "642420276",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "642420276",
+      "target": "665209093",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "665209093",
+      "target": "3329315745",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1762408537",
+      "target": "2062861688",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2062861688",
+      "target": "2507369498",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2507369498",
+      "target": "2769505418",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "2592930716",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "3151956782",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "3599017891",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "512530963",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "49658603",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "120874203",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "445308569",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "1906132165",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "3485796499",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "305540867",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "2361727591",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2507369498",
+      "target": "1131419959",
+      "type": "CONTROL_DEPENDENCE"
+    },
+    {
+      "source": "2769505418",
+      "target": "512530963",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "512530963",
+      "target": "49658603",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "512530963",
+      "target": "120874203",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "512530963",
+      "target": "3485796499",
+      "type": "DATA_FLOW",
+      "variable": "i"
+    },
+    {
+      "source": "512530963",
+      "target": "1131419959",
+      "type": "DATA_FLOW",
+      "variable": "i"
+    },
+    {
+      "source": "120874203",
+      "target": "445308569",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2592930716",
+      "target": "1906132165",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2592930716",
+      "target": "305540867",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1906132165",
+      "target": "3485796499",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "305540867",
+      "target": "2361727591",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3151956782",
+      "target": "1131419959",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3911641664",
+      "target": "3618880701",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2143078125",
+      "target": "3942110094",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3942110094",
+      "target": "323259791",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3942110094",
+      "target": "2050254543",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3942110094",
+      "target": "658988451",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3942110094",
+      "target": "1223682853",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "323259791",
+      "target": "3518522736",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3518522736",
+      "target": "3872312267",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3518522736",
+      "target": "996033829",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3518522736",
+      "target": "1696975444",
+      "type": "DATA_FLOW",
+      "variable": "dp"
+    },
+    {
+      "source": "3518522736",
+      "target": "672036853",
+      "type": "DATA_FLOW",
+      "variable": "dp"
+    },
+    {
+      "source": "996033829",
+      "target": "3265195778",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3265195778",
+      "target": "684063602",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "2050254543",
+      "target": "3370386857",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "3370386857",
+      "target": "1696975444",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "658988451",
+      "target": "1515948136",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1515948136",
+      "target": "1730619739",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1730619739",
+      "target": "672036853",
+      "type": "AST_CHILD"
+    },
+    {
+      "source": "1223682853",
+      "target": "2245092130",
+      "type": "AST_CHILD"
+    }
+  ],
+  "statistics": {
+    "num_nodes": 68,
+    "num_edges": 81,
+    "is_directed": true,
+    "density": 0.01777875329236172
+  }
+}

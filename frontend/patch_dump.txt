@@ -1,0 +1,413 @@
+import { useState, useEffect, useCallback, useRef } from 'react';
+import api from '../services/api';
+
+const Icon = ({ d, size = 16, color }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color || 'currentColor'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+);
+const icons = {
+  zap: "M13 2L3 14h9l-1 8 10-12h-9l1-8z",
+  chevron: "M9 18l6-6-6-6",
+  copy: "M9 9h10v10H9zM5 15V5h10",
+  x: "M18 6L6 18M6 6l12 12",
+  check: "M9 12l2 2 4-4",
+  refresh: "M21 2v6h-6M3 22v-6h6M3 8a9 9 0 0115-6.7L21 8M21 16a9 9 0 01-15 6.7L3 16",
+};
+
+function confColor(score) {
+  if (score >= 85) return '#2ed573';
+  if (score >= 60) return '#ffa502';
+  return '#ff4757';
+}
+
+function btnStyle(bg, color, solid = false) {
+  return {
+    display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 14px',
+    borderRadius: 7, border: solid ? 'none' : '1px solid #1e2d3d', background: bg,
+    color, fontWeight: 700, fontSize: 12, cursor: 'pointer',
+  };
+}
+
+function DiffPane({ title, changes, side }) {
+  const rows = changes.filter(c => (side === 'left' ? c.type !== 'added' : c.type !== 'removed'));
+  return (
+    <div style={{ flex: 1, minWidth: 0 }}>
+      <div style={{ fontSize: 11, fontWeight: 700, color: '#7a8a9e', marginBottom: 6, letterSpacing: 0.5 }}>{title}</div>
+      <div style={{
+        background: '#0a0f16', borderRadius: 8, padding: '10px 0', overflowX: 'auto',
+        fontFamily: 'monospace', fontSize: 12, lineHeight: 1.6, maxHeight: 320, overflowY: 'auto',
+      }}>
+        {rows.map((c, i) => {
+          const bg = c.type === 'removed' ? 'rgba(255,71,87,0.15)' : c.type === 'added' ? 'rgba(46,213,115,0.15)' : 'transparent';
+          const color = c.type === 'removed' ? '#ff9aa2' : c.type === 'added' ? '#8ef0ae' : '#c8d3df';
+          const prefix = c.type === 'removed' ? '-' : c.type === 'added' ? '+' : ' ';
+          return (
+            <div key={i} style={{ background: bg, padding: '1px 12px', whiteSpace: 'pre', color }}>
+              <span style={{ opacity: 0.5, marginRight: 8 }}>{prefix}</span>{c.content}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function PatchCard({ patch, scanId, vulnerabilityIndex, onStatusChange, onProceedToValidation }) {
+  const [showWhy, setShowWhy] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const [copied, setCopied] = useState(false);
+
+  const doAction = async (action) => {
+    setBusy(true);
+    setErr(null);
+    try {
+      if (action === 'accept') await api.acceptPatch(scanId, vulnerabilityIndex, patch.patch_id);
+      else await api.rejectPatch(scanId, vulnerabilityIndex, patch.patch_id);
+      await onStatusChange();
+    } catch (e) {
+      setErr(e.message || String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const copyPatch = async () => {
+    try {
+      await navigator.clipboard.writeText(patch.patched_code || '');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch (e) {
+      setErr('Clipboard blocked by browser — select and copy the PATCHED text manually.');
+    }
+  };
+
+  const color = confColor(patch.confidence);
+  const statusLine =
+    patch.status === 'accepted' ? { text: '✓ Accepted', color: '#2ed573' } :
+    patch.status === 'rejected' ? { text: '✗ Rejected', color: '#ff4757' } :
+    { text: 'Not yet reviewed', color: '#7a8a9e' };
+
+  return (
+    <div style={{
+      background: '#111922', border: '1px solid #1e2d3d', borderLeft: `4px solid ${color}`,
+      borderRadius: 10, padding: 18, marginBottom: 16,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10, flexWrap: 'wrap' }}>
+        <span style={{ padding: '4px 10px', borderRadius: 6, fontSize: 11, fontWeight: 700, background: 'rgba(0,212,255,0.12)', color: '#00d4ff' }}>
+          {patch.strategy_label}
+        </span>
+        {patch.template_used && (
+          <span style={{ fontSize: 11, color: '#5a6a7e' }}>· follows known-safe pattern for {patch.template_used}()</span>
+        )}
+        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8, minWidth: 140 }}>
+          <div style={{ flex: 1, height: 6, background: '#1a1f2b', borderRadius: 3 }}>
+            <div style={{ height: '100%', width: `${patch.confidence}%`, background: color, borderRadius: 3 }} />
+          </div>
+          <span style={{ color, fontWeight: 700, fontSize: 13 }}>{patch.confidence}%</span>
+        </div>
+      </div>
+
+      <p style={{ color: '#c8d3df', fontSize: 13, lineHeight: 1.5, marginBottom: 8 }}>{patch.description}</p>
+
+      {patch.confidence_signals?.length > 0 && (
+        <div style={{ marginBottom: 14 }}>
+          <button onClick={() => setShowWhy(!showWhy)} style={{ background: 'none', border: 'none', color: '#00d4ff', fontSize: 11, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
+            <Icon d={icons.chevron} size={12} color="#00d4ff" />
+            why this score?
+          </button>
+          {showWhy && (
+            <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 12, color: '#8a9ab0' }}>
+              {patch.confidence_signals.map((s, i) => <li key={i} style={{ marginBottom: 3 }}>{s}</li>)}
+            </ul>
+          )}
+        </div>
+      )}
+
+      <div style={{ display: 'flex', gap: 16, marginBottom: 14, flexWrap: 'wrap' }}>
+        <DiffPane title="ORIGINAL (VULNERABLE)" changes={patch.diff?.changes || []} side="left" />
+        <DiffPane title="PATCHED" changes={patch.diff?.changes || []} side="right" />
+      </div>
+
+      {err && (
+        <div style={{ fontSize: 12, color: '#ff4757', background: 'rgba(255,71,87,0.1)', padding: '8px 12px', borderRadius: 6, marginBottom: 10 }}>
+          ⚠ {err}
+        </div>
+      )}
+
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+        <span style={{ fontSize: 12, color: statusLine.color, fontWeight: 600 }}>{statusLine.text}</span>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button onClick={copyPatch} style={btnStyle('#1e2d3d', '#c8d3df')}>
+            <Icon d={icons.copy} size={13} /> {copied ? 'Copied!' : 'Copy Patch'}
+          </button>
+          <button onClick={() => doAction('reject')} disabled={busy} style={btnStyle('rgba(255,71,87,0.15)', '#ff4757')}>
+            <Icon d={icons.x} size={13} /> Reject
+          </button>
+          <button onClick={() => doAction('accept')} disabled={busy} style={btnStyle('#2ed573', '#04140b', true)}>
+            <Icon d={icons.check} size={13} /> Accept
+          </button>
+        </div>
+      </div>
+
+      {patch.status === 'accepted' && (
+        <div style={{
+          marginTop: 12, padding: 12, borderRadius: 8, background: 'rgba(0,212,255,0.06)',
+          border: '1px solid rgba(0,212,255,0.2)', display: 'flex', alignItems: 'center',
+          justifyContent: 'space-between', flexWrap: 'wrap', gap: 10,
+        }}>
+          <span style={{ color: '#8a9ab0', fontSize: 12 }}>Run this patch through Module 5's 5-dimension FFIPN scoring.</span>
+          <button
+            onClick={() => onProceedToValidation?.(scanId, vulnerabilityIndex)}
+            style={btnStyle('#00d4ff', '#04121c', true)}
+          >
+            🧪 Validate this patch →
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function PatchGenerationPage({ scans, pendingFinding, onFindingConsumed, onProceedToValidation }) {
+  const [selectedScanId, setSelectedScanId] = useState(pendingFinding?.scan_id || '');
+  const [selectedVulnIndex, setSelectedVulnIndex] = useState(
+    pendingFinding?.vulnerability_index ?? null
+  );
+  const [deepVerification, setDeepVerification] = useState(false);
+  const [candidates, setCandidates] = useState(null);
+  const [candidatesContext, setCandidatesContext] = useState(null); // {scanId, vulnIndex} the CURRENT candidates actually belong to
+  const [meta, setMeta] = useState(null);
+  const [allPatches, setAllPatches] = useState({}); // { vulnerability_index: [candidates] } — "recent patches"
+  const [patchesLoaded, setPatchesLoaded] = useState(false); // has the initial listPatches() call for this scan resolved yet
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const autoConsumedRef = useRef(false); // guards the pendingFinding auto-action to run only once per mount
+
+  const sel = scans?.find(s => s.scan_id === selectedScanId);
+  const vulns = sel?.vulnerabilities || [];
+
+  // Pull any already-generated patches for this scan (the "recent patches" list)
+  const loadExisting = useCallback(async (scanId) => {
+    if (!scanId) { setPatchesLoaded(true); return; }
+    setPatchesLoaded(false);
+    try {
+      const data = await api.listPatches(scanId);
+      setAllPatches(data.patches || {});
+    } catch {
+      setAllPatches({});
+    } finally {
+      setPatchesLoaded(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (pendingFinding?.scan_id) {
+      setSelectedScanId(pendingFinding.scan_id);
+      setSelectedVulnIndex(pendingFinding.vulnerability_index ?? null);
+    }
+  }, [pendingFinding]);
+
+  useEffect(() => { loadExisting(selectedScanId); }, [selectedScanId, loadExisting]);
+
+  // If this vulnerability already has patches (from a previous generate call), show them right away
+  useEffect(() => {
+    if (selectedVulnIndex !== null && allPatches[selectedVulnIndex]) {
+      setCandidates(allPatches[selectedVulnIndex]);
+      setCandidatesContext({ scanId: selectedScanId, vulnIndex: selectedVulnIndex });
+    } else if (selectedVulnIndex !== null) {
+      setCandidates(null); // not generated yet for this vuln — show the Generate button
+      setCandidatesContext(null);
+    }
+  }, [selectedVulnIndex, allPatches, selectedScanId]);
+
+  const generate = async () => {
+    if (!selectedScanId || selectedVulnIndex === null) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await api.generatePatches(selectedScanId, selectedVulnIndex, deepVerification);
+      setMeta(data);
+      setCandidates(data.candidates || []);
+      setCandidatesContext({ scanId: selectedScanId, vulnIndex: selectedVulnIndex });
+      await loadExisting(selectedScanId);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Arrived here from Validation's "Proceed to Patch Generation": wait
+  // until we know whether this vulnerability ALREADY has patches
+  // (patchesLoaded) before deciding anything — otherwise this would
+  // fire before allPatches has loaded and generate a brand-new set
+  // even when candidates already exist. Runs at most once per mount
+  // (autoConsumedRef), and always tells the parent to clear
+  // pendingFinding afterward — otherwise switching away and back to
+  // this tab would silently re-trigger a fresh LLM generation every
+  // time, since the parent (Dashboard) never unmounts and keeps
+  // pendingFinding set.
+  useEffect(() => {
+    if (!pendingFinding?.scan_id || pendingFinding?.vulnerability_index === null || pendingFinding?.vulnerability_index === undefined) return;
+    if (autoConsumedRef.current) return;
+    if (!patchesLoaded) return;
+
+    autoConsumedRef.current = true;
+    const alreadyHasPatches = !!allPatches[pendingFinding.vulnerability_index];
+    if (!alreadyHasPatches) {
+      generate();
+    }
+    onFindingConsumed?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingFinding, patchesLoaded, allPatches]);
+
+  const regenerate = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await api.regeneratePatches(selectedScanId, selectedVulnIndex, null, deepVerification);
+      setCandidates(data.candidates || []);
+      setCandidatesContext({ scanId: selectedScanId, vulnIndex: selectedVulnIndex });
+      await loadExisting(selectedScanId);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const refreshAfterAction = async () => {
+    await loadExisting(selectedScanId);
+    try {
+      const data = await api.listPatches(selectedScanId);
+      if (selectedVulnIndex !== null && data.patches?.[selectedVulnIndex]) {
+        setCandidates(data.patches[selectedVulnIndex]);
+      }
+    } catch { /* ignore */ }
+  };
+
+  return (
+    <div>
+      <div style={{ marginBottom: 20 }}>
+        <div style={{ fontSize: 26, fontWeight: 700, color: '#fff', marginBottom: 4 }}>Patch Generation</div>
+        <div style={{ fontSize: 13, color: '#7a8a9e' }}>
+          A local LLM proposes 2–3 candidate fixes per vulnerability, guided by known secure patterns
+        </div>
+      </div>
+
+      {/* Scan chips */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16, padding: 12, background: '#0d1117', borderRadius: 10, border: '1px solid #1a1f2b' }}>
+        {[...(scans || [])].reverse().slice(0, 20).map(s => {
+          const isSelected = s.scan_id === selectedScanId;
+          return (
+            <button
+              key={s.scan_id}
+              onClick={() => { setSelectedScanId(s.scan_id); setSelectedVulnIndex(null); setCandidates(null); setCandidatesContext(null); setError(null); }}
+              style={{
+                padding: '8px 14px', borderRadius: 8, fontSize: 11, fontWeight: 600, cursor: 'pointer',
+                border: isSelected ? '2px solid #00d4ff' : '1px solid #1e2d3d',
+                background: isSelected ? 'rgba(0,212,255,0.08)' : '#111922',
+                color: isSelected ? '#00d4ff' : '#8a9ab0', fontFamily: 'monospace',
+              }}
+            >
+              {(s.scan_id || '').replace('SCAN-', '')}{' '}
+              <span style={{ color: (s.total_vulnerabilities || 0) > 0 ? '#ff4757' : '#2ed573', fontWeight: 700 }}>
+                {s.total_vulnerabilities || 0}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Vulnerability chips for selected scan */}
+      {sel && (
+        <div style={{ marginBottom: 16 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: '#b0c0d0', marginBottom: 8 }}>Select a vulnerability to patch</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {vulns.map((v, i) => {
+              const isSelected = i === selectedVulnIndex;
+              const hasPatches = !!allPatches[i];
+              return (
+                <button
+                  key={i}
+                  onClick={() => { setSelectedVulnIndex(i); setError(null); }}
+                  style={{
+                    padding: '8px 14px', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer',
+                    border: isSelected ? '2px solid #00d4ff' : '1px solid #1e2d3d',
+                    background: isSelected ? 'rgba(0,212,255,0.08)' : '#111922',
+                    color: isSelected ? '#00d4ff' : '#8a9ab0',
+                  }}
+                >
+                  L{v.line} · {v.vulnerability_type}
+                  {hasPatches && <span style={{ color: '#2ed573', marginLeft: 6 }}>●</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Selected vuln info + generate controls */}
+      {selectedVulnIndex !== null && vulns[selectedVulnIndex] && (
+        <div style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12,
+          background: '#111922', border: '1px solid #1e2d3d', borderRadius: 10, padding: 16, marginBottom: 20,
+        }}>
+          <div>
+            <div style={{ fontWeight: 700, color: '#fff', fontSize: 15 }}>
+              {vulns[selectedVulnIndex].vulnerability_type} · Line {vulns[selectedVulnIndex].line}
+            </div>
+            <div style={{ fontFamily: 'monospace', fontSize: 12, color: '#7a8a9e', marginTop: 4 }}>
+              {vulns[selectedVulnIndex].code}
+            </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#8a9ab0', cursor: 'pointer' }}>
+              <input type="checkbox" checked={deepVerification} onChange={e => setDeepVerification(e.target.checked)} />
+              Deep verification (re-runs KLEE per patch, slower)
+            </label>
+            <button onClick={candidates ? regenerate : generate} disabled={loading} style={btnStyle('#00d4ff', '#04121c', true)}>
+              {loading ? '⏳ Generating…' : candidates ? '↻ Regenerate' : 'Generate Patches'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {loading && (
+        <div style={{ color: '#00d4ff', fontSize: 13, padding: '10px 0 20px', textAlign: 'center' }}>
+          Running the local LLM (Ollama) to draft candidate patches — this can take a few minutes on CPU, please wait…
+        </div>
+      )}
+
+      {error && (
+        <div style={{ padding: 12, borderRadius: 8, background: 'rgba(255,71,87,0.1)', color: '#ff4757', fontSize: 13, marginBottom: 16 }}>
+          {error}
+          {error.toLowerCase().includes('ollama') && (
+            <div style={{ marginTop: 6, color: '#ffa502' }}>
+              Make sure Ollama is running and the model is pulled: <code>ollama pull qwen2.5-coder:7b</code>
+            </div>
+          )}
+        </div>
+      )}
+
+      {!loading && candidates && candidatesContext && candidatesContext.scanId === selectedScanId && candidatesContext.vulnIndex === selectedVulnIndex && candidates.map((c) => (
+        <PatchCard
+          key={c.patch_id}
+          patch={c}
+          scanId={candidatesContext.scanId}
+          vulnerabilityIndex={candidatesContext.vulnIndex}
+          onStatusChange={refreshAfterAction}
+          onProceedToValidation={onProceedToValidation}
+        />
+      ))}
+
+      {!selectedScanId && (
+        <div style={{ color: '#7a8a9e', fontSize: 13, textAlign: 'center', padding: 40 }}>
+          Select a scan above, then a vulnerability, to generate patches.
+        </div>
+      )}
+    </div>
+  );
+}

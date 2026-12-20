@@ -1,0 +1,19 @@
+/* Minimal stub for -fsyntax-only verification - see stddef.h for context. */
+#ifndef _STUB_CSTDLIB
+#define _STUB_CSTDLIB
+#include <stdlib.h>
+
+namespace std {
+    using ::malloc;
+    using ::calloc;
+    using ::realloc;
+    using ::free;
+    using ::exit;
+    using ::abort;
+    using ::atoi;
+    using ::atol;
+    using ::system;
+    using ::size_t;
+}
+
+#endif

@@ -1,0 +1,116 @@
+{
+  "module": "Module 1 - Code Representation & Graph Construction",
+  "total_files_processed": 2,
+  "successful": 2,
+  "failed": 0,
+  "file_details": {
+    "buffer_overflow.c": {
+      "status": "success",
+      "stages": {
+        "ast": {
+          "status": "success",
+          "nodes": 23,
+          "functions": 2
+        },
+        "pdg": {
+          "status": "success",
+          "nodes": 56,
+          "edges": 73,
+          "density": 0.023701298701298702
+        },
+        "features": {
+          "status": "success",
+          "num_nodes_with_features": 56,
+          "num_edges_with_features": 73,
+          "embedding_dim": 256,
+          "graph_embedding_shape": [
+            256
+          ],
+          "statistics": {
+            "num_nodes": 56,
+            "num_edges": 73,
+            "density": 0.023701298701298702
+          }
+        },
+        "optimization": {
+          "status": "success",
+          "original": {
+            "nodes": 56,
+            "edges": 73
+          },
+          "optimized": {
+            "nodes": 56,
+            "edges": 146
+          },
+          "reduction": {
+            "nodes": 0,
+            "edges": -73
+          }
+        }
+      },
+      "timing": {
+        "ast_generation": 0.27947449684143066,
+        "pdg_construction": 0.0480654239654541,
+        "feature_extraction": 5.680068016052246,
+        "graph_optimization": 0.02198004722595215
+      }
+    },
+    "sample_program.cpp": {
+      "status": "success",
+      "stages": {
+        "ast": {
+          "status": "success",
+          "nodes": 44,
+          "functions": 1
+        },
+        "pdg": {
+          "status": "success",
+          "nodes": 68,
+          "edges": 81,
+          "density": 0.01777875329236172
+        },
+        "features": {
+          "status": "success",
+          "num_nodes_with_features": 68,
+          "num_edges_with_features": 81,
+          "embedding_dim": 256,
+          "graph_embedding_shape": [
+            256
+          ],
+          "statistics": {
+            "num_nodes": 68,
+            "num_edges": 81,
+            "density": 0.01777875329236172
+          }
+        },
+        "optimization": {
+          "status": "success",
+          "original": {
+            "nodes": 68,
+            "edges": 81
+          },
+          "optimized": {
+            "nodes": 68,
+            "edges": 162
+          },
+          "reduction": {
+            "nodes": 0,
+            "edges": -81
+          }
+        }
+      },
+      "timing": {
+        "ast_generation": 0.12073922157287598,
+        "pdg_construction": 0.04169631004333496,
+        "feature_extraction": 0.023743391036987305,
+        "graph_optimization": 0.016271114349365234
+      }
+    }
+  },
+  "aggregate_metrics": {
+    "total_ast_nodes": 67,
+    "total_pdg_nodes": 124,
+    "total_pdg_edges": 154,
+    "total_processing_time": 6.2320380210876465
+  }
+}

@@ -1,0 +1,46 @@
+/* Minimal stub for -fsyntax-only verification - see stddef.h for context. */
+#ifndef _STUB_IOSTREAM
+#define _STUB_IOSTREAM
+
+namespace std {
+    class ios_base {
+    public:
+        typedef int fmtflags;
+    };
+
+    template <class CharT>
+    class basic_ostream {
+    public:
+        basic_ostream &operator<<(const char *s);
+        basic_ostream &operator<<(char c);
+        basic_ostream &operator<<(int n);
+        basic_ostream &operator<<(unsigned int n);
+        basic_ostream &operator<<(long n);
+        basic_ostream &operator<<(unsigned long n);
+        basic_ostream &operator<<(double d);
+        basic_ostream &operator<<(bool b);
+        basic_ostream &operator<<(const void *p);
+        basic_ostream &operator<<(basic_ostream &(*manip)(basic_ostream &));
+    };
+
+    template <class CharT>
+    class basic_istream {
+    public:
+        basic_istream &operator>>(char *s);
+        basic_istream &operator>>(int &n);
+        basic_istream &operator>>(double &d);
+    };
+
+    typedef basic_ostream<char> ostream;
+    typedef basic_istream<char> istream;
+
+    extern ostream cout;
+    extern ostream cerr;
+    extern ostream clog;
+    extern istream cin;
+
+    ostream &endl(ostream &os);
+    ostream &flush(ostream &os);
+}
+
+#endif

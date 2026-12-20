@@ -1,0 +1,505 @@
+import { useState, useEffect, useCallback } from 'react';
+import api from '../services/api';
+
+const Icon = ({ d, size = 16, color, strokeWidth = 1.8 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color || 'currentColor'} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+);
+const icons = {
+  chevron: "M9 18l6-6-6-6",
+  check: "M20 6L9 17l-5-5",
+  alert: "M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01",
+  print: "M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z",
+  heatmap: "M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v10a2 2 0 01-2 2H9m0-16v16m0-16H5a2 2 0 00-2 2v4m0 10v-4",
+  proof: "M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11",
+  patch: "M16 18l6-6-6-6M8 6l-6 6 6 6",
+  ffipn: "M13 2L3 14h9l-1 8 10-12h-9l1-8z",
+  fuzz: "M22 12h-4l-3 9L9 3l-3 9H2",
+  shield: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+};
+
+function riskColor(risk) {
+  const r = (risk || '').toUpperCase();
+  if (r === 'CRITICAL') return '#dc2626';
+  if (r === 'HIGH') return '#ea580c';
+  if (r === 'MEDIUM') return '#ca8a04';
+  return '#16a34a';
+}
+const ACCENT = '#0e7490';
+const VERDICT_COLORS = { Trustworthy: '#16a34a', 'Needs Review': '#ca8a04', Reject: '#dc2626' };
+const DIM_ORDER = ['syntax', 'semantic', 'dependency', 'symbolic', 'fuzz'];
+const DIM_SHORT = { syntax: 'Syntax', semantic: 'Semantics', dependency: 'Dependencies', symbolic: 'Symbolic', fuzz: 'Dynamic' };
+
+function RingGauge({ value, size = 60, stroke = 6, color, trackColor = '#e2e8f0', children }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const clamped = Math.max(0, Math.min(1, value));
+  const offset = c * (1 - clamped);
+  return (
+    <div style={{ position: 'relative', width: size, height: size, flexShrink: 0 }}>
+      <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
+        <circle cx={size / 2} cy={size / 2} r={r} stroke={trackColor} strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={stroke} fill="none"
+          strokeDasharray={c} strokeDashoffset={offset} strokeLinecap="round" />
+      </svg>
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ label, value, color }) {
+  return (
+    <div style={{
+      background: '#fff', border: '1px solid #e2e8f0', borderTop: `3px solid ${color || ACCENT}`,
+      borderRadius: 8, padding: '14px 12px', textAlign: 'center',
+    }}>
+      <div style={{ color: color || '#0f172a', fontSize: 24, fontWeight: 800 }}>{value}</div>
+      <div style={{ color: '#64748b', fontSize: 10.5, marginTop: 3, fontWeight: 600 }}>{label}</div>
+    </div>
+  );
+}
+
+// ─── Generic donut chart — reused for Severity + Exploitability ───
+function DonutChart({ data, centerLabel }) {
+  const total = data.reduce((a, d) => a + d.value, 0) || 1;
+  let cumulative = 0;
+  const slices = data.map(d => {
+    const start = cumulative;
+    cumulative += (d.value / total) * 360;
+    return { ...d, start, end: cumulative };
+  });
+  const polar = (cx, cy, r, angle) => {
+    const rad = (angle - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  };
+  const arcPath = (cx, cy, r, startAngle, endAngle) => {
+    if (endAngle - startAngle >= 360) {
+      const s = polar(cx, cy, r, 0), e = polar(cx, cy, r, 359.9);
+      return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 1 1 ${e.x} ${e.y} Z`;
+    }
+    const s = polar(cx, cy, r, startAngle), e = polar(cx, cy, r, endAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+    return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 ${largeArc} 1 ${e.x} ${e.y} Z`;
+  };
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        {slices.map((s, i) => (
+          <path key={i} d={arcPath(60, 60, 52, s.start, s.end)} fill={s.color} opacity="0.92" />
+        ))}
+        <circle cx="60" cy="60" r="28" fill="#fff" />
+        <text x="60" y="56" textAnchor="middle" fill="#0f172a" fontSize="16" fontWeight="800">{total}</text>
+        <text x="60" y="70" textAnchor="middle" fill="#64748b" fontSize="8">{centerLabel}</text>
+      </svg>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        {data.map(d => (
+          <div key={d.label} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 11 }}>
+            <div style={{ width: 9, height: 9, borderRadius: 2, background: d.color }} />
+            <span style={{ color: '#475569' }}>{d.label}</span>
+            <strong style={{ color: '#0f172a' }}>{d.value}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SeverityDonut({ breakdown, total }) {
+  const colorMap = { critical: '#dc2626', high: '#ea580c', medium: '#ca8a04', low: '#16a34a' };
+  const labelMap = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' };
+  const data = Object.keys(colorMap)
+    .map(k => ({ label: labelMap[k], value: breakdown?.[k] || 0, color: colorMap[k] }))
+    .filter(d => d.value > 0);
+  if (data.length === 0) {
+    return <p style={{ color: '#94a3b8', fontSize: 11.5, fontStyle: 'italic', margin: 0 }}>No findings to break down.</p>;
+  }
+  return <DonutChart data={data} centerLabel="findings" />;
+}
+
+// ─── Exploitability breakdown — only shown once real validation exists,
+// otherwise a plain donut of all-"Not Validated" adds no information ───
+function ExploitabilityDonut({ findings }) {
+  const validatedFindings = findings.filter(f => f.validation);
+  if (validatedFindings.length === 0) {
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0' }}>
+        <div style={{ width: 40, height: 40, borderRadius: '50%', background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <Icon d={icons.proof} size={18} color="#94a3b8" />
+        </div>
+        <p style={{ color: '#64748b', fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>
+          No findings have been run through KLEE yet. Validate them in the <strong>Validation</strong> tab to see an exploitability breakdown here.
+        </p>
+      </div>
+    );
+  }
+  const counts = { 'Exploitable': 0, 'Potential': 0, 'Non-Exploitable': 0 };
+  validatedFindings.forEach(f => {
+    const status = f.validation.exploitability_status;
+    if (counts[status] !== undefined) counts[status]++;
+  });
+  const colorMap = { 'Exploitable': '#dc2626', 'Potential': '#ea580c', 'Non-Exploitable': '#16a34a' };
+  const data = Object.entries(counts).filter(([, v]) => v > 0).map(([label, value]) => ({ label, value, color: colorMap[label] }));
+  return <DonutChart data={data} centerLabel="validated" />;
+}
+
+// ─── Pipeline coverage — how many findings have reached each stage.
+// Always meaningful regardless of where the scan currently stands. ───
+function PipelineCoverage({ findings }) {
+  const total = findings.length || 1;
+  const stages = [
+    { label: 'Detected', count: findings.length, color: '#0e7490' },
+    { label: 'Risk Highlights Available', count: findings.filter(f => f.heatmap_entry).length, color: '#2563eb' },
+    { label: 'Exploit Validated', count: findings.filter(f => f.validation).length, color: '#7c3aed' },
+    { label: 'Patch Accepted', count: findings.filter(f => f.accepted_patch).length, color: '#c026d3' },
+    { label: 'FFIPN Scored', count: findings.filter(f => f.ffipn_result).length, color: '#16a34a' },
+  ];
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+      {stages.map(st => {
+        const pct = Math.max((st.count / total) * 100, st.count > 0 ? 4 : 0);
+        return (
+          <div key={st.label}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10.5, marginBottom: 3 }}>
+              <span style={{ color: '#475569' }}>{st.label}</span>
+              <strong style={{ color: '#0f172a' }}>{st.count} / {findings.length}</strong>
+            </div>
+            <div style={{ height: 8, background: '#f1f5f9', borderRadius: 4, overflow: 'hidden' }}>
+              <div style={{ width: `${pct}%`, height: '100%', background: st.color, borderRadius: 4, transition: 'width 0.4s' }} />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function EvidenceSection({ icon, title, moduleLabel, available, unavailableText, children }) {
+  return (
+    <div style={{
+      border: '1px solid #e2e8f0', borderRadius: 8, padding: 14, marginBottom: 10,
+      background: available ? '#fafcfd' : '#fafafa',
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: available ? 10 : 0 }}>
+        <div style={{
+          width: 26, height: 26, borderRadius: 6, flexShrink: 0,
+          background: available ? `${ACCENT}14` : '#f1f5f9',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+        }}>
+          <Icon d={icon} size={14} color={available ? ACCENT : '#94a3b8'} />
+        </div>
+        <div>
+          <div style={{ color: '#0f172a', fontSize: 12.5, fontWeight: 700 }}>{title}</div>
+          <div style={{ color: '#94a3b8', fontSize: 9.5, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.4 }}>{moduleLabel}</div>
+        </div>
+        {available && <Icon d={icons.check} size={14} color="#16a34a" strokeWidth={2.5} />}
+      </div>
+      {available ? children : <p style={{ color: '#94a3b8', fontSize: 11.5, margin: 0, fontStyle: 'italic' }}>{unavailableText}</p>}
+    </div>
+  );
+}
+
+function FindingCard({ index, finding, expanded, onToggle }) {
+  const v = finding.vulnerability;
+  const color = riskColor(v.risk_level);
+  const validation = finding.validation;
+  const patch = finding.accepted_patch;
+  const ffipn = finding.ffipn_result;
+  const fuzzDim = ffipn?.dimensions?.fuzz;
+
+  return (
+    <div className="finding-card" style={{
+      background: '#fff', border: '1px solid #e2e8f0', borderLeft: `5px solid ${color}`,
+      borderRadius: 10, marginBottom: 16, overflow: 'hidden', boxShadow: '0 1px 3px rgba(15,23,42,0.06)',
+    }}>
+      <div onClick={onToggle} style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer', flexWrap: 'wrap' }}>
+        <span style={{ color: '#cbd5e1', fontSize: 11, fontWeight: 700, fontFamily: 'monospace' }}>#{index + 1}</span>
+        <span style={{ padding: '3px 10px', borderRadius: 5, fontSize: 10, fontWeight: 800, background: `${color}18`, color, letterSpacing: 0.3 }}>
+          {(v.risk_level || 'MEDIUM').toUpperCase()}
+        </span>
+        <span style={{ color: '#0f172a', fontWeight: 700, fontSize: 14.5 }}>{v.vulnerability_type}</span>
+        <span style={{ color: '#94a3b8', fontSize: 12, fontFamily: 'monospace' }}>Line {v.line}</span>
+        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
+          {validation && (
+            <span style={{ fontSize: 10.5, fontWeight: 700, padding: '3px 8px', borderRadius: 4, color: validation.exploitability_status === 'Exploitable' ? '#dc2626' : '#16a34a', background: validation.exploitability_status === 'Exploitable' ? '#fef2f2' : '#f0fdf4' }}>
+              {validation.exploitability_status}
+            </span>
+          )}
+          {ffipn && (
+            <span style={{ fontSize: 10.5, fontWeight: 700, padding: '3px 8px', borderRadius: 4, color: VERDICT_COLORS[ffipn.verdict] || '#64748b', background: '#f8fafc' }}>
+              FFIPN {Math.round(ffipn.trust_score)}
+            </span>
+          )}
+          <span className="report-noprint"><Icon d={icons.chevron} size={14} color="#94a3b8" /></span>
+        </div>
+      </div>
+
+      <div className={expanded ? '' : 'finding-collapsed'} style={{ padding: expanded ? '0 20px 20px' : 0, borderTop: expanded ? '1px solid #f1f5f9' : 'none' }}>
+        <div style={{
+          background: '#0f172a', borderRadius: 8, padding: '12px 16px', margin: '14px 0',
+          fontFamily: "'Fira Code', Consolas, monospace", fontSize: 12, color: '#e2e8f0', overflowX: 'auto', whiteSpace: 'pre',
+        }}>
+          {v.code}
+        </div>
+
+        <EvidenceSection icon={icons.heatmap} title="Rule-based Risk Highlights" moduleLabel="Module 2 · Rule-based analysis"
+          available={!!finding.heatmap_entry} unavailableText="No risk-highlight data recorded for this line.">
+          {finding.heatmap_entry && (
+            <p style={{ color: '#475569', fontSize: 12, margin: 0, lineHeight: 1.6 }}>
+              Rule-based risk score: <strong style={{ color: ACCENT }}>{((finding.heatmap_entry.importance || 0) * 100).toFixed(0)}%</strong>
+              {' '}— risk assigned by the detection rules (the model score below is supporting evidence only).
+            </p>
+          )}
+          {v.model_probability != null && (
+            <p style={{ color: '#475569', fontSize: 12, margin: '8px 0 0', lineHeight: 1.6 }}>
+              GraphGPS model score (evidence only): <strong style={{ color: ACCENT }}>{(Number(v.model_probability) * 100).toFixed(0)}%</strong>
+              {v.model_function ? ' on function ' + v.model_function : ''}. Final detection is rule-based.
+            </p>
+          )}
+        </EvidenceSection>
+
+        <EvidenceSection icon={icons.proof} title="Symbolic Proof & Failing Input" moduleLabel="Module 3 · KLEE Symbolic Execution"
+          available={!!validation} unavailableText="Not yet validated — run this finding through the Validation tab.">
+          {validation && (
+            <>
+              <p style={{ color: '#475569', fontSize: 12, margin: '0 0 6px' }}>
+                Status: <strong style={{ color: validation.exploitability_status === 'Exploitable' ? '#dc2626' : '#16a34a' }}>{validation.exploitability_status}</strong>
+                {' '}(confidence {Math.round((validation.confidence || 0) * 100)}%)
+              </p>
+              {validation.concrete_input && (
+                <p style={{ color: '#64748b', fontSize: 11, fontFamily: 'monospace', margin: '0 0 6px', wordBreak: 'break-all', background: '#f8fafc', padding: '6px 8px', borderRadius: 5 }}>
+                  Failing input: {JSON.stringify(validation.concrete_input)}
+                </p>
+              )}
+              {validation.path_constraints?.length > 0 && (
+                <ul style={{ margin: 0, paddingLeft: 18, color: '#64748b', fontSize: 11, lineHeight: 1.6 }}>
+                  {validation.path_constraints.slice(0, 3).map((pc, i) => <li key={i}>{pc}</li>)}
+                </ul>
+              )}
+            </>
+          )}
+        </EvidenceSection>
+
+        <EvidenceSection icon={icons.patch} title="LLM-Generated Patch" moduleLabel="Module 4 · Local LLM"
+          available={!!patch} unavailableText={finding.candidates_generated > 0
+            ? `${finding.candidates_generated} candidate(s) generated but none accepted yet.`
+            : "No patches generated yet."}>
+          {patch && (
+            <>
+              <p style={{ color: '#475569', fontSize: 12, margin: '0 0 10px' }}>
+                <strong style={{ color: ACCENT }}>{patch.strategy_label}</strong> · {patch.confidence}% LLM confidence — {patch.description}
+              </p>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                <div>
+                  <div style={{ color: '#94a3b8', fontSize: 9.5, fontWeight: 700, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.3 }}>Before</div>
+                  <div style={{ background: '#0f172a', borderRadius: 6, padding: 8, fontFamily: 'monospace', fontSize: 10.5, color: '#fca5a5', whiteSpace: 'pre-wrap', maxHeight: 140, overflowY: 'auto' }}>{patch.original_code}</div>
+                </div>
+                <div>
+                  <div style={{ color: '#94a3b8', fontSize: 9.5, fontWeight: 700, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.3 }}>After</div>
+                  <div style={{ background: '#0f172a', borderRadius: 6, padding: 8, fontFamily: 'monospace', fontSize: 10.5, color: '#86efac', whiteSpace: 'pre-wrap', maxHeight: 140, overflowY: 'auto' }}>{patch.patched_code}</div>
+                </div>
+              </div>
+            </>
+          )}
+        </EvidenceSection>
+
+        <EvidenceSection icon={icons.fuzz} title="Dynamic Testing / Fuzz Results" moduleLabel="Module 5 · Randomized Runtime Testing"
+          available={!!fuzzDim?.available} unavailableText={
+            !ffipn ? "Not applicable — no FFIPN validation run yet."
+              : fuzzDim ? (fuzzDim.status || "Not run for this patch.")
+                : "Fuzz dimension data not present in this result."
+          }>
+          {fuzzDim?.available && (
+            <p style={{ color: '#475569', fontSize: 12, margin: 0, lineHeight: 1.6 }}>
+              Status: <strong style={{ color: fuzzDim.score >= 0.7 ? '#16a34a' : fuzzDim.score >= 0.4 ? '#ca8a04' : '#dc2626' }}>{fuzzDim.status}</strong>
+              {fuzzDim.details?.[0] && <><br /><span style={{ color: '#64748b', fontSize: 11 }}>{fuzzDim.details[0]}</span></>}
+            </p>
+          )}
+        </EvidenceSection>
+
+        <EvidenceSection icon={icons.ffipn} title="FFIPN Trustworthiness Score" moduleLabel="Module 5 · Hybrid Patch Validation"
+          available={!!ffipn} unavailableText={patch ? "Accepted, but not yet run through FFIPN — see the Patch Validation tab." : "Not applicable — no accepted patch yet."}>
+          {ffipn && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+              <RingGauge value={ffipn.trust_score / 100} size={56} stroke={6} color={VERDICT_COLORS[ffipn.verdict] || '#64748b'}>
+                <span style={{ color: VERDICT_COLORS[ffipn.verdict] || '#64748b', fontSize: 13, fontWeight: 800 }}>{Math.round(ffipn.trust_score)}</span>
+              </RingGauge>
+              <div>
+                <div style={{ color: VERDICT_COLORS[ffipn.verdict] || '#64748b', fontWeight: 700, fontSize: 12.5 }}>{ffipn.verdict}</div>
+                <div style={{ display: 'flex', gap: 10, marginTop: 4, flexWrap: 'wrap' }}>
+                  {DIM_ORDER.map(k => {
+                    const dim = ffipn.dimensions?.[k];
+                    if (!dim) return null;
+                    const c = !dim.available ? '#94a3b8' : dim.score >= 0.7 ? '#16a34a' : dim.score >= 0.4 ? '#ca8a04' : '#dc2626';
+                    return (
+                      <span key={k} style={{ fontSize: 10.5, color: c, fontWeight: 600 }}>
+                        {DIM_SHORT[k]}: {dim.available ? `${Math.round(dim.score * 100)}%` : 'N/A'}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+        </EvidenceSection>
+      </div>
+    </div>
+  );
+}
+
+export default function ReportsPage({ scans }) {
+  const [selectedScanId, setSelectedScanId] = useState('');
+  const [report, setReport] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [expanded, setExpanded] = useState({});
+
+  const loadReport = useCallback(async (scanId) => {
+    if (!scanId) { setReport(null); return; }
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await api.getScanReport(scanId);
+      setReport(data);
+      setExpanded({});
+    } catch (e) {
+      setReport(null);
+      setError(e.message || 'Could not load report for this scan.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { loadReport(selectedScanId); }, [selectedScanId, loadReport]);
+
+  const toggleFinding = (i) => setExpanded(prev => ({ ...prev, [i]: !prev[i] }));
+
+  const handleDownloadPdf = () => {
+    if (report) {
+      const all = {};
+      report.findings.forEach((_, i) => { all[i] = true; });
+      setExpanded(all);
+    }
+    setTimeout(() => window.print(), 150);
+  };
+
+  const s = report?.summary;
+
+  return (
+    <div>
+      <style>{`
+        @media print {
+          #app-sidebar, #app-header, .report-noprint { display: none !important; }
+          #app-main { padding: 0 !important; max-width: none !important; }
+          .finding-collapsed { display: block !important; }
+          .finding-card { box-shadow: none !important; break-inside: avoid; }
+        }
+        .finding-collapsed { display: none; }
+      `}</style>
+
+      <div style={{ marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }} className="report-noprint">
+        <div>
+          <div style={{ fontSize: 26, fontWeight: 700, color: '#fff', marginBottom: 4 }}>Reports</div>
+          <div style={{ fontSize: 13, color: '#7a8a9e' }}>
+            One consolidated, exportable report per scan — detection, exploit proof, patch, and FFIPN score in one place.
+          </div>
+        </div>
+        {report && (
+          <button onClick={handleDownloadPdf} style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 18px', borderRadius: 8,
+            border: 'none', background: '#00d4ff', color: '#04121c', fontWeight: 700, fontSize: 13, cursor: 'pointer',
+          }}>
+            <Icon d={icons.print} size={15} /> Download PDF
+          </button>
+        )}
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 20, padding: 12, background: '#0d1117', borderRadius: 10, border: '1px solid #1a1f2b' }} className="report-noprint">
+        {[...(scans || [])].reverse().slice(0, 20).map(sc => {
+          const isSelected = sc.scan_id === selectedScanId;
+          return (
+            <button key={sc.scan_id} onClick={() => setSelectedScanId(sc.scan_id)} style={{
+              padding: '8px 14px', borderRadius: 8, fontSize: 11, fontWeight: 600, cursor: 'pointer',
+              border: isSelected ? '2px solid #00d4ff' : '1px solid #1e2d3d',
+              background: isSelected ? 'rgba(0,212,255,0.08)' : '#111922',
+              color: isSelected ? '#00d4ff' : '#8a9ab0', fontFamily: 'monospace',
+            }}>
+              {(sc.scan_id || '').replace('SCAN-', '')}{' '}
+              <span style={{ color: (sc.total_vulnerabilities || 0) > 0 ? '#ff4757' : '#2ed573', fontWeight: 700 }}>{sc.total_vulnerabilities || 0}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {loading && <div style={{ color: '#00d4ff', fontSize: 13, textAlign: 'center', padding: 20 }} className="report-noprint">Building report…</div>}
+      {error && <div style={{ padding: 12, borderRadius: 8, background: 'rgba(255,71,87,0.1)', color: '#ff4757', fontSize: 13, marginBottom: 16 }}>{error}</div>}
+
+      {!selectedScanId && !loading && (
+        <div style={{ color: '#7a8a9e', fontSize: 13, textAlign: 'center', padding: 40 }} className="report-noprint">
+          Select a scan above to build its report.
+        </div>
+      )}
+
+      {report && s && (
+        <div style={{ background: 'linear-gradient(180deg, #0f172a 0%, #1e293b 100%)', borderRadius: 14, overflow: 'hidden', border: '1px solid #1a1f2b' }}>
+          {/* Cover band */}
+          <div style={{ background: '#0f172a', padding: '26px 30px', position: 'relative', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', top: 0, right: 0, width: 220, height: 220, background: `${ACCENT}22`, borderRadius: '50%', transform: 'translate(60px,-90px)' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+              <Icon d={icons.shield} size={18} color={ACCENT} />
+              <span style={{ color: ACCENT, fontSize: 11.5, fontWeight: 800, letterSpacing: 1.5 }}>X-VISER SECURITY ASSESSMENT REPORT</span>
+            </div>
+            <div style={{ color: '#fff', fontSize: 22, fontWeight: 800, marginBottom: 6 }}>{s.file_name}</div>
+            <div style={{ color: '#94a3b8', fontSize: 12, fontFamily: 'monospace' }}>
+              {s.scan_id} · {s.timestamp ? new Date(s.timestamp).toLocaleString() : ''} · {s.scan_mode} scan mode
+            </div>
+          </div>
+
+          <div style={{ padding: 24 }}>
+            {/* Executive summary */}
+            <p style={{ color: '#e2e8f0', fontSize: 13, fontWeight: 800, margin: '0 0 12px', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+              Executive Summary
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(105px, 1fr))', gap: 10, marginBottom: 14 }}>
+              <StatCard label="Total Findings" value={s.total_vulnerabilities} />
+              <StatCard label="Validated" value={s.validated_count} color={ACCENT} />
+              <StatCard label="Exploitable" value={s.exploitable_count} color="#dc2626" />
+              <StatCard label="Patches Accepted" value={s.accepted_patch_count} color="#16a34a" />
+              <StatCard label="FFIPN Trustworthy" value={s.trustworthy_patch_count} color="#16a34a" />
+              <StatCard label="Avg Trust Score" value={s.average_trust_score !== null ? s.average_trust_score : '—'} color={ACCENT} />
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
+              <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 8, padding: '14px 16px' }}>
+                <div style={{ color: '#0f172a', fontSize: 11.5, fontWeight: 700, marginBottom: 10 }}>Severity Distribution</div>
+                <SeverityDonut breakdown={s.severity_breakdown} total={s.total_vulnerabilities} />
+              </div>
+              <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 8, padding: '14px 16px' }}>
+                <div style={{ color: '#0f172a', fontSize: 11.5, fontWeight: 700, marginBottom: 10 }}>Exploitability Breakdown</div>
+                <ExploitabilityDonut findings={report.findings} />
+              </div>
+              <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 8, padding: '14px 16px' }}>
+                <div style={{ color: '#0f172a', fontSize: 11.5, fontWeight: 700, marginBottom: 10 }}>Pipeline Coverage</div>
+                <PipelineCoverage findings={report.findings} />
+              </div>
+            </div>
+
+            {/* Findings */}
+            <p style={{ color: '#e2e8f0', fontSize: 13, fontWeight: 800, margin: '26px 0 12px', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+              Findings &amp; Evidence ({report.findings.length})
+            </p>
+            {report.findings.map((f, i) => (
+              <FindingCard key={i} index={i} finding={f} expanded={!!expanded[i]} onToggle={() => toggleFinding(i)} />
+            ))}
+
+            <div style={{ textAlign: 'center', color: '#64748b', fontSize: 10.5, marginTop: 20, paddingTop: 16, borderTop: '1px solid #334155' }}>
+              Generated by X-VISER — Explainable Vulnerability Intelligence System · {new Date().toLocaleString()}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

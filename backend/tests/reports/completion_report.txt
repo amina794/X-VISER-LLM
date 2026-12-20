@@ -1,0 +1,47 @@
+X-VISER Test Completion Report  |  2026-12-09 04:48:39
+====================================================================================================
+Standard : ISO/IEC/IEEE 29119 (test documentation); NIST SSDF SP 800-218 (PW.7, PW.8, RV.1, RV.2)
+Total test cases : 33  (positive 18, negative 15)
+Executed         : 33
+Passed           : 33
+Failed           : 0
+Skipped          : 0
+Pass rate (of executed non-skipped): 100.0%
+
+Requirements Traceability Matrix
+----------------------------------------------------------------------------------------------------
+TC     Mod  FR      CWE       SSDF    Type      Result   Title
+----------------------------------------------------------------------------------------------------
+TC-01  API  FR-01   CWE-20    PW.7    positive  PASSED   Health endpoint reports backend running
+TC-02  API  FR-01   CWE-20    PW.7    positive  PASSED   Register new user returns 201
+TC-03  API  FR-01   CWE-20    PW.7    negative  PASSED   Duplicate registration returns 409
+TC-04  API  FR-01   CWE-20    PW.7    negative  PASSED   Weak password (no uppercase/digit) returns 422
+TC-05  API  FR-01   CWE-20    PW.7    positive  PASSED   Login with valid credentials returns token
+TC-06  API  FR-01   CWE-20    PW.7    negative  PASSED   Login with wrong password returns 401
+TC-07  API  FR-01   CWE-20    PW.7    negative  PASSED   Protected endpoint without token is denied (401/403)
+TC-08  API  FR-01   CWE-20    PW.7    positive  PASSED   Protected endpoint with token returns profile
+TC-09  2    FR-02   CWE-20    PW.7    negative  PASSED   Upload of unsupported file type returns 400
+TC-10  2    FR-02   CWE-120   PW.7    positive  PASSED   Upload of C file is analysed and returns a result
+TC-11  2    FR-03   CWE-20    PW.7    negative  PASSED   Unknown scan id returns 404
+TC-12  3    FR-04   CWE-20    PW.8    negative  PASSED   Module 3 validate on unknown scan is rejected (4xx)
+TC-13  4    FR-06   CWE-20    PW.7    negative  PASSED   Module 4 generate on unknown scan is rejected (4xx)
+TC-14  6    FR-11   CWE-20    RV.1    negative  PASSED   Module 6 report for unknown scan returns 404
+TC-15  2    FR-02   CWE-120   PW.7    positive  PASSED   Detector flags unsafe strcpy into fixed buffer
+TC-16  2    FR-02   CWE-20    PW.7    negative  PASSED   Detector accepts benign code without crashing
+TC-17  2    FR-03   CWE-120   RV.1    positive  PASSED   Heatmap returns per-line importance with line numbers
+TC-18  3    FR-04   CWE-120   PW.8    positive  PASSED   KLEE harness is generated for a vulnerable function
+TC-19  3    FR-04   CWE-20    PW.8    negative  PASSED   Harness generator rejects empty source safely
+TC-20  3    FR-05   CWE-120   PW.8    positive  PASSED   Static fallback result is produced when KLEE is unavailable
+TC-21  4    FR-06   CWE-120   PW.7    positive  PASSED   Secure template exists for buffer overflow
+TC-22  4    FR-06   CWE-20    PW.7    negative  PASSED   Unknown vulnerability type does not crash template lookup
+TC-23  4    FR-07   CWE-120   PW.7    positive  PASSED   Unified diff is produced for a changed function
+TC-24  4    FR-07   CWE-20    PW.7    negative  PASSED   Identical code yields an empty diff
+TC-25  4    FR-08   CWE-787   PW.8    positive  PASSED   Valid patched C code compiles (empirical check)
+TC-26  4    FR-08   CWE-787   PW.8    negative  PASSED   Broken patch is rejected by compile check
+TC-27  5    FR-09   CWE-416   RV.2    positive  PASSED   Dependency impact check runs on a before/after patch
+TC-28  5    FR-10   CWE-787   RV.1    positive  PASSED   Fuzz check passes a safe function
+TC-29  7    FR-12   CWE-20    RV.2    positive  PASSED   Module 7 evaluation summary is served
+TC-30  5    FR-09   CWE-20    PW.8    positive  PASSED   FFIPN trained model file present
+TC-31  2    FR-02   CWE-20    PW.8    negative  PASSED   Missing model file is detected (negative control)
+TC-32  5    FR-09   CWE-20    RV.1    positive  PASSED   Verdict thresholds: >=70 Trustworthy, 40-69 Needs Review, <40 Reject
+TC-33  all  FR-13   CWE-20    RV.1    positive  PASSED   Print RTM

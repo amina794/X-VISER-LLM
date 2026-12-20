@@ -1,0 +1,2179 @@
+﻿
+===== TREE (backend, no venv) =====
+\backend\apply_fixes.py
+\backend\config.py
+\backend\labeling.html
+\backend\main.py
+\backend\make_blind.py
+\backend\make_claude_labels.py
+\backend\make_ffipn_corpus.py
+\backend\make_label_page.py
+\backend\module4.zip
+\backend\persist.py
+\backend\requirements.txt
+\backend\requirements.txt.bak_before_add
+\backend\requirements_old_6pkgs.txt
+\backend\revalidate_all.py
+\backend\run_ffipn_batch.py
+\backend\start_backend.ps1
+\backend\test_scores.json
+\backend\train_ffipn_real.py
+\backend\val_scores.json
+\backend\.pytest_cache\.gitignore
+\backend\.pytest_cache\CACHEDIR.TAG
+\backend\.pytest_cache\README.md
+\backend\.pytest_cache\v\cache\lastfailed
+\backend\.pytest_cache\v\cache\nodeids
+\backend\auth\models.py
+\backend\auth\routes.py
+\backend\auth\utils.py
+\backend\auth\__init__.py
+\backend\data\scans.json
+\backend\data\train_out.txt
+\backend\data\users.json
+\backend\data\xviser_state.db
+\backend\datasets\samples.json
+\backend\ffipn_corpus\ff_001_strcpy.c
+\backend\ffipn_corpus\ff_002_strcat.c
+\backend\ffipn_corpus\ff_003_sprintf.c
+\backend\ffipn_corpus\ff_004_gets.c
+\backend\ffipn_corpus\ff_005_scanf.c
+\backend\ffipn_corpus\ff_006_memcpy.c
+\backend\ffipn_corpus\ff_007_fmt_printf.c
+\backend\ffipn_corpus\ff_008_fmt_fprintf.c
+\backend\ffipn_corpus\ff_009_malloc_null.c
+\backend\ffipn_corpus\ff_010_int_overflow.c
+\backend\ffipn_corpus\ff_011_use_after_free.c
+\backend\ffipn_corpus\ff_012_double_free.c
+\backend\ffipn_corpus\ff_013_strcpy.c
+\backend\ffipn_corpus\ff_014_strcat.c
+\backend\ffipn_corpus\ff_015_sprintf.c
+\backend\ffipn_corpus\ff_016_gets.c
+\backend\ffipn_corpus\ff_017_scanf.c
+\backend\ffipn_corpus\ff_018_memcpy.c
+\backend\ffipn_corpus\ff_019_fmt_printf.c
+\backend\ffipn_corpus\ff_020_fmt_fprintf.c
+\backend\ffipn_corpus\ff_021_malloc_null.c
+\backend\ffipn_corpus\ff_022_int_overflow.c
+\backend\ffipn_corpus\ff_023_use_after_free.c
+\backend\ffipn_corpus\ff_024_double_free.c
+\backend\ffipn_corpus\ff_025_strcpy.c
+\backend\ffipn_corpus\ff_026_strcat.c
+\backend\ffipn_corpus\ff_027_sprintf.c
+\backend\ffipn_corpus\ff_028_gets.c
+\backend\ffipn_corpus\ff_029_scanf.c
+\backend\ffipn_corpus\ff_030_memcpy.c
+\backend\ffipn_corpus\ff_031_fmt_printf.c
+\backend\ffipn_corpus\ff_032_fmt_fprintf.c
+\backend\ffipn_corpus\ff_033_malloc_null.c
+\backend\ffipn_corpus\ff_034_int_overflow.c
+\backend\ffipn_corpus\ff_035_use_after_free.c
+\backend\ffipn_corpus\ff_036_double_free.c
+\backend\ffipn_corpus\ff_037_strcpy.c
+\backend\ffipn_corpus\ff_038_strcat.c
+\backend\ffipn_corpus\ff_039_sprintf.c
+\backend\ffipn_corpus\ff_040_gets.c
+\backend\ffipn_corpus\ff_041_scanf.c
+\backend\ffipn_corpus\ff_042_memcpy.c
+\backend\ffipn_corpus\ff_043_fmt_printf.c
+\backend\ffipn_corpus\ff_044_fmt_fprintf.c
+\backend\ffipn_corpus\ff_045_malloc_null.c
+\backend\ffipn_corpus\ff_046_int_overflow.c
+\backend\ffipn_corpus\ff_047_use_after_free.c
+\backend\ffipn_corpus\ff_048_double_free.c
+\backend\ffipn_corpus\ff_049_strcpy.c
+\backend\ffipn_corpus\ff_050_strcat.c
+\backend\ffipn_corpus\ff_051_sprintf.c
+\backend\ffipn_corpus\ff_052_gets.c
+\backend\ffipn_corpus\ff_053_scanf.c
+\backend\ffipn_corpus\ff_054_memcpy.c
+\backend\ffipn_corpus\ff_055_fmt_printf.c
+\backend\ffipn_corpus\ff_056_fmt_fprintf.c
+\backend\ffipn_corpus\ff_057_malloc_null.c
+\backend\ffipn_corpus\ff_058_int_overflow.c
+\backend\ffipn_corpus\ff_059_use_after_free.c
+\backend\ffipn_corpus\ff_060_double_free.c
+\backend\ffipn_corpus\ff_061_strcpy.c
+\backend\ffipn_corpus\ff_062_strcat.c
+\backend\ffipn_corpus\ff_063_sprintf.c
+\backend\ffipn_corpus\ff_064_gets.c
+\backend\ffipn_corpus\ff_065_scanf.c
+\backend\ffipn_corpus\ff_066_memcpy.c
+\backend\ffipn_corpus\ff_067_fmt_printf.c
+\backend\ffipn_corpus\ff_068_fmt_fprintf.c
+\backend\ffipn_corpus\ff_069_malloc_null.c
+\backend\ffipn_corpus\ff_070_int_overflow.c
+\backend\ffipn_corpus\ff_071_use_after_free.c
+\backend\ffipn_corpus\ff_072_double_free.c
+\backend\ffipn_corpus\ff_073_strcpy.c
+\backend\ffipn_corpus\ff_074_strcat.c
+\backend\ffipn_corpus\ff_075_sprintf.c
+\backend\ffipn_corpus\ff_076_gets.c
+\backend\ffipn_corpus\ff_077_scanf.c
+\backend\ffipn_corpus\ff_078_memcpy.c
+\backend\ffipn_corpus\ff_079_fmt_printf.c
+\backend\ffipn_corpus\ff_080_fmt_fprintf.c
+\backend\ffipn_corpus\ff_081_malloc_null.c
+\backend\ffipn_corpus\ff_082_int_overflow.c
+\backend\ffipn_corpus\ff_083_use_after_free.c
+\backend\ffipn_corpus\ff_084_double_free.c
+\backend\ffipn_corpus\ff_085_strcpy.c
+\backend\ffipn_corpus\ff_086_strcat.c
+\backend\ffipn_corpus\ff_087_sprintf.c
+\backend\ffipn_corpus\ff_088_gets.c
+\backend\ffipn_corpus\ff_089_scanf.c
+\backend\ffipn_corpus\ff_090_memcpy.c
+\backend\ffipn_corpus\ff_091_fmt_printf.c
+\backend\ffipn_corpus\ff_092_fmt_fprintf.c
+\backend\ffipn_corpus\ff_093_malloc_null.c
+\backend\ffipn_corpus\ff_094_int_overflow.c
+\backend\ffipn_corpus\ff_095_use_after_free.c
+\backend\ffipn_corpus\ff_096_double_free.c
+\backend\ffipn_corpus\ff_097_strcpy.c
+\backend\ffipn_corpus\ff_098_strcat.c
+\backend\ffipn_corpus\ff_099_sprintf.c
+\backend\ffipn_corpus\ff_100_gets.c
+\backend\ffipn_corpus\manifest.json
+\backend\module1\models.py
+\backend\module1\routes.py
+\backend\module1\service.py
+\backend\module1\__init__.py
+\backend\module2\apply_root.py
+\backend\module2\apply_root2.py
+\backend\module2\apply_rules.py
+\backend\module2\apply_step5.py
+\backend\module2\apply_step6.py
+\backend\module2\check_scorer.py
+\backend\module2\detector.py
+\backend\module2\eval_split.py
+\backend\module2\extra_rules.py
+\backend\module2\feature_extraction.py
+\backend\module2\graph_builder.py
+\backend\module2\graph_transformer.py
+\backend\module2\make_stubs.py
+\backend\module2\model_scorer.py
+\backend\module2\parity_test.py
+\backend\module2\routes.py
+\backend\module2\threshold_report.py
+\backend\module2\try_detector.py
+\backend\module2\try_rules.py
+\backend\module2\__init__.py
+\backend\module2\models\graphcodebert-base\config.json
+\backend\module2\models\graphcodebert-base\model.safetensors
+\backend\module2\models\graphcodebert-base\tokenizer.json
+\backend\module2\models\graphcodebert-base\tokenizer_config.json
+\backend\module2\models\juliet_v1\baseline_results.json
+\backend\module2\models\juliet_v1\fe2_results.json
+\backend\module2\models\juliet_v1\split.json
+\backend\module2\models\juliet_v1\verification_report.json
+\backend\module2\stubs\assert.h
+\backend\module2\stubs\ctype.h
+\backend\module2\stubs\errno.h
+\backend\module2\stubs\limits.h
+\backend\module2\stubs\math.h
+\backend\module2\stubs\stdarg.h
+\backend\module2\stubs\stddef.h
+\backend\module2\stubs\stdint.h
+\backend\module2\stubs\stdio.h
+\backend\module2\stubs\stdlib.h
+\backend\module2\stubs\string.h
+\backend\module2\stubs\unistd.h
+\backend\module2\stubs\wchar.h
+\backend\module2\stubs\sys\types.h
+\backend\module3\classifier.py
+\backend\module3\harness_generator.py
+\backend\module3\klee_runner.py
+\backend\module3\models.py
+\backend\module3\output_parser.py
+\backend\module3\routes.py
+\backend\module3\service.py
+\backend\module3\__init__.py
+\backend\module3\module5\dependency_checker.py
+\backend\module3\module5\ffipn_model.py
+\backend\module3\module5\fuzz_checker.py
+\backend\module3\module5\models.py
+\backend\module3\module5\routes.py
+\backend\module3\module5\semantic_checker.py
+\backend\module3\module5\service.py
+\backend\module3\module5\train_ffipn.py
+\backend\module3\module5\__init__.py
+\backend\module4\confidence.py
+\backend\module4\context_extractor.py
+\backend\module4\diff_utils.py
+\backend\module4\dynamic_verifier.py
+\backend\module4\empirical_verifier.py
+\backend\module4\llm_client.py
+\backend\module4\models.py
+\backend\module4\prompt_builder.py
+\backend\module4\routes.py
+\backend\module4\secure_templates.py
+\backend\module4\service.py
+\backend\module4\__init__.py
+\backend\module4\stub_headers\assert.h
+\backend\module4\stub_headers\cstdio
+\backend\module4\stub_headers\cstdlib
+\backend\module4\stub_headers\cstring
+\backend\module4\stub_headers\ctype.h
+\backend\module4\stub_headers\errno.h
+\backend\module4\stub_headers\iostream
+\backend\module4\stub_headers\stdarg.h
+\backend\module4\stub_headers\stdbool.h
+\backend\module4\stub_headers\stddef.h
+\backend\module4\stub_headers\stdint.h
+\backend\module4\stub_headers\stdio.h
+\backend\module4\stub_headers\stdlib.h
+\backend\module4\stub_headers\string
+\backend\module4\stub_headers\string.h
+\backend\module4\stub_headers\time.h
+\backend\module4\stub_headers\unistd.h
+\backend\module4\stub_headers\vector
+\backend\module5\dependency_checker.py
+\backend\module5\ffipn_model.py
+\backend\module5\fuzz_checker.py
+\backend\module5\label_training_log.py
+\backend\module5\models.py
+\backend\module5\routes.py
+\backend\module5\semantic_checker.py
+\backend\module5\service.py
+\backend\module5\train_ffipn.py
+\backend\module5\__init__.py
+\backend\module5\backup_before_upgrade\ffipn_model.py
+\backend\module5\backup_before_upgrade\models.py
+\backend\module5\backup_before_upgrade\routes.py
+\backend\module5\backup_before_upgrade\semantic_checker.py
+\backend\module5\backup_before_upgrade\service.py
+\backend\module5\backup_before_upgrade\train_ffipn.py
+\backend\module6\routes.py
+\backend\module6\service.py
+\backend\module6\__init__.py
+\backend\module7\routes.py
+\backend\module7\service.py
+\backend\module7\__init__.py
+\backend\module7_evaluation\README.md
+\backend\module7_evaluation\data\ffipn_labels_claude.json
+\backend\module7_evaluation\data\klee_validation_state.db
+\backend\module7_evaluation\data\spotcheck_answers.json
+\backend\module7_evaluation\results\1_juliet_roc.png
+\backend\module7_evaluation\results\2_juliet_metrics.png
+\backend\module7_evaluation\results\3_ffipn_ablation_auc.png
+\backend\module7_evaluation\results\4_juliet_vs_devign.png
+\backend\module7_evaluation\results\fe3_fe4_stats.csv
+\backend\module7_evaluation\results\fe3_klee_findings.csv
+\backend\module7_evaluation\results\fe5_comparison.md
+\backend\module7_evaluation\results\ffipn_ablation.csv
+\backend\module7_evaluation\results\juliet_metrics.csv
+\backend\module7_evaluation\scripts\fe3_count.py
+\backend\module7_evaluation\scripts\fe_stats.py
+\backend\module7_evaluation\scripts\make_charts.py
+\backend\module7_evaluation\scripts\spotcheck.py
+\backend\module7_evaluation\scripts\spotcheck_compare.py
+\backend\reports\ffipn_results.json
+\backend\tests\test_basic.py
+\backend\tests\test_module7.py
+\backend\uploads\SCAN-20261128-43BA1A_demo_gets.c
+\backend\uploads\SCAN-20261128-90A1F2_demo_gets.c
+\backend\uploads\SCAN-20261129-19A887_demo_gets.c
+\backend\uploads\SCAN-20261129-2E9108_demo_gets.c
+\backend\uploads\SCAN-20261129-5DA930_demo_gets.c
+\backend\uploads\SCAN-20261129-8B9763_demo_gets.c
+\backend\uploads\SCAN-20261129-B860AE_demo_gets.c
+\backend\uploads\SCAN-20261129-E339B2_demo_gets.c
+\backend\uploads\SCAN-20261204-E3E5E5_demo_gets.c
+===== TREE (frontend src) =====
+\frontend\src\App.jsx
+\frontend\src\index.js
+\frontend\src\index.js.bak_before_fonts
+\frontend\src\context\AuthContext.jsx
+\frontend\src\context\ScanContext.jsx
+\frontend\src\pages\AppShell.jsx
+\frontend\src\pages\AppShell.jsx.bak_before_compact
+\frontend\src\pages\AppShell.jsx.bak_before_fonts
+\frontend\src\pages\Dashboard.jsx
+\frontend\src\pages\Dashboard.jsx.bak_before_detection
+\frontend\src\pages\Dashboard.jsx.bak_before_filtered
+\frontend\src\pages\Dashboard.jsx.bak_before_fonts
+\frontend\src\pages\Dashboard.jsx.bak_before_newscan
+\frontend\src\pages\Dashboard.jsx.bak_before_shell
+\frontend\src\pages\DashboardHome.jsx
+\frontend\src\pages\DashboardHome.jsx.bak_before_btn
+\frontend\src\pages\DashboardHome.jsx.bak_before_compact
+\frontend\src\pages\DashboardHome.jsx.bak_before_v2
+\frontend\src\pages\DetectionResults.jsx
+\frontend\src\pages\EvaluationPage.jsx
+\frontend\src\pages\EvaluationPage.jsx.bak_before_clean
+\frontend\src\pages\EvaluationPage.jsx.bak_before_labels
+\frontend\src\pages\EvaluationPage.jsx.bak_before_v1
+\frontend\src\pages\Login.jsx
+\frontend\src\pages\Login.jsx.bak_before_fonts
+\frontend\src\pages\NewDetectionResults.jsx
+\frontend\src\pages\NewDetectionResults.jsx.bak_before_select
+\frontend\src\pages\NewFilteredView.jsx
+\frontend\src\pages\NewScanPage.jsx
+\frontend\src\pages\NewScanPage.jsx.bak_before_v2
+\frontend\src\pages\PatchGenerationPage.jsx
+\frontend\src\pages\PatchGenerationPage.jsx.bak_before_fonts
+\frontend\src\pages\PatchGenerationPage.jsx.bak_before_labels
+\frontend\src\pages\PatchGenerationPage.jsx.bak_before_select
+\frontend\src\pages\PatchGenerationPage.jsx.bak_before_v2
+\frontend\src\pages\PatchValidationPage.jsx
+\frontend\src\pages\PatchValidationPage.jsx.bak_before_fb
+\frontend\src\pages\PatchValidationPage.jsx.bak_before_labels
+\frontend\src\pages\PatchValidationPage.jsx.bak_before_v2
+\frontend\src\pages\PatchValidationPage.jsx.bak_before_v3
+\frontend\src\pages\Register.jsx
+\frontend\src\pages\Register.jsx.bak_before_fonts
+\frontend\src\pages\Register.jsx.bak_before_ph2
+\frontend\src\pages\ReportsPage.jsx
+\frontend\src\pages\ReportsPage.jsx.bak_before_labels
+\frontend\src\pages\ReportsPage.jsx.bak_before_printfix
+\frontend\src\pages\ReportsPage.jsx.bak_before_v2
+\frontend\src\pages\ReportsPage.jsx.bak_before_v3
+\frontend\src\pages\ScanPage.jsx
+\frontend\src\pages\ScanSelect.jsx
+\frontend\src\pages\ValidationPage.jsx
+\frontend\src\pages\ValidationPage.jsx.bak_before_fix1
+\frontend\src\pages\ValidationPage.jsx.bak_before_labels
+\frontend\src\pages\ValidationPage.jsx.bak_before_select
+\frontend\src\pages\ValidationPage.jsx.bak_before_v2
+\frontend\src\services\api.js
+
+===== FILE: \backend\auth\models.py =====
+"""
+Authentication Pydantic Models
+"""
+from pydantic import BaseModel, EmailStr, Field, validator
+from typing import Optional
+from datetime import datetime
+
+class RegisterRequest(BaseModel):
+    """Registration request model"""
+    fullName: str = Field(..., min_length=3, max_length=100)
+    email: EmailStr
+    password: str = Field(..., min_length=8, max_length=100)
+    
+    @validator('fullName')
+    def validate_fullname(cls, v):
+        if not v.replace(' ', '').isalpha():
+            raise ValueError('Full name must contain only letters and spaces')
+        return v.strip()
+    
+    @validator('password')
+    def validate_password(cls, v):
+        if not any(c.isupper() for c in v):
+            raise ValueError('Password must contain at least one uppercase letter')
+        if not any(c.islower() for c in v):
+            raise ValueError('Password must contain at least one lowercase letter')
+        if not any(c.isdigit() for c in v):
+            raise ValueError('Password must contain at least one number')
+        return v
+
+class LoginRequest(BaseModel):
+    """Login request model"""
+    email: EmailStr
+    password: str
+
+class UserResponse(BaseModel):
+    """User response model"""
+    fullName: str
+    email: str
+    role: str
+    createdAt: Optional[str] = None
+
+class TokenResponse(BaseModel):
+    """Token response model"""
+    access_token: str
+    token_type: str = "bearer"
+    user: UserResponse
+
+class UserInDB(BaseModel):
+    """User database model"""
+    fullName: str
+    email: str
+    password: str
+    role: str = "developer"
+    createdAt: str = ""
+    scans: list = []
+
+===== FILE: \backend\auth\routes.py =====
+"""
+Authentication Routes
+"""
+from fastapi import APIRouter, HTTPException, status, Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from .models import RegisterRequest, LoginRequest, UserResponse, TokenResponse
+from .utils import (
+    create_user, get_user_by_email, verify_password,
+    create_access_token, verify_token, load_users
+)
+from typing import Optional
+
+router = APIRouter(prefix="/api/auth", tags=["Authentication"])
+
+security = HTTPBearer()
+
+async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    """Dependency to get current user from token"""
+    token = credentials.credentials
+    payload = verify_token(token)
+    if not payload:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    
+    email = payload.get("sub")
+    user = get_user_by_email(email)
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="User not found"
+        )
+    
+    return user
+
+@router.post("/register", status_code=status.HTTP_201_CREATED)
+async def register(request: RegisterRequest):
+    """
+    Register a new user account
+    
+    - **fullName**: Full name (min 3 chars, letters only)
+    - **email**: Valid email address
+    - **password**: Min 8 chars with uppercase, lowercase, number
+    """
+    if get_user_by_email(request.email):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email already registered. Please use a different email."
+        )
+    
+    user = create_user(
+        fullName=request.fullName,
+        email=request.email,
+        password=request.password
+    )
+    
+    return {
+        "message": "Account created successfully! You can now login.",
+        "user": {
+            "fullName": user["fullName"],
+            "email": user["email"]
+        }
+    }
+
+@router.post("/login", response_model=TokenResponse)
+async def login(request: LoginRequest):
+    """
+    Login to your account
+    
+    - **email**: Registered email address
+    - **password**: Your password
+    
+    Returns JWT access token valid for 24 hours
+    """
+    user = get_user_by_email(request.email)
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password"
+        )
+    
+    if not verify_password(request.password, user["password"]):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password"
+        )
+    
+    access_token = create_access_token(
+        data={"sub": user["email"], "fullName": user["fullName"], "role": user["role"]}
+    )
+    
+    return TokenResponse(
+        access_token=access_token,
+        user=UserResponse(
+            fullName=user["fullName"],
+            email=user["email"],
+            role=user["role"],
+            createdAt=user.get("createdAt", "")
+        )
+    )
+
+@router.get("/me", response_model=UserResponse)
+async def get_profile(current_user: dict = Depends(get_current_user)):
+    """
+    Get current user profile
+    
+    Requires valid JWT token in Authorization header
+    """
+    return UserResponse(
+        fullName=current_user["fullName"],
+        email=current_user["email"],
+        role=current_user["role"],
+        createdAt=current_user.get("createdAt", "")
+    )
+
+===== FILE: \backend\auth\utils.py =====
+import hashlib
+import json
+import os
+from datetime import datetime, timedelta
+from typing import Optional
+from pathlib import Path
+from jose import jwt
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+[REDACTED LINE]
+
+USERS = {}
+
+def hash_password(password: str) -> str:
+    """Simple SHA256 hashing (avoid bcrypt issues)"""
+    return hashlib.sha256(password.encode()).hexdigest()
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    """Verify password"""
+    return hash_password(plain_password) == hashed_password
+
+def load_users():
+    global USERS
+    if os.path.exists(USERS_FILE):
+        with open(USERS_FILE, 'r') as f:
+            USERS = json.load(f)
+    else:
+        USERS = {}
+        save_users()
+
+def save_users():
+    os.makedirs(os.path.dirname(USERS_FILE), exist_ok=True)
+    with open(USERS_FILE, 'w') as f:
+        json.dump(USERS, f, indent=2)
+
+load_users()
+
+def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
+    to_encode = data.copy()
+    expire = datetime.utcnow() + (expires_delta or timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES))
+    to_encode.update({"exp": expire})
+[REDACTED LINE]
+
+def verify_token(token: str) -> Optional[dict]:
+    try:
+[REDACTED LINE]
+    except:
+        return None
+
+def get_user_by_email(email: str) -> Optional[dict]:
+    return USERS.get(email)
+
+def create_user(fullName: str, email: str, password: str) -> dict:
+    user = {
+        "fullName": fullName,
+        "email": email,
+        "password": hash_password(password),
+        "role": "developer",
+        "createdAt": datetime.now().isoformat(),
+        "scans": []
+    }
+    USERS[email] = user
+    save_users()
+    return user
+
+===== FILE: \backend\auth\__init__.py =====
+
+===== FILE: \backend\main.py =====
+"""
+X-VISER Backend - FastAPI Main Server
+"""
+# --- pin libclang to the pip wheel (18.1.1) so results do not depend on the machine's LLVM ---
+import os
+from pathlib import Path
+try:
+    import clang
+    for _f in (Path(clang.__file__).resolve().parent / "native").glob("libclang.*"):
+        os.environ.setdefault("CLANG_LIBRARY_FILE", str(_f))
+        break
+except Exception:
+    pass
+# -----------------------------------------------------------------------------------------
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+import uvicorn
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from config import CORS_ORIGINS
+from auth.routes import router as auth_router
+from module1.routes import router as module1_router
+from module2.routes import router as module2_router
+from module3.routes import router as module3_router
+from module4.routes import router as module4_router
+from module5.routes import router as module5_router
+from module6.routes import router as module6_router
+from module7.routes import router as module7_router
+
+app = FastAPI(
+    title="X-VISER API",
+    description="Explainable Vulnerability Intelligence System with Evidence-based Reasoning",
+    version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Include all routers
+app.include_router(auth_router)
+app.include_router(module1_router)
+app.include_router(module2_router)
+app.include_router(module3_router)
+app.include_router(module4_router)
+app.include_router(module5_router)
+app.include_router(module6_router)
+app.include_router(module7_router)
+
+@app.get("/api/health")
+async def health_check():
+    return {
+        "status": "online",
+        "system": "X-VISER",
+        "version": "1.0.0",
+        "modules": {
+            "module1": "Code Representation ✅",
+            "module2": "Vulnerability Detection (GraphCodeBERT) ✅"
+        }
+    }
+
+@app.get("/")
+async def root():
+    return {"message": "X-VISER API", "docs": "/docs"}
+
+if __name__ == "__main__":
+    print("\n" + "="*60)
+    print("  🛡️  X-VISER Backend Server")
+    print("  📚 Docs: http://localhost:5000/docs")
+    print("  💚 Health: http://localhost:5000/api/health")
+    print("="*60 + "\n")
+    uvicorn.run("main:app", host="0.0.0.0", port=5000, reload=True)
+
+===== FILE: \backend\config.py =====
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parent
+
+[REDACTED LINE]
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 1440
+
+UPLOAD_DIR = BASE_DIR / "uploads"
+MAX_UPLOAD_SIZE = 100 * 1024 * 1024
+
+DATA_DIR = BASE_DIR / "data"
+USERS_FILE = DATA_DIR / "users.json"
+
+CORS_ORIGINS = ["*"]
+
+SCAN_MODES = {
+    "fast": {"ast": True, "pdg": False, "features": False},
+    "standard": {"ast": True, "pdg": True, "features": False},
+    "deep": {"ast": True, "pdg": True, "features": True},
+}
+
+ALLOWED_EXTENSIONS = {".c", ".cpp", ".h", ".hpp", ".zip"}
+
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+os.makedirs(DATA_DIR, exist_ok=True)
+
+===== FILE: \frontend\src\pages\AppShell.jsx =====
+/* Har page ke liye line-icon (id ke hisaab se) */
+const NAV_ICONS = {
+  dashboard: <><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></>,
+  scan: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
+  results: <><circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="8" r="2.5" /><circle cx="12" cy="18" r="2.5" /><path d="M8 7l8 1M7 8l4 8M17 10l-4 6" /></>,
+  validation: <><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>,
+  patch: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  ffipn: <><path d="M9 3h6M10 3v6L5 19a2 2 0 002 3h10a2 2 0 002-3l-5-10V3" /><path d="M8 15h8" /></>,
+  reports: <><path d="M6 2h9l5 5v15H6z" /><path d="M14 2v6h6M9 13h6M9 17h6" /></>,
+  evaluation: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+};
+
+export function NavIcon({ id, size = 16 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {NAV_ICONS[id] || NAV_ICONS.dashboard}
+    </svg>
+  );
+}
+
+function LogoMark({ size = 30 }) {
+  return (
+    <svg className="xvs-logo" width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 1.5l12.6 7.25v14.5L16 30.5 3.4 23.25V8.75L16 1.5z" stroke="#2BE37C" strokeWidth="1.8" strokeLinejoin="round" fill="rgba(43,227,124,0.08)" />
+      <path d="M10.6 10.6l4 4M17.4 17.4l4 4M21.4 10.6l-4 4M14.6 17.4l-4 4" stroke="#2BE37C" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="16" cy="16" r="2.6" fill="#2BE37C" />
+    </svg>
+  );
+}
+
+export default function AppShell({ navItems, active, title, collapsed, onToggle, onSelect, user, onLogout, children }) {
+  const name = user?.fullName || 'User';
+  return (
+    <div className="xvs-root">
+      <style>{CSS}</style>
+
+      <aside id="app-sidebar" className={'xvs-side' + (collapsed ? ' xvs-collapsed' : '')}>
+        <div className="xvs-brandrow">
+          <LogoMark />
+          {!collapsed && <span className="xvs-word">X-<b>VISER</b></span>}
+          <button type="button" className="xvs-toggle" onClick={onToggle} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ transform: collapsed ? 'rotate(180deg)' : 'none' }}>
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <nav className="xvs-nav">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              title={collapsed ? item.label : undefined}
+              onClick={() => onSelect(item.id)}
+              className={'xvs-navitem' + (active === item.id ? ' on' : '')}
+            >
+              <NavIcon id={item.id} />
+              {!collapsed && <span>{item.label}</span>}
+            </button>
+          ))}
+        </nav>
+
+        <div className="xvs-userbox">
+          <div className="xvs-userrow">
+            <div className="xvs-avatar">{name[0].toUpperCase()}</div>
+            {!collapsed && (
+              <div className="xvs-usertext">
+                <div className="xvs-username">{name}</div>
+                <div className="xvs-userrole">Security Analyst</div>
+              </div>
+            )}
+          </div>
+          <button type="button" className="xvs-navitem xvs-signout" onClick={onLogout} title={collapsed ? 'Sign out' : undefined}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+            </svg>
+            {!collapsed && <span>Sign out</span>}
+          </button>
+        </div>
+      </aside>
+
+      <div className="xvs-col">
+        <header id="app-header" className="xvs-header">
+          <div className="xvs-crumb"><span>X-VISER</span><i>/</i><b>{title}</b></div>
+          <div className="xvs-avatar xvs-avatar-sm" title={name}>{name[0].toUpperCase()}</div>
+        </header>
+        <main id="app-main" className="xvs-main">{children}</main>
+      </div>
+    </div>
+  );
+}
+
+/* Fonts Google Fonts se aate hain (internet chahiye); warna Segoe UI / Consolas par fallback. */
+const CSS = `
+
+.xvs-root, .xvs-root * { box-sizing: border-box; }
+.xvs-root {
+  --g: #2BE37C; --g-dim: #123A27; --g-deep: #06281A; --ink: #020403; --panel: #050A07; --mute: #8FA399;
+  --sans: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Space Mono', Consolas, 'Courier New', monospace;
+  display: flex; min-height: 100vh; background: var(--ink); color: #fff; font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.xvs-side { width: 224px; flex-shrink: 0; background: #030705; border-right: 1px solid var(--g-dim); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow: hidden; transition: width .2s; }
+.xvs-side.xvs-collapsed { width: 68px; }
+.xvs-brandrow { height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 18px; border-bottom: 1px solid var(--g-dim); }
+.xvs-collapsed .xvs-brandrow { padding: 0; justify-content: center; flex-direction: column; gap: 4px; height: 76px; }
+.xvs-logo { flex: none; filter: drop-shadow(0 0 8px rgba(43,227,124,0.4)); }
+.xvs-word { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; display: inline-block; transform: skewX(-8deg); white-space: nowrap; }
+.xvs-word b { color: var(--g); font-weight: 700; }
+.xvs-toggle { margin-left: auto; background: none; border: none; color: var(--mute); cursor: pointer; padding: 6px; display: flex; }
+.xvs-collapsed .xvs-toggle { margin-left: 0; }
+.xvs-toggle:hover { color: var(--g); }
+.xvs-nav { flex: 1; padding: 14px 0; overflow-y: auto; }
+.xvs-navitem { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 18px; background: transparent; border: none; border-left: 3px solid transparent; color: var(--mute); font-family: var(--sans); font-size: 13.5px; font-weight: 500; cursor: pointer; text-align: left; white-space: nowrap; transition: color .15s, background .15s; }
+.xvs-collapsed .xvs-navitem { justify-content: center; padding: 12px 0; }
+.xvs-navitem:hover { color: #fff; background: rgba(43,227,124,0.04); }
+.xvs-navitem.on { color: #fff; background: rgba(43,227,124,0.08); border-left-color: var(--g); }
+.xvs-navitem.on svg { color: var(--g); }
+.xvs-navitem:focus-visible, .xvs-toggle:focus-visible { outline: 2px solid rgba(43,227,124,0.7); outline-offset: -2px; }
+.xvs-userbox { border-top: 1px solid var(--g-dim); padding: 14px 0 10px; }
+.xvs-userrow { display: flex; align-items: center; gap: 10px; padding: 0 20px 8px; }
+.xvs-collapsed .xvs-userrow { justify-content: center; padding: 0 0 8px; }
+.xvs-avatar { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid rgba(43,227,124,0.5); background: rgba(43,227,124,0.1); color: var(--g); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.xvs-avatar-sm { width: 32px; height: 32px; font-size: 13px; }
+.xvs-usertext { min-width: 0; }
+.xvs-username { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xvs-userrole { font-size: 11px; color: var(--mute); }
+.xvs-signout { padding-top: 9px; padding-bottom: 9px; }
+
+.xvs-col { flex: 1; min-width: 0; position: relative; }
+.xvs-col::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 460px; background: radial-gradient(800px 360px at 20% 0%, rgba(43,227,124,0.10), transparent 70%); pointer-events: none; }
+.xvs-header { position: sticky; top: 0; z-index: 10; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid var(--g-dim); background: rgba(2,4,3,0.88); backdrop-filter: blur(6px); }
+.xvs-crumb { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); display: flex; gap: 10px; align-items: center; }
+.xvs-crumb i { font-style: normal; color: #3d5246; }
+.xvs-crumb b { color: #fff; font-weight: 700; }
+.xvs-main { position: relative; padding: 24px 28px 48px; max-width: 1240px; }
+`;
+
+===== FILE: \frontend\src\pages\Dashboard.jsx =====
+import { useState, useEffect } from 'react';
+import { useScans } from '../context/ScanContext';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import api from '../services/api';
+import ValidationPage from './ValidationPage';
+import PatchGenerationPage from './PatchGenerationPage';
+import PatchValidationPage from './PatchValidationPage';
+import ReportsPage from './ReportsPage';
+import EvaluationPage from './EvaluationPage';
+import AppShell from './AppShell';
+import DashboardHome from './DashboardHome';
+import NewScanPage from './NewScanPage';
+import NewDetectionResults from './NewDetectionResults';
+import NewFilteredView from './NewFilteredView';
+
+// ─── Icons ────────────────────────────────────────────────────
+const Icon = ({ d, size = 18, color }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color || 'currentColor'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+);
+
+const icons = {
+  dashboard: "M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z",
+  scan: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z",
+  graph: "M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z",
+  logout: "M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9",
+  alert: "M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01",
+  upload: "M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12",
+  shield: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+  chevron: "M9 18l6-6-6-6",
+  zap: "M13 2L3 14h9l-1 8 10-12h-9l1-8z",
+  clock: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2",
+  check: "M9 12l2 2 4-4",
+  target: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 18a6 6 0 100-12 6 6 0 000 12zM12 14a2 2 0 100-4 2 2 0 000 4z",
+  pie: "M21.21 15.89A10 10 0 118 2.83M22 12A10 10 0 0012 2v10z",
+  eye: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 9a3 3 0 100 6 3 3 0 000-6z",
+  bar: "M18 20V10M12 20V4M6 20v-6",
+  layers: "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5",
+  x: "M18 6L6 18M6 6l12 12",
+  file: "M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6",
+  flask: "M9 2v6.5L3.5 18a2 2 0 001.7 3h13.6a2 2 0 001.7-3L15 8.5V2M9 2h6M9 15h6",
+  report: "M9 12h6M9 16h6M9 8h1M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6",
+};
+
+const navItems = [
+  { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+  { id: 'scan', label: 'New Scan', icon: 'scan' },
+  { id: 'results', label: 'Detection Results', icon: 'graph' },
+  { id: 'validation', label: 'Exploit Validation', icon: 'shield' },
+  { id: 'patch', label: 'Patch Generation', icon: 'zap' },
+  { id: 'ffipn', label: 'Patch Validation', icon: 'flask' },
+  { id: 'reports', label: 'Reports', icon: 'report' },
+  { id: 'evaluation', label: 'Evaluation', icon: 'bar' },
+];
+
+// ─── PIE CHART COMPONENT ───────────────────────────────────────
+// eslint-disable-next-line no-unused-vars
+function PieChart({ critical, high, medium, low }) {
+  const total = critical + high + medium + low || 1;
+  const data = [
+    { label: 'Critical', value: critical, color: '#ff4757' },
+    { label: 'High', value: high, color: '#ffa502' },
+    { label: 'Medium', value: medium, color: '#00d4ff' },
+    { label: 'Low', value: low, color: '#2ed573' },
+  ];
+
+  let cumulative = 0;
+  const slices = data.map(d => {
+    const start = cumulative;
+    cumulative += (d.value / total) * 360;
+    return { ...d, start, end: cumulative };
+  });
+
+  const polarToCartesian = (cx, cy, r, angle) => {
+    const rad = (angle - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  };
+
+  const describeArc = (cx, cy, r, startAngle, endAngle) => {
+    if (endAngle - startAngle >= 360) {
+      const s = polarToCartesian(cx, cy, r, 0);
+      const e = polarToCartesian(cx, cy, r, 359.9);
+      return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 1 1 ${e.x} ${e.y} Z`;
+    }
+    const s = polarToCartesian(cx, cy, r, startAngle);
+    const e = polarToCartesian(cx, cy, r, endAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+    return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 ${largeArc} 1 ${e.x} ${e.y} Z`;
+  };
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 24, justifyContent: 'center' }}>
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        {slices.map((s, i) => (
+          <path key={i} d={describeArc(70, 70, 60, s.start, s.end)} fill={s.color} opacity="0.9" />
+        ))}
+        <circle cx="70" cy="70" r="35" fill="#0d1117" />
+        <text x="70" y="66" textAnchor="middle" fill="#fff" fontSize="16" fontWeight="700">{critical + high + medium + low}</text>
+        <text x="70" y="82" textAnchor="middle" fill="#7a8a9e" fontSize="10">Total</text>
+      </svg>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        {data.map(d => (
+          <div key={d.label} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ width: 10, height: 10, borderRadius: 2, background: d.color }} />
+            <span style={{ color: '#7a8a9e', fontSize: 12 }}>{d.label}</span>
+            <span style={{ color: d.color, fontWeight: 700, fontSize: 14, marginLeft: 'auto' }}>{d.value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── VULNERABILITY TYPE BREAKDOWN (replaces broken heatmap preview) ────────────
+// Aggregates vulnerability types from ALL scans and shows a ranked bar chart.
+// This is far more useful: shows WHAT kinds of bugs your codebase has most.
+// eslint-disable-next-line no-unused-vars
+function VulnTypeBreakdown({ scans }) {
+  // Count each vulnerability type across all scans
+  const typeCounts = {};
+  scans.forEach(scan => {
+    (scan.vulnerabilities || []).forEach(v => {
+      const t = v.vulnerability_type || 'Unknown';
+      typeCounts[t] = (typeCounts[t] || 0) + 1;
+    });
+  });
+
+  const sorted = Object.entries(typeCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6); // top 6 types
+
+  const maxVal = sorted[0]?.[1] || 1;
+
+  // Color by rank
+  const rankColors = ['#ff4757', '#ffa502', '#ffd700', '#00d4ff', '#2ed573', '#a29bfe'];
+
+  if (sorted.length === 0) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: 140, gap: 8 }}>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1e2d3d" strokeWidth="1.5">
+          <path d="M18 20V10M12 20V4M6 20v-6" />
+        </svg>
+        <p style={{ color: '#3a4a5e', fontSize: 12, textAlign: 'center' }}>
+          Run a scan to see<br />vulnerability type breakdown
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+      {sorted.map(([type, count], i) => {
+        const pct = Math.round((count / maxVal) * 100);
+        const color = rankColors[i] || '#7a8a9e';
+        // Shorten long type names
+        const label = type.length > 28 ? type.slice(0, 26) + '…' : type;
+        return (
+          <div key={type} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {/* Rank badge */}
+            <span style={{
+              minWidth: 18, height: 18, borderRadius: 4,
+              background: `${color}20`, color, fontSize: 9, fontWeight: 700,
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}>#{i + 1}</span>
+
+            {/* Bar */}
+            <div style={{ flex: 1 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 3 }}>
+                <span style={{ color: '#b0c0d0', fontSize: 10, fontWeight: 500 }}>{label}</span>
+                <span style={{ color, fontSize: 10, fontWeight: 700 }}>{count}x</span>
+              </div>
+              <div style={{ height: 5, background: '#1a1f2b', borderRadius: 3, overflow: 'hidden' }}>
+                <div style={{
+                  height: '100%',
+                  width: `${pct}%`,
+                  background: color,
+                  borderRadius: 3,
+                  transition: 'width 0.6s ease',
+                }} />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ─── SCAN PAGE ──────────────────────────────────────────────────
+// onScanComplete(scanData) — parent calls this to navigate to Detection Results
+// eslint-disable-next-line no-unused-vars
+function ScanPage({ onScanComplete }) {
+  const { addScan } = useScans();
+  const [scanMode, setScanMode] = useState('fast');
+  const [file, setFile] = useState(null);
+  const [dragActive, setDragActive] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  // Brief success flash before redirect
+  const [scanDone, setScanDone] = useState(false);
+
+  const handleDrag = (e) => { e.preventDefault(); e.stopPropagation(); setDragActive(e.type === 'dragenter' || e.type === 'dragover'); };
+  const handleDrop = (e) => {
+    e.preventDefault(); e.stopPropagation(); setDragActive(false);
+    if (e.dataTransfer.files?.[0]) { setFile(e.dataTransfer.files[0]); setError(null); setScanDone(false); }
+  };
+  const handleFileSelect = (e) => {
+    if (e.target.files?.[0]) { setFile(e.target.files[0]); setError(null); setScanDone(false); }
+  };
+
+  const handleScan = async () => {
+    if (!file) { setError('Please select a file'); return; }
+    setLoading(true); setError(null); setScanDone(false);
+    try {
+      const data = await api.uploadAndAnalyze(file, scanMode);
+      // Save to context (persists to localStorage via ScanContext)
+      addScan(data);
+      setScanDone(true);
+      // Short delay so user sees success flash, then navigate to Detection Results
+      setTimeout(() => {
+        if (onScanComplete) onScanComplete(data);
+      }, 900);
+    } catch (err) {
+      setError(err.message || 'Scan failed');
+    } finally { setLoading(false); }
+  };
+
+  return (
+    <div style={{ maxWidth: 900, margin: '0 auto' }}>
+      <div style={{ marginBottom: 24 }}>
+        <h1 style={st.pageTitle}>New Scan</h1>
+        <p style={st.pageSubtitle}>Upload C/C++ file</p>
+      </div>
+
+      {/* Upload */}
+      <div onDragEnter={handleDrag} onDragLeave={handleDrag} onDragOver={handleDrag} onDrop={handleDrop}
+        style={{ ...st.uploadArea, borderColor: dragActive ? '#00d4ff' : file ? '#2ed573' : '#1e2d3d' }}>
+        <input type="file" accept=".c,.cpp,.h,.hpp,.zip" onChange={handleFileSelect} style={{ display: 'none' }} id="fileInput" />
+        <label htmlFor="fileInput" style={{ cursor: 'pointer', textAlign: 'center', display: 'block' }}>
+          <Icon d={icons.upload} size={40} color="#00d4ff" />
+          {file ? (
+            <>
+              <p style={{ color: '#2ed573', fontWeight: 600, marginTop: 12 }}>{file.name}</p>
+              <p style={{ color: '#7a8a9e', fontSize: 13 }}>{(file.size / 1024).toFixed(1)} KB</p>
+            </>
+          ) : (
+            <>
+              <p style={{ color: '#fff', fontWeight: 600, marginTop: 12 }}>Drop your C/C++ file here</p>
+              <p style={{ color: '#7a8a9e', fontSize: 13 }}>.c .cpp .h .zip supported</p>
+            </>
+          )}
+        </label>
+      </div>
+
+      {/* Scan Mode */}
+      <div style={{ marginTop: 20 }}>
+        <p style={st.sectionLabel}>Scan Mode</p>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {[
+            { id: 'fast', label: 'Fast', desc: 'AST only — quickest scan', icon: 'zap' },
+            { id: 'standard', label: 'Standard', desc: '+ PDG — full graph-based detection', icon: 'clock' },
+            { id: 'deep', label: 'Deep', desc: '+ Auto exploit validation & patch generation', icon: 'shield' },
+          ].map(m => (
+            <div key={m.id} onClick={() => setScanMode(m.id)} style={{
+              flex: 1, padding: 14, borderRadius: 10, cursor: 'pointer',
+              border: scanMode === m.id ? '2px solid #00d4ff' : '1px solid #1e2d3d',
+              background: scanMode === m.id ? 'rgba(0,212,255,0.08)' : '#111922',
+            }}>
+              <Icon d={icons[m.icon]} size={18} color={scanMode === m.id ? '#00d4ff' : '#7a8a9e'} />
+              <p style={{ color: '#fff', fontWeight: 600, fontSize: 14, margin: '8px 0 2px' }}>{m.label}</p>
+              <p style={{ color: '#7a8a9e', fontSize: 12 }}>{m.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <button onClick={handleScan} disabled={loading || !file || scanDone} style={{ ...st.btnPrimary, marginTop: 20, opacity: loading || !file || scanDone ? 0.5 : 1 }}>
+        {loading ? '⏳ Analyzing...' : scanDone ? '✅ Done! Redirecting…' : 'Start Analysis'}
+      </button>
+
+      {error && <div style={st.errorBox}>⚠ {error}</div>}
+
+      {/* Success flash — shown for ~0.9s before redirect */}
+      {scanDone && (
+        <div style={{
+          marginTop: 20, padding: '18px 20px', borderRadius: 12,
+          background: 'rgba(46,213,115,0.08)', border: '1px solid rgba(46,213,115,0.3)',
+          display: 'flex', alignItems: 'center', gap: 14,
+        }}>
+          <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(46,213,115,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>✅</div>
+          <div>
+            <p style={{ color: '#2ed573', fontWeight: 700, fontSize: 15, margin: 0 }}>Scan Complete!</p>
+            <p style={{ color: '#7a8a9e', fontSize: 12, margin: '2px 0 0' }}>Opening Detection Results…</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── FILTERED DETECTION VIEW (shown when stat card clicked) ─────
+// eslint-disable-next-line no-unused-vars
+function FilteredDetectionView({ filter, scans, onBack }) {
+  // filter: 'critical' | 'high' | 'medium' | 'low' | 'total'
+  const filterLabel = {
+    critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low', total: 'All',
+  };
+  const filterColor = {
+    critical: '#ff4757', high: '#ffa502', medium: '#ffd700', low: '#2ed573', total: '#00d4ff',
+  };
+
+  // Collect all matching vulnerabilities with file info
+  const rows = [];
+  scans.forEach(scan => {
+    (scan.vulnerabilities || []).forEach(v => {
+      const risk = (v.risk_level || '').toLowerCase();
+      if (filter === 'total' || risk === filter) {
+        rows.push({
+          ...v,
+          file_name: scan.file_name || scan.fileName || 'Unknown file',
+          scan_id: scan.scan_id || scan.id || '—',
+        });
+      }
+    });
+  });
+
+  // Group by file for summary
+  const fileMap = {};
+  rows.forEach(r => {
+    if (!fileMap[r.file_name]) fileMap[r.file_name] = 0;
+    fileMap[r.file_name]++;
+  });
+
+  const color = filterColor[filter] || '#00d4ff';
+  const label = filterLabel[filter] || 'All';
+
+  return (
+    <div style={{ maxWidth: 980, margin: '0 auto' }}>
+      {/* Header */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 24 }}>
+        <button onClick={onBack} style={{
+          background: '#111922', border: '1px solid #1e2d3d', borderRadius: 8,
+          color: '#7a8a9e', cursor: 'pointer', padding: '6px 12px', fontSize: 12,
+          display: 'flex', alignItems: 'center', gap: 6,
+        }}>
+          ← Back
+        </button>
+        <div>
+          <h1 style={{ ...st.pageTitle, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ color, fontSize: 28, fontWeight: 800 }}>{rows.length}</span>
+            <span style={{ color: '#fff' }}>{label} Vulnerabilities</span>
+          </h1>
+          <p style={st.pageSubtitle}>
+            Across {Object.keys(fileMap).length} file(s) · {scans.length} total scan(s)
+          </p>
+        </div>
+      </div>
+
+      {/* File Summary Cards */}
+      {Object.keys(fileMap).length > 0 && (
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 20 }}>
+          {Object.entries(fileMap).map(([fname, cnt]) => (
+            <div key={fname} style={{
+              background: '#111922', border: `1px solid ${color}40`, borderRadius: 10,
+              padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 10,
+            }}>
+              <Icon d={icons.file} size={14} color={color} />
+              <div>
+                <p style={{ color: '#e0e8f0', fontSize: 12, fontWeight: 600, margin: 0 }}>{fname}</p>
+                <p style={{ color, fontSize: 11, margin: '2px 0 0' }}>{cnt} {label.toLowerCase()} vuln{cnt !== 1 ? 's' : ''}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Vulnerabilities Table */}
+      <div style={st.card}>
+        {rows.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: 40 }}>
+            <p style={{ color: '#2ed573', fontSize: 15 }}>✅ No {label.toLowerCase()} vulnerabilities found</p>
+          </div>
+        ) : (
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr style={{ borderBottom: '2px solid #1e2d3d' }}>
+                  {['#', 'File', 'Line', 'Vulnerability Type', 'Risk', 'Confidence', 'Fix Suggestion'].map(h => (
+                    <th key={h} style={st.th}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((v, i) => {
+                  const risk = (v.risk_level || '').toUpperCase();
+                  const conf = v.confidence_score || 0;
+                  const rColor = risk === 'CRITICAL' ? '#ff4757' : risk === 'HIGH' ? '#ffa502' : risk === 'MEDIUM' ? '#ffd700' : '#2ed573';
+                  return (
+                    <tr key={i} style={{ borderBottom: '1px solid #1a1f2b' }}>
+                      <td style={{ ...st.td, color: '#5a6a7e' }}>{i + 1}</td>
+                      <td style={{ ...st.td, color: '#00d4ff', fontFamily: 'monospace', fontSize: 11 }}>{v.file_name}</td>
+                      <td style={{ ...st.td, color: '#00d4ff', fontFamily: 'monospace' }}>:{v.line}</td>
+                      <td style={{ ...st.td, color: '#e0e8f0', fontWeight: 500 }}>{v.vulnerability_type}</td>
+                      <td style={st.td}>
+                        <span style={{
+                          padding: '3px 10px', borderRadius: 4, fontSize: 11, fontWeight: 700,
+                          background: `${rColor}20`, color: rColor,
+                        }}>{risk || 'MEDIUM'}</span>
+                      </td>
+                      <td style={{ ...st.td, minWidth: 130 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <div style={{ flex: 1, height: 5, background: '#1a1f2b', borderRadius: 2 }}>
+                            <div style={{ height: '100%', width: `${conf * 100}%`, background: conf >= 0.8 ? '#ff4757' : '#ffa502', borderRadius: 2 }} />
+                          </div>
+                          <span style={{ color: conf >= 0.8 ? '#ff4757' : '#ffa502', fontWeight: 700, fontSize: 12, minWidth: 36 }}>
+                            {(conf * 100).toFixed(0)}%
+                          </span>
+                        </div>
+                      </td>
+                      <td style={{ ...st.td, color: '#2ed573', fontSize: 11 }}>{v.suggested_fix || 'Review code'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── MAIN DASHBOARD ─────────────────────────────────────────────
+export default function Dashboard() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  // ✅ FIX: Get scans from ScanContext — single source of truth
+  const { scans } = useScans();
+  const [active, setActive] = useState('dashboard');
+  const [collapsed, setCollapsed] = useState(false);
+  const [statFilter, setStatFilter] = useState(null);
+  // Tracks which scan_id to auto-select when Detection Results opens
+  const [focusScanId, setFocusScanId] = useState(null);
+  const [pendingFinding, setPendingFinding] = useState(null);
+  const [validationFocus, setValidationFocus] = useState(null); // {scan_id, vulnerability_index} — set by "Validate this patch" in Patch Generation
+
+  // ✅ FIX: Compute stats live from ScanContext, not from api.getStats()
+  const stats = {
+    critical: scans.reduce((acc, s) => acc + (s.severity_breakdown?.critical || 0), 0),
+    high: scans.reduce((acc, s) => acc + (s.severity_breakdown?.high || 0), 0),
+    medium: scans.reduce((acc, s) => acc + (s.severity_breakdown?.medium || 0), 0),
+    low: scans.reduce((acc, s) => acc + (s.severity_breakdown?.low || 0), 0),
+    total: scans.reduce((acc, s) => acc + (s.total_vulnerabilities || 0), 0),
+    scansToday: scans.length,
+  };
+
+  const handleLogout = () => { logout(); navigate('/login'); };
+
+  // Called by ScanPage after successful scan → jump to Detection Results, auto-select latest
+  const handleScanComplete = (scanData) => {
+    setFocusScanId(scanData.scan_id || null);
+    setStatFilter(null);
+    setActive('results');
+  };
+
+  // When a stat card is clicked → go to dashboard with filter active
+  const handleStatClick = (filterKey) => {
+    setStatFilter(filterKey);
+    setActive('dashboard');
+  };
+
+  const renderContent = () => {
+    // If a stat card was clicked, show filtered detection view inside dashboard
+    if (active === 'dashboard' && statFilter) {
+      return (
+        <NewFilteredView
+          filter={statFilter}
+          scans={scans}
+          onBack={() => setStatFilter(null)}
+        />
+      );
+    }
+
+    switch (active) {
+      case 'dashboard':
+        return (
+          <DashboardHome
+            scans={scans}
+            user={user}
+            stats={stats}
+            onNewScan={() => setActive('scan')}
+            onStatClick={handleStatClick}
+            onOpenPage={(id) => { setStatFilter(null); setActive(id); }}
+          />
+        );
+      case 'scan': return <NewScanPage onScanComplete={handleScanComplete} />;
+      case 'results': return <NewDetectionResults scans={scans} focusScanId={focusScanId} />;
+      case 'validation':
+        return (
+          <ValidationPage
+            scans={scans}
+            focusScanId={focusScanId}
+            onProceedToPatch={(finding) => { setPendingFinding(finding); setActive('patch'); }}
+          />
+        );
+      case 'patch':
+        return (
+          <PatchGenerationPage
+            scans={scans}
+            pendingFinding={pendingFinding}
+            onFindingConsumed={() => setPendingFinding(null)}
+            onProceedToValidation={(scanId, vulnIndex) => {
+              setValidationFocus({ scan_id: scanId, vulnerability_index: vulnIndex });
+              setActive('ffipn');
+            }}
+          />
+        );
+      case 'ffipn':
+        return (
+          <PatchValidationPage
+            scans={scans}
+            focusPatch={validationFocus}
+            onFocusConsumed={() => setValidationFocus(null)}
+            onSendForRefinement={(scanId, vulnIndex) => {
+              setPendingFinding({ scan_id: scanId, vulnerability_index: vulnIndex });
+              setActive('patch');
+            }}
+          />
+        );
+      case 'reports':
+        return <ReportsPage scans={scans} />;
+      case 'evaluation': return <EvaluationPage />;
+      default: return <NewScanPage onScanComplete={handleScanComplete} />;
+    }
+  };
+
+  const pageTitle = statFilter
+    ? `Detection Results — ${statFilter.charAt(0).toUpperCase() + statFilter.slice(1)}`
+    : navItems.find(n => n.id === active)?.label || 'Dashboard';
+
+  return (
+    <AppShell
+      navItems={navItems}
+      active={active}
+      title={pageTitle}
+      collapsed={collapsed}
+      onToggle={() => setCollapsed(!collapsed)}
+      onSelect={(id) => { setActive(id); setStatFilter(null); }}
+      user={user}
+      onLogout={handleLogout}
+    >
+      {renderContent()}
+    </AppShell>
+  );
+}
+
+// ─── INLINE DETECTION RESULTS PAGE ──────────────────────────────
+// eslint-disable-next-line no-unused-vars
+function DetectionResultsPage({ scans, focusScanId }) {
+  const { clearScans } = useScans();
+
+  // Auto-select: if focusScanId provided pick that scan, else pick latest
+  const initialSel = focusScanId
+    ? scans.find(s => s.scan_id === focusScanId) || scans[scans.length - 1]
+    : scans[scans.length - 1];
+
+  const [sel, setSel] = useState(initialSel || null);
+  const [tab, setTab] = useState('vulns');
+
+  // When focusScanId changes (new scan done), switch to that scan
+  useEffect(() => {
+    if (focusScanId) {
+      const found = scans.find(s => s.scan_id === focusScanId);
+      if (found) setSel(found);
+    }
+  }, [focusScanId, scans]);
+
+  // Fallback: if sel is null but scans exist, pick latest
+  useEffect(() => {
+    if (!sel && scans.length > 0) setSel(scans[scans.length - 1]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scans]);
+
+  if (scans.length === 0) {
+    return (
+      <div style={{ textAlign: 'center', padding: 80, color: '#7a8a9e' }}>
+        <div style={{ fontSize: 48, marginBottom: 16 }}>📋</div>
+        <h2 style={{ color: '#e0e8f0', fontSize: 20, margin: '0 0 8px' }}>No Detection Results</h2>
+        <p style={{ fontSize: 14, maxWidth: 400, margin: '0 auto', lineHeight: 1.6 }}>
+          Run a scan from <strong style={{ color: '#00d4ff' }}>New Scan</strong> page.
+        </p>
+      </div>
+    );
+  }
+
+  const d = sel || scans[scans.length - 1];
+  const vulns = d.vulnerabilities || [];
+  const heat = d.heatmap || [];
+
+  return (
+    <div style={{ maxWidth: 980, margin: '0 auto' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+        <div>
+          <h1 style={{ color: '#fff', fontSize: 22, fontWeight: 700, margin: 0 }}>Detection Results</h1>
+          <p style={{ color: '#7a8a9e', fontSize: 13, margin: '4px 0 0' }}>{scans.length} scan(s) · Select to view details</p>
+        </div>
+        <button onClick={clearScans} style={{
+          padding: '8px 16px', borderRadius: 8, border: '1px solid rgba(255,71,87,0.3)',
+          background: 'rgba(255,71,87,0.06)', color: '#ff4757', cursor: 'pointer', fontSize: 12, fontWeight: 500,
+        }}>🗑 Clear All</button>
+      </div>
+
+      {/* Scan selector — newest first, with NEW badge on latest */}
+      <div style={{ display: 'flex', gap: 6, marginBottom: 20, flexWrap: 'wrap', padding: 12, background: '#0d1117', borderRadius: 10, border: '1px solid #1a1f2b' }}>
+        {[...scans].reverse().slice(0, 15).map((scan, i) => {
+          const isSelected = sel?.scan_id === scan.scan_id;
+          const isLatest = i === 0;
+          return (
+            <button key={scan.scan_id || i} onClick={() => setSel(scan)} style={{
+              padding: '8px 14px', borderRadius: 8, fontSize: 11, fontWeight: 500, cursor: 'pointer',
+              border: isSelected ? '2px solid #00d4ff' : '1px solid #1e2d3d',
+              background: isSelected ? 'rgba(0,212,255,0.08)' : '#111922',
+              color: isSelected ? '#00d4ff' : '#8a9ab0',
+              position: 'relative',
+            }}>
+              {isLatest && (
+                <span style={{
+                  position: 'absolute', top: -7, right: -7,
+                  background: '#2ed573', color: '#000', fontSize: 8, fontWeight: 800,
+                  padding: '1px 5px', borderRadius: 4, letterSpacing: 0.5,
+                }}>NEW</span>
+              )}
+              <span style={{ fontFamily: 'monospace' }}>{(scan.scan_id || scan.id || '').slice(-12)}</span>
+              <span style={{ marginLeft: 8, fontWeight: 700, color: (scan.total_vulnerabilities || 0) > 0 ? '#ff4757' : '#2ed573' }}>
+                {scan.total_vulnerabilities || 0}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Scan info */}
+      <div style={{ background: '#111922', border: '1px solid #1e2d3d', borderLeft: '4px solid #2ed573', borderRadius: 10, padding: 16, marginBottom: 16 }}>
+        <h3 style={{ color: '#2ed573', margin: 0, fontSize: 15 }}>✅ Scan Complete</h3>
+        <p style={{ color: '#7a8a9e', fontSize: 12, margin: '6px 0 0' }}>
+          <span style={{ color: '#00d4ff', fontFamily: 'monospace' }}>{d.scan_id}</span>
+          <span style={{ margin: '0 8px' }}>·</span>
+          {d.file_name || d.fileName}
+          <span style={{ margin: '0 8px' }}>·</span>
+          {d.processing_time || '?'}s
+          <span style={{ margin: '0 8px' }}>·</span>
+          <span style={{ textTransform: 'capitalize', padding: '2px 8px', borderRadius: 4, background: 'rgba(0,212,255,0.1)', color: '#00d4ff', fontSize: 11 }}>{d.scan_mode || 'fast'}</span>
+        </p>
+      </div>
+
+      {/* Stats */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 16 }}>
+        {[
+          { l: 'Total', v: d.total_vulnerabilities || 0, c: '#00d4ff' },
+          { l: 'Critical', v: (d.severity_breakdown || {}).critical || 0, c: '#ff4757' },
+          { l: 'High', v: (d.severity_breakdown || {}).high || 0, c: '#ffa502' },
+          { l: 'Medium', v: (d.severity_breakdown || {}).medium || 0, c: '#ffd700' },
+        ].map(x => (
+          <div key={x.l} style={{ background: '#111922', border: '1px solid #1e2d3d', borderTop: `3px solid ${x.c}`, borderRadius: 8, padding: '14px 16px', textAlign: 'center' }}>
+            <p style={{ color: '#7a8a9e', fontSize: 10, textTransform: 'uppercase', letterSpacing: 0.5, margin: '0 0 6px' }}>{x.l}</p>
+            <p style={{ color: x.c, fontSize: 28, fontWeight: 700, margin: 0 }}>{x.v}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Tabs */}
+      <div style={{ display: 'flex', borderBottom: '1px solid #1e2d3d', marginBottom: 16 }}>
+        {['vulns', 'heatmap'].map(t => (
+          <button key={t} onClick={() => setTab(t)} style={{
+            padding: '12px 24px', background: 'none', border: 'none',
+            borderBottom: tab === t ? '2px solid #00d4ff' : '2px solid transparent',
+            color: tab === t ? '#00d4ff' : '#7a8a9e', fontWeight: 600, fontSize: 13, cursor: 'pointer',
+          }}>{t === 'vulns' ? '🔍 Vulnerabilities' : '🔥 Rule-based Risk Highlights'}</button>
+        ))}
+      </div>
+
+      {/* Vulnerabilities */}
+      {tab === 'vulns' && (
+        <div style={{ background: '#111922', border: '1px solid #1e2d3d', borderRadius: 10, padding: 20, overflowX: 'auto' }}>
+          <p style={{ color: '#7a8a9e', fontSize: 11, marginBottom: 16 }}>
+            📍 <strong style={{ color: '#b0c0d0' }}>Vulnerability Localization</strong> — Rule-based detection + GraphGPS model evidence (model score is evidence only; final detection is rule-based)
+          </p>
+          {vulns.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: 30 }}><p style={{ color: '#2ed573', fontSize: 15 }}>✅ No vulnerabilities detected</p></div>
+          ) : (
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr style={{ borderBottom: '2px solid #1e2d3d' }}>
+                  {['#', 'Line', 'Vulnerability Type', 'Risk Level', 'Confidence', 'Model score', 'Suggested Fix'].map(h => (
+                    <th key={h} style={{ textAlign: 'left', padding: '10px 12px', color: '#6a7a8e', fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {vulns.map((v, i) => {
+                  const risk = (v.risk_level || '').toUpperCase();
+                  const conf = v.confidence_score || 0;
+                  return (
+                    <tr key={i} style={{ borderBottom: '1px solid #1a1f2b' }}>
+                      <td style={{ padding: '10px 12px', color: '#5a6a7e', fontSize: 12 }}>{i + 1}</td>
+                      <td style={{ padding: '10px 12px', color: '#00d4ff', fontFamily: 'monospace', fontWeight: 600, fontSize: 13 }}>:{v.line}</td>
+                      <td style={{ padding: '10px 12px', color: '#e0e8f0', fontWeight: 500, fontSize: 13 }}>{v.vulnerability_type}</td>
+                      <td style={{ padding: '10px 12px' }}>
+                        <span style={{
+                          padding: '4px 10px', borderRadius: 5, fontSize: 11, fontWeight: 700,
+                          background: risk === 'CRITICAL' ? 'rgba(255,71,87,0.15)' : risk === 'HIGH' ? 'rgba(255,165,2,0.15)' : 'rgba(0,212,255,0.12)',
+                          color: risk === 'CRITICAL' ? '#ff4757' : risk === 'HIGH' ? '#ffa502' : '#00d4ff',
+                        }}>{risk || 'MEDIUM'}</span>
+                      </td>
+                      <td style={{ padding: '10px 12px', minWidth: 140 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <div style={{ flex: 1, height: 6, background: '#1a1f2b', borderRadius: 3 }}>
+                            <div style={{ height: '100%', width: `${conf * 100}%`, background: conf >= 0.8 ? '#ff4757' : conf >= 0.6 ? '#ffa502' : '#00d4ff', borderRadius: 3 }} />
+                          </div>
+                          <span style={{ fontWeight: 700, color: conf >= 0.8 ? '#ff4757' : conf >= 0.6 ? '#ffa502' : '#00d4ff', fontSize: 13, minWidth: 40, textAlign: 'right' }}>
+                            {(conf * 100).toFixed(0)}%
+                          </span>
+                        </div>
+                      </td>
+                      <td style={{ padding: '10px 12px', fontSize: 12, color: '#b0c0d0', minWidth: 110 }}>
+                        {v.model_probability != null ? (<span style={{ fontWeight: 700 }}>{(Number(v.model_probability) * 100).toFixed(0)}%</span>) : '-'}
+                        {v.model_function ? (<div style={{ color: '#6a7a8e', fontSize: 10 }}>{v.model_function}</div>) : null}
+                      </td>
+                      <td style={{ padding: '10px 12px', color: '#2ed573', fontSize: 12, maxWidth: 220 }}>{v.suggested_fix || 'Review code'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+
+      {/* Heatmap */}
+      {tab === 'heatmap' && (
+        <div style={{ background: '#111922', border: '1px solid #1e2d3d', borderRadius: 10, padding: 20 }}>
+          <p style={{ color: '#7a8a9e', fontSize: 11, marginBottom: 16 }}>
+            🔥 <strong style={{ color: '#b0c0d0' }}>Rule-based Risk Highlights</strong> — Color intensity shows rule-based risk per line. Model score is evidence only; final detection is rule-based.
+          </p>
+          <div style={{ display: 'flex', gap: 24, marginBottom: 18, flexWrap: 'wrap' }}>
+            {[
+              { c: '#ff4757', l: '≥80% Critical' }, { c: '#ffa502', l: '60-79% High' },
+              { c: '#ffd700', l: '40-59% Medium' }, { c: '#00d4ff', l: '<40% Low' },
+            ].map(x => (
+              <div key={x.l} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ width: 16, height: 16, borderRadius: 4, background: x.c }} />
+                <span style={{ color: '#b0c0d0', fontSize: 11, fontWeight: 500 }}>{x.l}</span>
+              </div>
+            ))}
+          </div>
+          {heat.length === 0 ? (
+            <p style={{ color: '#7a8a9e', textAlign: 'center', padding: 30 }}>No risk-highlight data for this scan</p>
+          ) : (
+            <div style={{ background: '#0d1117', borderRadius: 8, padding: '8px 12px' }}>
+              {heat.slice(0, 30).map((h, i) => {
+                const imp = h.importance || 0;
+                const color = imp >= 0.8 ? '#ff4757' : imp >= 0.6 ? '#ffa502' : imp >= 0.4 ? '#ffd700' : '#00d4ff';
+                return (
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '6px 4px', borderBottom: i < heat.length - 1 ? '1px solid #1a1f2b' : 'none' }}>
+                    <span style={{ color: '#5a6a7e', fontSize: 11, fontFamily: 'monospace', fontWeight: 600, minWidth: 30 }}>L{h.line}</span>
+                    <div style={{ flex: 1, height: 10, background: '#1a1f2b', borderRadius: 5, overflow: 'hidden' }}>
+                      <div style={{ height: '100%', width: `${Math.max(imp * 100, 3)}%`, background: color, borderRadius: 5, transition: 'width 0.4s' }} />
+                    </div>
+                    <span style={{ color, fontSize: 12, fontWeight: 700, minWidth: 38, textAlign: 'right' }}>{(imp * 100).toFixed(0)}%</span>
+                    <span style={{ color: '#b0c0d0', fontSize: 11, fontFamily: 'monospace', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {(h.code || '').substring(0, 45)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Styles ──────────────────────────────────────────────────────
+const st = {
+  pageTitle: { fontSize: 26, fontWeight: 700, color: '#ffffff', margin: 0, letterSpacing: '-0.3px' },
+  pageSubtitle: { fontSize: 13, color: '#7a8a9e', margin: '2px 0 0' },
+  sectionLabel: { color: '#b0c0d0', fontWeight: 600, fontSize: 13, marginBottom: 10 },
+  statCard: { background: '#111922', border: '1px solid #1e2d3d', borderRadius: 12, padding: '16px 18px' },
+  statLabel: { fontSize: 10, color: '#7a8a9e', fontWeight: 500, margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: 0.5 },
+  statValue: { fontSize: 26, fontWeight: 700, margin: 0 },
+  card: { background: '#111922', border: '1px solid #1e2d3d', borderRadius: 12, padding: 20 },
+  cardTitle: { color: '#fff', fontSize: 15, fontWeight: 600, margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 8 },
+  miniCard: { background: '#111922', border: '1px solid #1e2d3d', borderRadius: 10, padding: '12px 14px', textAlign: 'center' },
+  btnPrimary: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 18px', background: '#00d4ff', color: '#000', border: 'none', borderRadius: 8, fontWeight: 600, fontSize: 13, cursor: 'pointer' },
+  uploadArea: { border: '2px dashed #1e2d3d', borderRadius: 12, padding: '36px 20px', textAlign: 'center', background: '#111922', transition: 'all 0.2s' },
+  errorBox: { padding: '10px 14px', color: '#ff4757', background: 'rgba(255,71,87,0.08)', border: '1px solid rgba(255,71,87,0.25)', borderRadius: 8, marginTop: 12, fontSize: 12 },
+  th: { textAlign: 'left', padding: '8px 10px', color: '#7a8a9e', fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 },
+  td: { padding: '8px 10px', color: '#b0c0d0', fontSize: 12 },
+};
+
+===== FILE: \frontend\src\pages\Login.jsx =====
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+
+export default function Login() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const [form, setForm] = useState({ email: '', password: '' });
+  const [errors, setErrors] = useState({});
+  const [showPw, setShowPw] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [apiError, setApiError] = useState('');
+
+  const validate = () => {
+    const e = {};
+    if (!form.email.trim()) e.email = 'Email is required';
+[REDACTED LINE]
+    return e;
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
+    if (apiError) setApiError('');
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length) {
+      setErrors(errs);
+      return;
+    }
+    setLoading(true);
+    setApiError('');
+    try {
+      await login(form.email, form.password);
+      navigate('/dashboard');
+    } catch (err) {
+      console.error('Login error:', err);
+      setApiError(err.message || 'Invalid email or password');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const STEPS = ['Detect', 'Validate', 'Patch', 'Verify', 'Report'];
+
+  return (
+    <div className="xvl-page">
+      <style>{CSS}</style>
+
+      {/* Watermark: bada outlined hexagon */}
+      <svg className="xvl-watermark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 1.5l12.6 7.25v14.5L16 30.5 3.4 23.25V8.75L16 1.5z" stroke="#2BE37C" strokeWidth="0.35" />
+        <path d="M10.5 10.5l11 11M21.5 10.5l-11 11" stroke="#2BE37C" strokeWidth="0.35" />
+        <circle cx="16" cy="16" r="3.2" stroke="#2BE37C" strokeWidth="0.35" />
+      </svg>
+
+      {/* Top bar */}
+      <header className="xvl-top">
+        <div className="xvl-brand">
+          <LogoMark />
+          <span className="xvl-word">X-<b>VISER</b></span>
+        </div>
+        <Link to="/register" className="xvl-ghostbtn">Create account <span aria-hidden="true">↗</span></Link>
+      </header>
+
+      <div className="xvl-body">
+        {/* Left: headline */}
+        <section className="xvl-hero">
+          <p className="xvl-kicker">C/C++ vulnerability detection, validation and repair</p>
+          <h1 className="xvl-headline">
+            <span>Explainable</span>
+            <span>Vulnerability</span>
+            <span className="xvl-outline">Intelligence</span>
+            <span className="xvl-outline">System</span>
+          </h1>
+          <div className="xvl-rule" />
+          <p className="xvl-with">with Evidence-based Reasoning</p>
+          <p className="xvl-sub">
+            Every finding is validated by symbolic execution, and every patch carries a trust score.
+          </p>
+          <ol className="xvl-steps">
+            {STEPS.map((s, i) => (
+              <li key={s}><em>{String(i + 1).padStart(2, '0')}</em>{s}</li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Right: form */}
+        <main className="xvl-cardwrap">
+          <div className="xvl-card">
+            <h2 className="xvl-title">Sign in</h2>
+            <p className="xvl-desc">Use your X-VISER account to continue.</p>
+
+            {apiError && <div className="xvl-error" role="alert">{apiError}</div>}
+
+            <form onSubmit={handleSubmit}>
+              <div className="xvl-group">
+                <label htmlFor="email">Email address</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  className={errors.email ? 'xvl-invalid' : ''}
+                  placeholder="you@example.com"
+                  value={form.email}
+                  onChange={handleChange}
+                />
+                {errors.email && <p className="xvl-fielderr">{errors.email}</p>}
+              </div>
+
+              <div className="xvl-group">
+                <div className="xvl-row">
+                  <label htmlFor="password">Password</label>
+                  <Link to="/forgot-password" className="xvl-link">Forgot password?</Link>
+                </div>
+                <div style={{ position: 'relative' }}>
+                  <input
+                    id="password"
+                    name="password"
+                    type={showPw ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    className={errors.password ? 'xvl-invalid' : ''}
+                    style={{ paddingRight: 46 }}
+                    placeholder="Enter your password"
+                    value={form.password}
+                    onChange={handleChange}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPw(!showPw)}
+                    className="xvl-eye"
+                    aria-label={showPw ? 'Hide password' : 'Show password'}
+                  >
+                    <EyeIcon off={showPw} />
+                  </button>
+                </div>
+                {errors.password && <p className="xvl-fielderr">{errors.password}</p>}
+              </div>
+
+              <button type="submit" disabled={loading} className="xvl-submit">
+                {loading ? 'Signing in…' : <>Sign in <span aria-hidden="true">→</span></>}
+              </button>
+            </form>
+
+            <p className="xvl-switch">
+              Don't have an account?{' '}
+              <Link to="/register" className="xvl-link" style={{ fontWeight: 700 }}>Create one free</Link>
+            </p>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+/* Logo: hexagon + X + visor lens */
+function LogoMark({ size = 34 }) {
+  return (
+    <svg className="xvl-logo" width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 1.5l12.6 7.25v14.5L16 30.5 3.4 23.25V8.75L16 1.5z" stroke="#2BE37C" strokeWidth="1.8" strokeLinejoin="round" fill="rgba(43,227,124,0.08)" />
+      <path d="M10.6 10.6l4 4M17.4 17.4l4 4M21.4 10.6l-4 4M14.6 17.4l-4 4" stroke="#2BE37C" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="16" cy="16" r="2.6" fill="#2BE37C" />
+    </svg>
+  );
+}
+function EyeIcon({ off }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {off
+        ? <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24M1 1l22 22" />
+        : <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 9a3 3 0 100 6 3 3 0 000-6z" />}
+    </svg>
+  );
+}
+
+/* Styles: sirf is page tak mehdood. Fonts Google Fonts se aate hain (internet chahiye);
+   internet na ho to Segoe UI / Consolas par fallback ho jata hai. */
+const CSS = `
+
+.xvl-page, .xvl-page * { box-sizing: border-box; }
+.xvl-page {
+  --g: #2BE37C; --g-dim: #123A27; --g-deep: #06281A; --ink: #020403; --mute: #8FA399;
+  --sans: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Space Mono', Consolas, 'Courier New', monospace;
+  position: relative; min-height: 100vh; overflow: hidden; color: #fff; font-family: var(--sans);
+  background:
+    radial-gradient(760px 420px at 18% 52%, rgba(43,227,124,0.14), transparent 65%),
+    radial-gradient(520px 360px at 85% 8%, rgba(43,227,124,0.06), transparent 70%),
+    var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.xvl-page h1, .xvl-page h2, .xvl-page p, .xvl-page ol { margin: 0; padding: 0; }
+
+.xvl-watermark { position: absolute; right: -6%; top: 50%; width: 760px; transform: translateY(-50%); opacity: 0.14; pointer-events: none; }
+
+/* top bar */
+.xvl-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 22px 48px; }
+.xvl-brand { display: flex; align-items: center; gap: 12px; }
+.xvl-logo { filter: drop-shadow(0 0 8px rgba(43,227,124,0.45)); }
+.xvl-word { font-size: 25px; font-weight: 700; letter-spacing: -0.02em; display: inline-block; transform: skewX(-8deg); }
+.xvl-word b { color: var(--g); font-weight: 700; }
+.xvl-ghostbtn {
+  font-family: var(--mono); font-weight: 700; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--g); text-decoration: none; padding: 13px 22px; border: 1px solid var(--g); background: transparent;
+  transition: background .15s, color .15s;
+}
+.xvl-ghostbtn:hover { background: var(--g-deep); }
+
+/* body */
+.xvl-body { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 48px; padding: 24px 48px 56px; min-height: calc(100vh - 90px); }
+.xvl-hero { display: none; flex: 1 1 56%; min-width: 0; }
+@media (min-width: 1000px) { .xvl-hero { display: block; } }
+.xvl-kicker { font-family: var(--mono); font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--g); margin-bottom: 26px; }
+.xvl-headline { display: flex; flex-direction: column; font-size: clamp(40px, 5.6vw, 92px); line-height: 0.98; font-weight: 700; letter-spacing: -0.025em; text-transform: uppercase; }
+.xvl-outline { color: transparent; -webkit-text-stroke: 2px var(--g); }
+.xvl-rule { width: 120px; height: 1px; background: var(--g); margin: 30px 0 22px; }
+.xvl-with { font-family: var(--sans); font-size: 24px; font-weight: 500; letter-spacing: -0.01em; color: #fff; }
+.xvl-sub { font-size: 16.5px; line-height: 1.6; color: var(--mute); max-width: 540px; margin-top: 12px !important; }
+.xvl-steps { list-style: none; display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 38px !important; padding: 0; }
+.xvl-steps li { display: flex; flex-direction: column; gap: 5px; padding: 10px 14px 12px; border: 1px solid rgba(43,227,124,0.45); background: rgba(43,227,124,0.07); font-family: var(--sans); font-size: clamp(14px, 1.2vw, 18px); font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: #fff; }
+.xvl-steps em { font-family: var(--mono); font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: var(--g); }
+
+/* card */
+.xvl-cardwrap { flex: 1 1 44%; display: flex; justify-content: center; min-width: 0; }
+@media (min-width: 1000px) { .xvl-cardwrap { justify-content: flex-end; flex: 0 0 440px; } }
+.xvl-card { width: 100%; max-width: 440px; padding: 38px 34px; background: rgba(4,9,6,0.82); border: 1px solid var(--g-dim); box-shadow: 0 0 0 1px rgba(43,227,124,0.04), 0 30px 80px rgba(0,0,0,0.6); backdrop-filter: blur(6px); }
+.xvl-title { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px !important; }
+.xvl-desc { font-size: 15px; color: var(--mute); margin-bottom: 30px !important; }
+.xvl-group { margin-bottom: 20px; }
+.xvl-group label { display: block; font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mute); margin-bottom: 9px; }
+.xvl-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
+.xvl-row label { margin-bottom: 0 !important; }
+.xvl-group input {
+  width: 100%; padding: 14px 16px; font-size: 15.5px; font-family: var(--sans); color: #fff;
+  background: #030705; border: 1px solid var(--g-dim); border-radius: 0; outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.xvl-group input::placeholder { color: #4D5F56; }
+.xvl-group input:focus { border-color: var(--g); box-shadow: 0 0 0 3px rgba(43,227,124,0.14); }
+.xvl-group input.xvl-invalid { border-color: #FF5A6A; }
+.xvl-group input:-webkit-autofill, .xvl-group input:-webkit-autofill:hover, .xvl-group input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff; caret-color: #fff; -webkit-box-shadow: 0 0 0 1000px #030705 inset; box-shadow: 0 0 0 1000px #030705 inset; transition: background-color 9999s ease-out 0s;
+}
+.xvl-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 7px; color: var(--mute); display: flex; }
+.xvl-eye:hover { color: var(--g); }
+.xvl-eye:focus-visible, .xvl-submit:focus-visible, .xvl-link:focus-visible, .xvl-ghostbtn:focus-visible { outline: 2px solid rgba(43,227,124,0.7); outline-offset: 2px; }
+.xvl-fielderr { font-size: 13px; color: #FF5A6A; margin-top: 7px !important; }
+.xvl-error { font-size: 14px; color: #FF5A6A; background: rgba(255,90,106,0.08); border: 1px solid rgba(255,90,106,0.35); padding: 11px 14px; margin-bottom: 20px; }
+.xvl-submit {
+  width: 100%; margin-top: 10px; padding: 16px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #02110A; background: var(--g); border: 1px solid var(--g); border-radius: 0; cursor: pointer; transition: filter .15s, box-shadow .15s;
+}
+.xvl-submit:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 0 24px rgba(43,227,124,0.35); }
+.xvl-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.xvl-link { color: var(--g); text-decoration: none; font-size: 13.5px; }
+.xvl-link:hover { text-decoration: underline; }
+.xvl-switch { font-size: 14.5px; color: var(--mute); margin-top: 26px !important; }
+
+@media (max-width: 999px) {
+  .xvl-top { padding: 18px 20px; }
+  .xvl-body { padding: 12px 20px 40px; min-height: auto; }
+  .xvl-card { padding: 30px 22px; }
+  .xvl-watermark { width: 520px; right: -30%; }
+}
+`;
+
+===== FILE: \frontend\src\services\api.js =====
+/**
+ * X-VISER API Service
+ * FastAPI Backend Integration
+ */
+
+const API_BASE = 'http://localhost:5000/api';
+
+class ApiService {
+  constructor() {
+    this.token = localStorage.getItem('token');
+  }
+
+  setToken(token) {
+    this.token = token;
+    if (token) {
+      localStorage.setItem('token', token);
+    } else {
+      localStorage.removeItem('token');
+    }
+  }
+
+  getHeaders(isFormData = false) {
+    const headers = {};
+    if (!isFormData) {
+      headers['Content-Type'] = 'application/json';
+    }
+    if (this.token) {
+      headers['Authorization'] = `Bearer ${this.token}`;
+    }
+    return headers;
+  }
+
+  async handleResponse(response) {
+    const data = await response.json();
+    if (!response.ok) {
+      const msg = data.detail || data.error || JSON.stringify(data);
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  // ─── Auth Endpoints ──────────────────────────────────────────
+  async register(fullName, email, password) {
+    const res = await fetch(`${API_BASE}/auth/register`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ fullName, email, password }),
+    });
+    return this.handleResponse(res);
+  }
+
+  async login(email, password) {
+    const res = await fetch(`${API_BASE}/auth/login`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await this.handleResponse(res);
+    if (data.access_token) {
+      this.setToken(data.access_token);
+    }
+    return data;
+  }
+
+  async getProfile() {
+    const res = await fetch(`${API_BASE}/auth/me`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  // ─── Module 2: Detect Vulnerabilities ────────────────────────
+  async uploadAndAnalyze(file, scanMode = 'fast') {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('scan_mode', scanMode);
+
+    const res = await fetch(`${API_BASE}/module2/detect`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${this.token}`,
+      },
+      body: formData,
+    });
+    return this.handleResponse(res);
+  }
+
+  // ─── Module 2: Get Scans ─────────────────────────────────────
+  async getScans() {
+    const res = await fetch(`${API_BASE}/module2/scans`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  async getScan(scanId) {
+    const res = await fetch(`${API_BASE}/module2/scans/${scanId}`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  // ─── Module 2: Stats ─────────────────────────────────────────
+  async getStats() {
+    const res = await fetch(`${API_BASE}/module2/stats`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+    // ─── Module 3: Exploit Validation (KLEE) ──────────────────────
+  async validateAllFindings(scanId, limit = 5) {
+    const res = await fetch(`${API_BASE}/module3/validate-all/${scanId}?limit=${limit}`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  async validateOneFinding(scanId, vulnerabilityIndex) {
+    const res = await fetch(`${API_BASE}/module3/validate/${scanId}/${vulnerabilityIndex}`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  async getValidationResults(scanId) {
+    const res = await fetch(`${API_BASE}/module3/results/${scanId}`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+  
+    // ─── Module 4: LLM-Enhanced Patch Generation ──────────────────
+  async generatePatches(scanId, vulnerabilityIndex, deepVerification = false) {
+    const res = await fetch(
+      `${API_BASE}/module4/generate/${scanId}/${vulnerabilityIndex}?deep_verification=${deepVerification}`,
+      { method: 'POST', headers: this.getHeaders() }
+    );
+    return this.handleResponse(res);
+  }
+
+  async regeneratePatches(scanId, vulnerabilityIndex, feedback = null, deepVerification = false) {
+    const res = await fetch(`${API_BASE}/module4/regenerate/${scanId}/${vulnerabilityIndex}`, {
+      method: 'POST',
+      headers: { ...this.getHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ feedback, deep_verification: deepVerification }),
+    });
+    return this.handleResponse(res);
+  }
+
+  async acceptPatch(scanId, vulnerabilityIndex, patchId) {
+    const res = await fetch(`${API_BASE}/module4/patches/${scanId}/${vulnerabilityIndex}/${patchId}/accept`, {
+      method: 'POST', headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  async rejectPatch(scanId, vulnerabilityIndex, patchId) {
+    const res = await fetch(`${API_BASE}/module4/patches/${scanId}/${vulnerabilityIndex}/${patchId}/reject`, {
+      method: 'POST', headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  async listPatches(scanId) {
+    const res = await fetch(`${API_BASE}/module4/patches/${scanId}`, { headers: this.getHeaders() });
+    return this.handleResponse(res);
+  }
+
+    // ─── Module 5: Hybrid Patch Validation (FFIPN) ────────────────
+  async validatePatchFFIPN(scanId, vulnerabilityIndex, patchId, runFuzz = true, fuzzIterations = 200) {
+    const res = await fetch(`${API_BASE}/module5/validate/${scanId}/${vulnerabilityIndex}/${patchId}`, {
+      method: 'POST',
+      headers: { ...this.getHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ run_fuzz: runFuzz, fuzz_iterations: fuzzIterations }),
+    });
+    return this.handleResponse(res);
+  }
+
+  async getFFIPNResult(scanId, vulnerabilityIndex, patchId) {
+    const res = await fetch(`${API_BASE}/module5/result/${scanId}/${vulnerabilityIndex}/${patchId}`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  // Powers the thumbs up/down widget on the Patch Validation FFIPN
+  // dashboard - label is 1 (good patch) or 0 (not a good patch).
+  // Writes straight into backend/data/ffipn_training_log.jsonl so the
+  // next `python -m module5.train_ffipn` run can use it.
+  async labelPatch(scanId, vulnerabilityIndex, patchId, label) {
+    const res = await fetch(`${API_BASE}/module5/label/${scanId}/${vulnerabilityIndex}/${patchId}`, {
+      method: 'POST',
+      headers: { ...this.getHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ label }),
+    });
+    return this.handleResponse(res);
+  }
+
+    // ─── Module 6: Explainable Reporting ──────────────────────────
+  async getScanReport(scanId) {
+    const res = await fetch(`${API_BASE}/module6/report/${scanId}`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  // Module 7: Evaluation & Benchmarking
+  async getModule7Summary() {
+    const res = await fetch(`${API_BASE}/module7/summary`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(res);
+  }
+
+  // ─── Logout ──────────────────────────────────────────────────
+  logout() {
+    this.setToken(null);
+  }
+}
+
+// Singleton instance
+const api = new ApiService();
+export default api;
+
+===== FILE: \frontend\src\App.jsx =====
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { ScanProvider } from './context/ScanContext';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+
+function PrivateRoute({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <div style={{ background: '#0a0e13', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>Loading...</div>;
+  if (!user) return <Navigate to="/login" />;
+  return children;
+}
+
+function AppRoutes() {
+  const { user } = useAuth();
+
+  return (
+    <Routes>
+      <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
+      <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <Register />} />
+      <Route path="/dashboard" element={
+        <PrivateRoute>
+          <ScanProvider>
+            <Dashboard />
+          </ScanProvider>
+        </PrivateRoute>
+      } />
+      <Route path="*" element={<Navigate to="/dashboard" />} />
+    </Routes>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
+  );
+}

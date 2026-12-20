@@ -1,0 +1,7324 @@
+[
+  {
+    "scan_id": "SCAN-20261220-ED9228",
+    "file_name": "test_overflow.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 771.61,
+    "timestamp": "2026-12-20T16:06:53.072010",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "strcpy(buffer, input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.062,
+        "devign_flagged": false,
+        "model_function": "copy_name",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only",
+        "hybrid_score": 0.7,
+        "hybrid_risk_level": "HIGH"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void copy_name(char *input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[16];"
+      },
+      {
+        "line": 6,
+        "importance": 0.95,
+        "code": "strcpy(buffer, input);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"Name: %s\\n\", buffer);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char *argv[]) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.2,
+        "code": "if (argc > 1) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "copy_name(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261220-ED9228-L6",
+        "file_line": 6,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Non-Exploitable",
+        "confidence": 0.85,
+        "concrete_input": null,
+        "path_constraints": [],
+        "symbolic_variables": [],
+        "dynamic_test_result": null,
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void copy_name(char *input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[16];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "strcpy(buffer, input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "KLEE explored the reachable symbolic paths for this pattern and found no path that violates memory safety."
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261220-D4E983",
+    "file_name": "test_overflow.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 87.95,
+    "timestamp": "2026-12-20T15:12:32.824939",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "strcpy(buffer, input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.063,
+        "devign_flagged": false,
+        "model_function": "copy_name",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only",
+        "hybrid_score": 0.7,
+        "hybrid_risk_level": "HIGH"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void copy_name(char *input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[16];"
+      },
+      {
+        "line": 6,
+        "importance": 0.95,
+        "code": "strcpy(buffer, input);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"Name: %s\\n\", buffer);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char *argv[]) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.2,
+        "code": "if (argc > 1) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "copy_name(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261220-D4E983-L6",
+        "file_line": 6,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "sym_input_0",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "buffer",
+            "type": "byte[16]",
+            "constraints": "concrete value assigned by KLEE (16 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void copy_name(char *input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[16];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "strcpy(buffer, input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13357\nState: 2\nStack: \n\t#000013357 in strcpy(s1=132978470150144, s2=132994576277504) at libc/string/strcpy.c:27\n\t#100008796 in copy_name(input=132994576277504) at /work/harness.c:10\n\t#200008845 in __klee_"
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261220-85888A",
+    "file_name": "test_vulnerable.c",
+    "scan_mode": "standard",
+    "status": "completed",
+    "processing_time": 525.72,
+    "timestamp": "2026-12-20T15:03:40.886559",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 7,
+        "code": "strcpy(buffer, user_input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.221,
+        "devign_flagged": true,
+        "model_function": "vulnerable_function",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only",
+        "hybrid_score": 0.7,
+        "hybrid_risk_level": "HIGH"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void vulnerable_function(char* user_input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[10];"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "// VULNERABLE: No bounds checking"
+      },
+      {
+        "line": 7,
+        "importance": 0.95,
+        "code": "strcpy(buffer, user_input);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "printf(\"Buffer: %s\\n\", buffer);"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 11,
+        "importance": 0.6,
+        "code": "int main(int argc, char* argv[]) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.2,
+        "code": "if (argc < 2) {"
+      },
+      {
+        "line": 13,
+        "importance": 0.6,
+        "code": "printf(\"Usage: %s <input>\\n\", argv[0]);"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 1;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.6,
+        "code": "vulnerable_function(argv[1]);"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": "}"
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261220-85888A-L7",
+        "file_line": 7,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "sym_user_input_0",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "buffer",
+            "type": "byte[10]",
+            "constraints": "concrete value assigned by KLEE (10 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void vulnerable_function(char* user_input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[10];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "// VULNERABLE: No bounds checking",
+            "is_vulnerable": false
+          },
+          {
+            "line": 7,
+            "code": "strcpy(buffer, user_input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13369\nState: 2\nStack: \n\t#000013369 in strcpy(s1=136560953966592, s2=136577060093952) at libc/string/strcpy.c:27\n\t#100008797 in vulnerable_function(user_input=136577060093952) at /work/harness.c:11\n\t#20000"
+      }
+    ]
+  },
+  {
+    "scan_id": "SCAN-20261209-F2FB5B",
+    "file_name": "test_vulnerable.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 25.51,
+    "timestamp": "2026-12-09T14:56:30.298240",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 7,
+        "code": "strcpy(buffer, user_input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.212,
+        "devign_flagged": true,
+        "model_function": "vulnerable_function",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only",
+        "hybrid_score": 0.7,
+        "hybrid_risk_level": "HIGH"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void vulnerable_function(char* user_input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[10];"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "// VULNERABLE: No bounds checking"
+      },
+      {
+        "line": 7,
+        "importance": 0.95,
+        "code": "strcpy(buffer, user_input);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "printf(\"Buffer: %s\\n\", buffer);"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 11,
+        "importance": 0.6,
+        "code": "int main(int argc, char* argv[]) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.2,
+        "code": "if (argc < 2) {"
+      },
+      {
+        "line": 13,
+        "importance": 0.6,
+        "code": "printf(\"Usage: %s <input>\\n\", argv[0]);"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 1;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.6,
+        "code": "vulnerable_function(argv[1]);"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": "}"
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261209-F2FB5B-L7",
+        "file_line": 7,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "sym_user_input_0",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "buffer",
+            "type": "byte[10]",
+            "constraints": "concrete value assigned by KLEE (10 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void vulnerable_function(char* user_input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[10];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "// VULNERABLE: No bounds checking",
+            "is_vulnerable": false
+          },
+          {
+            "line": 7,
+            "code": "strcpy(buffer, user_input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13369\nState: 2\nStack: \n\t#000013369 in strcpy(s1=131226223022080, s2=131242329149440) at libc/string/strcpy.c:27\n\t#100008797 in vulnerable_function(user_input=131242329149440) at /work/harness.c:11\n\t#20000"
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261209-9BE8AD",
+    "file_name": "test_vulnerable.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 0.09,
+    "timestamp": "2026-12-09T15:03:02.075666",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 7,
+        "code": "strcpy(buffer, user_input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.212,
+        "devign_flagged": true,
+        "model_function": "vulnerable_function",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only",
+        "hybrid_score": 0.7,
+        "hybrid_risk_level": "HIGH"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void vulnerable_function(char* user_input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[10];"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "// VULNERABLE: No bounds checking"
+      },
+      {
+        "line": 7,
+        "importance": 0.95,
+        "code": "strcpy(buffer, user_input);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "printf(\"Buffer: %s\\n\", buffer);"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 11,
+        "importance": 0.6,
+        "code": "int main(int argc, char* argv[]) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.2,
+        "code": "if (argc < 2) {"
+      },
+      {
+        "line": 13,
+        "importance": 0.6,
+        "code": "printf(\"Usage: %s <input>\\n\", argv[0]);"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 1;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.6,
+        "code": "vulnerable_function(argv[1]);"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": "}"
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261209-4B9809",
+    "file_name": "test_overflow.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 0.02,
+    "timestamp": "2026-12-09T14:52:37.471017",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "strcpy(buffer, input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.054,
+        "devign_flagged": false,
+        "model_function": "copy_name",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only",
+        "hybrid_score": 0.7,
+        "hybrid_risk_level": "HIGH"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void copy_name(char *input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[16];"
+      },
+      {
+        "line": 6,
+        "importance": 0.95,
+        "code": "strcpy(buffer, input);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"Hello, %s\\n\", buffer);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char *argv[]) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.2,
+        "code": "if (argc > 1) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "copy_name(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261209-4B9809-L6",
+        "file_line": 6,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "sym_input_0",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "buffer",
+            "type": "byte[16]",
+            "constraints": "concrete value assigned by KLEE (16 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void copy_name(char *input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[16];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "strcpy(buffer, input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13357\nState: 2\nStack: \n\t#000013357 in strcpy(s1=132536934264832, s2=132553040392192) at libc/string/strcpy.c:27\n\t#100008796 in copy_name(input=132553040392192) at /work/harness.c:10\n\t#200008845 in __klee_"
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261209-2CE43D",
+    "file_name": "test_overflow.c",
+    "scan_mode": "standard",
+    "status": "completed",
+    "processing_time": 301.82,
+    "timestamp": "2026-12-09T14:11:47.560231",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "strcpy(buffer, input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.038,
+        "devign_flagged": false,
+        "model_function": "copy_name",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only",
+        "hybrid_score": 0.7,
+        "hybrid_risk_level": "HIGH"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void copy_name(char *input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[16];"
+      },
+      {
+        "line": 6,
+        "importance": 0.95,
+        "code": "strcpy(buffer, input);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"Hello, %s\\n\", buffer);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char *argv[]) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.2,
+        "code": "if (argc > 1) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "copy_name(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261209-2CE43D-L6",
+        "file_line": 6,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "sym_input_0",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "buffer",
+            "type": "byte[16]",
+            "constraints": "concrete value assigned by KLEE (16 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void copy_name(char *input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[16];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "strcpy(buffer, input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13357\nState: 2\nStack: \n\t#000013357 in strcpy(s1=123094686695424, s2=123110792822784) at libc/string/strcpy.c:27\n\t#100008796 in copy_name(input=123110792822784) at /work/harness.c:10\n\t#200008845 in __klee_"
+      }
+    ]
+  },
+  {
+    "scan_id": "SCAN-20261209-6FD3D5",
+    "file_name": "test_overflow.c",
+    "scan_mode": "standard",
+    "status": "completed",
+    "processing_time": 199.14,
+    "timestamp": "2026-12-09T14:11:47.921268",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "strcpy(buffer, input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.054,
+        "devign_flagged": false,
+        "model_function": "copy_name",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only",
+        "hybrid_score": 0.7,
+        "hybrid_risk_level": "HIGH"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void copy_name(char *input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[16];"
+      },
+      {
+        "line": 6,
+        "importance": 0.95,
+        "code": "strcpy(buffer, input);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"Hello, %s\\n\", buffer);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char *argv[]) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.2,
+        "code": "if (argc > 1) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "copy_name(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261209-6FD3D5-L6",
+        "file_line": 6,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "sym_input_0",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "buffer",
+            "type": "byte[16]",
+            "constraints": "concrete value assigned by KLEE (16 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void copy_name(char *input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[16];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "strcpy(buffer, input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13357\nState: 2\nStack: \n\t#000013357 in strcpy(s1=139062031413248, s2=139078137540608) at libc/string/strcpy.c:27\n\t#100008796 in copy_name(input=139078137540608) at /work/harness.c:10\n\t#200008845 in __klee_"
+      }
+    ]
+  },
+  {
+    "scan_id": "SCAN-20261209-C58499",
+    "file_name": "tc_sample.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 61.37,
+    "timestamp": "2026-12-09T04:48:38.228348",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 2,
+        "code": "void f(char*s){ char b[8]; strcpy(b,s); }",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.598,
+        "devign_flagged": true,
+        "model_function": "f",
+        "model_probability": 0.704,
+        "model_flagged": true,
+        "evidence": "both",
+        "hybrid_score": 0.911,
+        "hybrid_risk_level": "CRITICAL"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.95,
+        "code": "void f(char*s){ char b[8]; strcpy(b,s); }"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261206-63ED84",
+    "file_name": "test_juliet_style.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 0.02,
+    "timestamp": "2026-12-06T11:31:06.955646",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 34,
+        "code": "strcpy(data, source);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.024,
+        "devign_flagged": false,
+        "model_function": "CWE121_Stack_Based_Buffer_Overflow__char_declare_cpy_01_bad",
+        "model_probability": 1.0,
+        "model_flagged": true,
+        "evidence": "both",
+        "hybrid_score": 1.0,
+        "hybrid_risk_level": "CRITICAL"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": "void CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_loop_01_bad()"
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "char * data;"
+      },
+      {
+        "line": 7,
+        "importance": 0.4,
+        "code": "char dataBadBuffer[50];"
+      },
+      {
+        "line": 8,
+        "importance": 0.4,
+        "code": "char dataGoodBuffer[100];"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "data = dataBadBuffer;"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "data[0] = '\\0';"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "size_t i;"
+      },
+      {
+        "line": 13,
+        "importance": 0.4,
+        "code": "char source[100];"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "memset(source, 'C', 100-1);"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "source[100-1] = '\\0';"
+      },
+      {
+        "line": 16,
+        "importance": 0.2,
+        "code": "for (i = 0; i < 100; i++)"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": "data[i] = source[i];"
+      },
+      {
+        "line": 19,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 20,
+        "importance": 0.0,
+        "code": "data[100-1] = '\\0';"
+      },
+      {
+        "line": 21,
+        "importance": 0.0,
+        "code": "printf(\"%s\\n\", data);"
+      },
+      {
+        "line": 22,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 23,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 24,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 25,
+        "importance": 0.0,
+        "code": "void CWE121_Stack_Based_Buffer_Overflow__char_declare_cpy_01_bad()"
+      },
+      {
+        "line": 26,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 27,
+        "importance": 0.0,
+        "code": "char * data;"
+      },
+      {
+        "line": 28,
+        "importance": 0.4,
+        "code": "char dataBadBuffer[10];"
+      },
+      {
+        "line": 29,
+        "importance": 0.4,
+        "code": "char dataGoodBuffer[10+1];"
+      },
+      {
+        "line": 30,
+        "importance": 0.0,
+        "code": "data = dataBadBuffer;"
+      },
+      {
+        "line": 31,
+        "importance": 0.0,
+        "code": "data[0] = '\\0';"
+      },
+      {
+        "line": 32,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 33,
+        "importance": 0.4,
+        "code": "char source[10+1] = \"AAAAAAAAAA\";"
+      },
+      {
+        "line": 34,
+        "importance": 0.95,
+        "code": "strcpy(data, source);"
+      },
+      {
+        "line": 35,
+        "importance": 0.0,
+        "code": "printf(\"%s\\n\", data);"
+      },
+      {
+        "line": 36,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 37,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 38,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 39,
+        "importance": 0.0,
+        "code": "int main()"
+      },
+      {
+        "line": 40,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 41,
+        "importance": 0.0,
+        "code": "CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_loop_01_bad();"
+      },
+      {
+        "line": 42,
+        "importance": 0.0,
+        "code": "CWE121_Stack_Based_Buffer_Overflow__char_declare_cpy_01_bad();"
+      },
+      {
+        "line": 43,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 44,
+        "importance": 0.0,
+        "code": "}"
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261206-63ED84-L34",
+        "file_line": 34,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "dataBadBuffer",
+            "type": "byte[10]",
+            "constraints": "concrete value assigned by KLEE (10 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 25,
+            "code": "void CWE121_Stack_Based_Buffer_Overflow__char_declare_cpy_01_bad()",
+            "is_vulnerable": false
+          },
+          {
+            "line": 27,
+            "code": "char * data;",
+            "is_vulnerable": false
+          },
+          {
+            "line": 28,
+            "code": "char dataBadBuffer[10];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 29,
+            "code": "char dataGoodBuffer[10+1];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 30,
+            "code": "data = dataBadBuffer;",
+            "is_vulnerable": false
+          },
+          {
+            "line": 31,
+            "code": "data[0] = '\\0';",
+            "is_vulnerable": false
+          },
+          {
+            "line": 33,
+            "code": "char source[10+1] = \"AAAAAAAAAA\";",
+            "is_vulnerable": false
+          },
+          {
+            "line": 34,
+            "code": "strcpy(data, source);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13390\nState: 2\nStack: \n\t#000013390 in strcpy(s1=129179640516608, s2=129181788000256) at libc/string/strcpy.c:27\n\t#100008859 in CWE121_Stack_Based_Buffer_Overflow__char_declare_cpy_01_bad() at /work/harnes"
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261206-94B9AC",
+    "file_name": "test_juliet_style.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 14.9,
+    "timestamp": "2026-12-06T11:05:47.726377",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 34,
+        "code": "strcpy(data, source);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.024,
+        "devign_flagged": false,
+        "model_function": "CWE121_Stack_Based_Buffer_Overflow__char_declare_cpy_01_bad",
+        "model_probability": 1.0,
+        "model_flagged": true,
+        "evidence": "both",
+        "hybrid_score": 1.0,
+        "hybrid_risk_level": "CRITICAL"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": "void CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_loop_01_bad()"
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "char * data;"
+      },
+      {
+        "line": 7,
+        "importance": 0.4,
+        "code": "char dataBadBuffer[50];"
+      },
+      {
+        "line": 8,
+        "importance": 0.4,
+        "code": "char dataGoodBuffer[100];"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "data = dataBadBuffer;"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "data[0] = '\\0';"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "size_t i;"
+      },
+      {
+        "line": 13,
+        "importance": 0.4,
+        "code": "char source[100];"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "memset(source, 'C', 100-1);"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "source[100-1] = '\\0';"
+      },
+      {
+        "line": 16,
+        "importance": 0.2,
+        "code": "for (i = 0; i < 100; i++)"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": "data[i] = source[i];"
+      },
+      {
+        "line": 19,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 20,
+        "importance": 0.0,
+        "code": "data[100-1] = '\\0';"
+      },
+      {
+        "line": 21,
+        "importance": 0.0,
+        "code": "printf(\"%s\\n\", data);"
+      },
+      {
+        "line": 22,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 23,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 24,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 25,
+        "importance": 0.0,
+        "code": "void CWE121_Stack_Based_Buffer_Overflow__char_declare_cpy_01_bad()"
+      },
+      {
+        "line": 26,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 27,
+        "importance": 0.0,
+        "code": "char * data;"
+      },
+      {
+        "line": 28,
+        "importance": 0.4,
+        "code": "char dataBadBuffer[10];"
+      },
+      {
+        "line": 29,
+        "importance": 0.4,
+        "code": "char dataGoodBuffer[10+1];"
+      },
+      {
+        "line": 30,
+        "importance": 0.0,
+        "code": "data = dataBadBuffer;"
+      },
+      {
+        "line": 31,
+        "importance": 0.0,
+        "code": "data[0] = '\\0';"
+      },
+      {
+        "line": 32,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 33,
+        "importance": 0.4,
+        "code": "char source[10+1] = \"AAAAAAAAAA\";"
+      },
+      {
+        "line": 34,
+        "importance": 0.95,
+        "code": "strcpy(data, source);"
+      },
+      {
+        "line": 35,
+        "importance": 0.0,
+        "code": "printf(\"%s\\n\", data);"
+      },
+      {
+        "line": 36,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 37,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 38,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 39,
+        "importance": 0.0,
+        "code": "int main()"
+      },
+      {
+        "line": 40,
+        "importance": 0.0,
+        "code": "{"
+      },
+      {
+        "line": 41,
+        "importance": 0.0,
+        "code": "CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_loop_01_bad();"
+      },
+      {
+        "line": 42,
+        "importance": 0.0,
+        "code": "CWE121_Stack_Based_Buffer_Overflow__char_declare_cpy_01_bad();"
+      },
+      {
+        "line": 43,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 44,
+        "importance": 0.0,
+        "code": "}"
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261206-94B9AC-L34",
+        "file_line": 34,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "dataBadBuffer",
+            "type": "byte[10]",
+            "constraints": "concrete value assigned by KLEE (10 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 25,
+            "code": "void CWE121_Stack_Based_Buffer_Overflow__char_declare_cpy_01_bad()",
+            "is_vulnerable": false
+          },
+          {
+            "line": 27,
+            "code": "char * data;",
+            "is_vulnerable": false
+          },
+          {
+            "line": 28,
+            "code": "char dataBadBuffer[10];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 29,
+            "code": "char dataGoodBuffer[10+1];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 30,
+            "code": "data = dataBadBuffer;",
+            "is_vulnerable": false
+          },
+          {
+            "line": 31,
+            "code": "data[0] = '\\0';",
+            "is_vulnerable": false
+          },
+          {
+            "line": 33,
+            "code": "char source[10+1] = \"AAAAAAAAAA\";",
+            "is_vulnerable": false
+          },
+          {
+            "line": 34,
+            "code": "strcpy(data, source);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13390\nState: 2\nStack: \n\t#000013390 in strcpy(s1=129929757470720, s2=129931904954368) at libc/string/strcpy.c:27\n\t#100008859 in CWE121_Stack_Based_Buffer_Overflow__char_declare_cpy_01_bad() at /work/harnes"
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261206-A60337",
+    "file_name": "test_overflow.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 45.62,
+    "timestamp": "2026-12-06T10:48:20.920565",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "strcpy(buffer, input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.047,
+        "devign_flagged": false,
+        "model_function": "copy_name",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only",
+        "hybrid_score": 0.7,
+        "hybrid_risk_level": "HIGH"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void copy_name(char *input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[16];"
+      },
+      {
+        "line": 6,
+        "importance": 0.95,
+        "code": "strcpy(buffer, input);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"Hello, %s\\n\", buffer);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char *argv[]) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.2,
+        "code": "if (argc > 1) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "copy_name(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261206-A60337-L6",
+        "file_line": 6,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "sym_input_0",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "buffer",
+            "type": "byte[16]",
+            "constraints": "concrete value assigned by KLEE (16 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void copy_name(char *input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[16];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "strcpy(buffer, input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13357\nState: 2\nStack: \n\t#000013357 in strcpy(s1=132277933617152, s2=132294039744512) at libc/string/strcpy.c:27\n\t#100008796 in copy_name(input=132294039744512) at /work/harness.c:10\n\t#200008845 in __klee_"
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261206-0B63BA",
+    "file_name": "test_overflow.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 17.88,
+    "timestamp": "2026-12-06T10:34:17.447331",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "strcpy(buffer, input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.043,
+        "devign_flagged": false,
+        "model_function": "copy_name",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only",
+        "hybrid_score": 0.7,
+        "hybrid_risk_level": "HIGH"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void copy_name(char *input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[16];"
+      },
+      {
+        "line": 6,
+        "importance": 0.95,
+        "code": "strcpy(buffer, input);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"Hello, %s\\n\", buffer);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char *argv[]) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.2,
+        "code": "if (argc > 1) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "copy_name(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261206-0B63BA-L6",
+        "file_line": 6,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "sym_input_0",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "buffer",
+            "type": "byte[16]",
+            "constraints": "concrete value assigned by KLEE (16 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void copy_name(char *input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[16];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "strcpy(buffer, input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13357\nState: 2\nStack: \n\t#000013357 in strcpy(s1=123836995461120, s2=123853101588480) at libc/string/strcpy.c:27\n\t#100008796 in copy_name(input=123853101588480) at /work/harness.c:10\n\t#200008845 in __klee_"
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261206-794CC3",
+    "file_name": "test_overflow.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-12-06T10:13:20.993209",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "strcpy(buffer, input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match",
+        "devign_probability": null,
+        "devign_flagged": null,
+        "model_function": null,
+        "model_probability": null,
+        "model_flagged": null,
+        "evidence": "rules_only",
+        "hybrid_score": 1.0,
+        "hybrid_risk_level": "CRITICAL"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void copy_name(char *input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[16];"
+      },
+      {
+        "line": 6,
+        "importance": 0.95,
+        "code": "strcpy(buffer, input);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"Hello, %s\\n\", buffer);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char *argv[]) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.2,
+        "code": "if (argc > 1) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "copy_name(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261206-794CC3-L6",
+        "file_line": 6,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "sym_input_0",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "buffer",
+            "type": "byte[16]",
+            "constraints": "concrete value assigned by KLEE (16 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void copy_name(char *input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[16];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "strcpy(buffer, input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13357\nState: 2\nStack: \n\t#000013357 in strcpy(s1=135564968681472, s2=135581074808832) at libc/string/strcpy.c:27\n\t#100008796 in copy_name(input=135581074808832) at /work/harness.c:10\n\t#200008845 in __klee_"
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261206-07573E",
+    "file_name": "test_overflow.c",
+    "scan_mode": "standard",
+    "status": "completed",
+    "processing_time": 0.6,
+    "timestamp": "2026-12-06T10:11:24.910423",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "strcpy(buffer, input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match",
+        "devign_probability": null,
+        "devign_flagged": null,
+        "model_function": null,
+        "model_probability": null,
+        "model_flagged": null,
+        "evidence": "rules_only",
+        "hybrid_score": 1.0,
+        "hybrid_risk_level": "CRITICAL"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void copy_name(char *input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[16];"
+      },
+      {
+        "line": 6,
+        "importance": 0.95,
+        "code": "strcpy(buffer, input);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"Hello, %s\\n\", buffer);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char *argv[]) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.2,
+        "code": "if (argc > 1) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "copy_name(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261206-07573E-L6",
+        "file_line": 6,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Potential",
+        "confidence": 0.8,
+        "concrete_input": null,
+        "path_constraints": [
+          "Static reachability: line 6 executes whenever its containing function is called with attacker-influenced data."
+        ],
+        "symbolic_variables": [],
+        "dynamic_test_result": null,
+        "execution_path": [],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "KLEE execution could not complete: Compilation to LLVM bitcode failed. Compile log: failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot f KLEE log:  | 'Buffer Overflow' is not yet backed by a dedicated symbolic-execution harness in this build, so this is a static-analysis estimate (Module 2 confidence carried forward), not a KLEE-confirmed result."
+      }
+    ]
+  },
+  {
+    "scan_id": "SCAN-20261205-EA89FC",
+    "file_name": "test_overflow.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 42.22,
+    "timestamp": "2026-12-05T12:42:42.481041",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "strcpy(buffer, input);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.052,
+        "devign_flagged": false,
+        "model_function": "copy_name",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 4,
+        "importance": 0.6,
+        "code": "void copy_name(char *input) {"
+      },
+      {
+        "line": 5,
+        "importance": 0.4,
+        "code": "char buffer[16];"
+      },
+      {
+        "line": 6,
+        "importance": 0.95,
+        "code": "strcpy(buffer, input);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"Hello, %s\\n\", buffer);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char *argv[]) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.2,
+        "code": "if (argc > 1) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "copy_name(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261205-EA89FC-L6",
+        "file_line": 6,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "sym_input_0",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "buffer",
+            "type": "byte[16]",
+            "constraints": "concrete value assigned by KLEE (16 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 4,
+            "code": "void copy_name(char *input) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "char buffer[16];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 6,
+            "code": "strcpy(buffer, input);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/string/strcpy.c\nLine: 27\nassembly.ll line: 13357\nState: 2\nStack: \n\t#000013357 in strcpy(s1=134977232175104, s2=134993338302464) at libc/string/strcpy.c:27\n\t#100008796 in copy_name(input=134993338302464) at /work/harness.c:10\n\t#200008845 in __klee_"
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261204-3D9BC5",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 10.41,
+    "timestamp": "2026-12-04T19:34:44.544309",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "devign_probability": 0.005,
+        "devign_flagged": false,
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261204-2612C6",
+    "file_name": "demo_gets.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 9.69,
+    "timestamp": "2026-12-04T16:29:02.687302",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261204-2612C6-L5",
+        "file_line": 5,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "line",
+            "type": "byte[32]",
+            "constraints": "concrete value assigned by KLEE (32 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 3,
+            "code": "void readLine(void) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 4,
+            "code": "char line[32];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "gets(line);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/stdio/gets.c\nLine: 28\nassembly.ll line: 12841\nState: 2\nStack: \n\t#000012841 in gets(s=134012295184384) at libc/stdio/gets.c:28\n\t#100008797 in readLine() at /work/harness.c:10\n\t#200008817 in __klee_posix_wrapped_main() at /work/harness.c:21\n\t#300007"
+      }
+    ],
+    "patch_generation_status": "completed",
+    "patches_generated_for": 1
+  },
+  {
+    "scan_id": "SCAN-20261204-BF6E93",
+    "file_name": "demo_gets.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-12-04T16:20:09.227662",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261204-BF6E93-L5",
+        "file_line": 5,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "line",
+            "type": "byte[32]",
+            "constraints": "concrete value assigned by KLEE (32 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 3,
+            "code": "void readLine(void) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 4,
+            "code": "char line[32];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "gets(line);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/stdio/gets.c\nLine: 28\nassembly.ll line: 12841\nState: 2\nStack: \n\t#000012841 in gets(s=136387082846208) at libc/stdio/gets.c:28\n\t#100008797 in readLine() at /work/harness.c:10\n\t#200008817 in __klee_posix_wrapped_main() at /work/harness.c:21\n\t#300007"
+      }
+    ],
+    "patch_generation_status": "not_implemented_yet"
+  },
+  {
+    "scan_id": "SCAN-20261204-76A9E3",
+    "file_name": "demo_gets.c",
+    "scan_mode": "standard",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-12-04T16:17:11.211606",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261204-76A9E3-L5",
+        "file_line": 5,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Potential",
+        "confidence": 0.8,
+        "concrete_input": null,
+        "path_constraints": [
+          "Static reachability: line 5 executes whenever its containing function is called with attacker-influenced data."
+        ],
+        "symbolic_variables": [],
+        "dynamic_test_result": null,
+        "execution_path": [],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "KLEE execution could not complete: Compilation to LLVM bitcode failed. Compile log: failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot f KLEE log:  | 'Buffer Overflow' is not yet backed by a dedicated symbolic-execution harness in this build, so this is a static-analysis estimate (Module 2 confidence carried forward), not a KLEE-confirmed result."
+      }
+    ]
+  },
+  {
+    "scan_id": "SCAN-20261204-B2B0DF",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 8.7,
+    "timestamp": "2026-12-04T16:15:22.434652",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261204-243C69",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-12-04T16:12:10.171881",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261204-0F200B",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-12-04T16:10:11.237752",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261204-2DF095",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-12-04T16:07:35.723940",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261204-A2E6E5",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-12-04T16:04:38.352533",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261204-BD74C0",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 33.7,
+    "timestamp": "2026-12-04T15:56:01.759530",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261204-E3E5E5",
+    "file_name": "demo_gets.c",
+    "scan_mode": "standard",
+    "status": "completed",
+    "processing_time": 74.17,
+    "timestamp": "2026-12-04T10:02:40.075273",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261204-E3E5E5-L5",
+        "file_line": 5,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "line",
+            "type": "byte[32]",
+            "constraints": "concrete value assigned by KLEE (32 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 3,
+            "code": "void readLine(void) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 4,
+            "code": "char line[32];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "gets(line);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/stdio/gets.c\nLine: 28\nassembly.ll line: 12841\nState: 2\nStack: \n\t#000012841 in gets(s=133604518658048) at libc/stdio/gets.c:28\n\t#100008797 in readLine() at /work/harness.c:10\n\t#200008817 in __klee_posix_wrapped_main() at /work/harness.c:21\n\t#300007"
+      }
+    ]
+  },
+  {
+    "scan_id": "SCAN-20261129-E339B2",
+    "file_name": "demo_gets.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-11-29T14:20:31.990348",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261129-E339B2-L5",
+        "file_line": 5,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "line",
+            "type": "byte[32]",
+            "constraints": "concrete value assigned by KLEE (32 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 3,
+            "code": "void readLine(void) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 4,
+            "code": "char line[32];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "gets(line);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/stdio/gets.c\nLine: 28\nassembly.ll line: 12841\nState: 2\nStack: \n\t#000012841 in gets(s=123251701317632) at libc/stdio/gets.c:28\n\t#100008797 in readLine() at /work/harness.c:10\n\t#200008817 in __klee_posix_wrapped_main() at /work/harness.c:21\n\t#300007"
+      }
+    ],
+    "patch_generation_status": "not_implemented_yet"
+  },
+  {
+    "scan_id": "SCAN-20261129-5DA930",
+    "file_name": "demo_gets.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-11-29T13:55:12.530147",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261129-5DA930-L5",
+        "file_line": 5,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "line",
+            "type": "byte[32]",
+            "constraints": "concrete value assigned by KLEE (32 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 3,
+            "code": "void readLine(void) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 4,
+            "code": "char line[32];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "gets(line);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/stdio/gets.c\nLine: 28\nassembly.ll line: 12841\nState: 2\nStack: \n\t#000012841 in gets(s=124795756740608) at libc/stdio/gets.c:28\n\t#100008797 in readLine() at /work/harness.c:10\n\t#200008817 in __klee_posix_wrapped_main() at /work/harness.c:21\n\t#300007"
+      }
+    ],
+    "patch_generation_status": "not_implemented_yet"
+  },
+  {
+    "scan_id": "SCAN-20261129-2E9108",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-11-29T13:54:53.588703",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261129-19A887",
+    "file_name": "demo_gets.c",
+    "scan_mode": "deep",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-11-29T13:49:21.346709",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0",
+    "validation_results": [
+      {
+        "vulnerability_id": "VUL-SCAN-20261129-19A887-L5",
+        "file_line": 5,
+        "vulnerability_type": "Buffer Overflow",
+        "exploitability_status": "Exploitable",
+        "confidence": 0.97,
+        "concrete_input": {
+          "description": "Input generated by KLEE to trigger: Out-of-bounds memory access",
+          "length_bytes": 4,
+          "value": "\\x00\\x00\\x00\\x00",
+          "generated_by": "KLEE Symbolic Execution Engine (STP solver)"
+        },
+        "path_constraints": [
+          "Execution reached the vulnerable call with a value violating memory bounds",
+          "KLEE error class: ptr"
+        ],
+        "symbolic_variables": [
+          {
+            "variable": "n_args",
+            "type": "byte[4]",
+            "constraints": "concrete value assigned by KLEE (4 bytes)"
+          },
+          {
+            "variable": "stdin",
+            "type": "byte[64]",
+            "constraints": "concrete value assigned by KLEE (64 bytes)"
+          },
+          {
+            "variable": "stdin_stat",
+            "type": "byte[144]",
+            "constraints": "concrete value assigned by KLEE (144 bytes)"
+          },
+          {
+            "variable": "line",
+            "type": "byte[32]",
+            "constraints": "concrete value assigned by KLEE (32 bytes)"
+          }
+        ],
+        "dynamic_test_result": "Program exited with non-zero status 1 when replayed natively (no crash signal, but abnormal exit).",
+        "execution_path": [
+          {
+            "line": 3,
+            "code": "void readLine(void) {",
+            "is_vulnerable": false
+          },
+          {
+            "line": 4,
+            "code": "char line[32];",
+            "is_vulnerable": false
+          },
+          {
+            "line": 5,
+            "code": "gets(line);",
+            "is_vulnerable": true
+          }
+        ],
+        "engine": "KLEE 3.2 Symbolic Execution",
+        "analysis_notes": "Out-of-bounds memory access. KLEE detail: Error: memory error: out of bound pointer\nFile: libc/stdio/gets.c\nLine: 28\nassembly.ll line: 12841\nState: 2\nStack: \n\t#000012841 in gets(s=139063650680832) at libc/stdio/gets.c:28\n\t#100008797 in readLine() at /work/harness.c:10\n\t#200008817 in __klee_posix_wrapped_main() at /work/harness.c:21\n\t#300007"
+      }
+    ],
+    "patch_generation_status": "not_implemented_yet"
+  },
+  {
+    "scan_id": "SCAN-20261129-B860AE",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 0.0,
+    "timestamp": "2026-11-29T13:35:21.221074",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261129-8B9763",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 37.55,
+    "timestamp": "2026-11-29T12:36:58.849240",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261128-43BA1A",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 31.9,
+    "timestamp": "2026-11-28T14:07:34.001955",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261128-90A1F2",
+    "file_name": "demo_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 74.25,
+    "timestamp": "2026-11-28T10:31:59.811197",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 5,
+        "code": "gets(line);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "readLine",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "void readLine(void) {"
+      },
+      {
+        "line": 4,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 5,
+        "importance": 0.98,
+        "code": "gets(line);"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": "printf(\"You typed: %s\\n\", line);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "readLine();"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-89CA37",
+    "file_name": "ff_043_fmt_printf.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 2.63,
+    "timestamp": "2026-11-27T18:18:19.837429",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 8,
+        "code": "printf(src);",
+        "vulnerability_type": "Format String",
+        "confidence_score": 0.82,
+        "suggested_fix": "Use a constant format string, e.g. printf(\"%s\", value)",
+        "function": "printf",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "load_entry",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static int clamp(int v) { return v < 0 ? 0 : v; }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "void load_entry(const char *src) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.82,
+        "code": "printf(src);"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "printf(\"\\n\");"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "(void)clamp(3);"
+      },
+      {
+        "line": 14,
+        "importance": 0.6,
+        "code": "if (argc > 1) load_entry(argv[1]);"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-0078E2",
+    "file_name": "ff_042_memcpy.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 2.94,
+    "timestamp": "2026-11-27T18:14:19.147807",
+    "total_vulnerabilities": 2,
+    "vulnerabilities": [
+      {
+        "line": 9,
+        "code": "memcpy(out, text, n);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 0.92,
+        "suggested_fix": "Ensure destination is large enough",
+        "function": "memcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "update_title",
+        "model_probability": 0.713,
+        "model_flagged": true,
+        "evidence": "both"
+      },
+      {
+        "line": 15,
+        "code": "if (argc > 1) update_title(argv[1], (int)strlen(argv[1]));",
+        "vulnerability_type": "Info",
+        "confidence_score": 0.32,
+        "suggested_fix": "Ensure string is null-terminated",
+        "function": "strlen",
+        "risk_level": "LOW",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "main",
+        "model_probability": 0.751,
+        "model_flagged": true,
+        "evidence": "both"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static int clamp(int v) { return v < 0 ? 0 : v; }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "void update_title(const char *text, int n) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.4,
+        "code": "char out[8];"
+      },
+      {
+        "line": 9,
+        "importance": 0.85,
+        "code": "memcpy(out, text, n);"
+      },
+      {
+        "line": 10,
+        "importance": 0.4,
+        "code": "printf(\"%c\\n\", out[0]);"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 13,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "(void)clamp(3);"
+      },
+      {
+        "line": 15,
+        "importance": 0.6,
+        "code": "if (argc > 1) update_title(argv[1], (int)strlen(argv[1]));"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-60EF14",
+    "file_name": "ff_041_scanf.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 2.44,
+    "timestamp": "2026-11-27T18:09:45.394998",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 7,
+        "code": "scanf(\"%s\", tmp);",
+        "vulnerability_type": "Format String",
+        "confidence_score": 0.82,
+        "suggested_fix": "Limit input size with format specifiers",
+        "function": "scanf",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "parse_name",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "void parse_name(void) {"
+      },
+      {
+        "line": 6,
+        "importance": 0.4,
+        "code": "char tmp[24];"
+      },
+      {
+        "line": 7,
+        "importance": 0.75,
+        "code": "scanf(\"%s\", tmp);"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "printf(\"hello %s\\n\", tmp);"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "parse_name();"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-EA4F46",
+    "file_name": "ff_040_gets.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 5.56,
+    "timestamp": "2026-11-27T18:04:46.970874",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 9,
+        "code": "gets(msg);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use fgets instead - gets is always unsafe",
+        "function": "gets",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "process_line",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static int clamp(int v) { return v < 0 ? 0 : v; }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "void process_line(void) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.4,
+        "code": "char msg[128];"
+      },
+      {
+        "line": 9,
+        "importance": 0.98,
+        "code": "gets(msg);"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "printf(\"got: %s\\n\", msg);"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "(void)clamp(3);"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "process_line();"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-EB73F7",
+    "file_name": "ff_039_sprintf.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 3.2,
+    "timestamp": "2026-11-27T17:59:47.528540",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 9,
+        "code": "sprintf(line, \"user-%d-%s\", id, arg);",
+        "vulnerability_type": "Format String",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use snprintf instead",
+        "function": "sprintf",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "set_label",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static void banner(void) { puts(\"start\"); }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "void set_label(const char *arg, int id) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.4,
+        "code": "char line[32];"
+      },
+      {
+        "line": 9,
+        "importance": 0.85,
+        "code": "sprintf(line, \"user-%d-%s\", id, arg);"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "puts(line);"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 13,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "banner();"
+      },
+      {
+        "line": 15,
+        "importance": 0.6,
+        "code": "if (argc > 1) set_label(argv[1], 7);"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-D4C5C6",
+    "file_name": "ff_038_strcat.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 4.69,
+    "timestamp": "2026-11-27T17:54:38.344089",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 9,
+        "code": "strcat(line, s);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 0.97,
+        "suggested_fix": "Use strncat instead",
+        "function": "strcat",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "update_title",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static int clamp(int v) { return v < 0 ? 0 : v; }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "void update_title(const char *s) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.4,
+        "code": "char line[64] = \"id:\";"
+      },
+      {
+        "line": 9,
+        "importance": 0.9,
+        "code": "strcat(line, s);"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "printf(\"%s\\n\", line);"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 13,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "(void)clamp(3);"
+      },
+      {
+        "line": 15,
+        "importance": 0.6,
+        "code": "if (argc > 1) update_title(argv[1]);"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-2686AE",
+    "file_name": "ff_037_strcpy.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 3.08,
+    "timestamp": "2026-11-27T17:47:48.079725",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 9,
+        "code": "strcpy(tmp, value);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Use strncpy or strlcpy instead",
+        "function": "strcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "read_field",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static void banner(void) { puts(\"start\"); }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "void read_field(const char *value) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.4,
+        "code": "char tmp[24];"
+      },
+      {
+        "line": 9,
+        "importance": 0.95,
+        "code": "strcpy(tmp, value);"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "printf(\"%s\\n\", tmp);"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 13,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "banner();"
+      },
+      {
+        "line": 15,
+        "importance": 0.6,
+        "code": "if (argc > 1) read_field(argv[1]);"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-B2A722",
+    "file_name": "ff_036_double_free.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 3.78,
+    "timestamp": "2026-11-27T17:43:03.618118",
+    "total_vulnerabilities": 3,
+    "vulnerabilities": [
+      {
+        "line": 12,
+        "code": "free(ptr);",
+        "vulnerability_type": "Use-After-Free",
+        "confidence_score": 0.62,
+        "suggested_fix": "Set pointer to NULL after free()",
+        "function": "free",
+        "risk_level": "HIGH",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "apply_cmd",
+        "model_probability": 1.0,
+        "model_flagged": true,
+        "evidence": "both"
+      },
+      {
+        "line": 13,
+        "code": "if (flag) free(ptr);",
+        "vulnerability_type": "Use-After-Free",
+        "confidence_score": 0.62,
+        "suggested_fix": "Set pointer to NULL after free()",
+        "function": "free",
+        "risk_level": "HIGH",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "apply_cmd",
+        "model_probability": 1.0,
+        "model_flagged": true,
+        "evidence": "both"
+      },
+      {
+        "line": 8,
+        "code": "char *ptr = (char *)malloc(8);",
+        "vulnerability_type": "Memory Management",
+        "confidence_score": 0.52,
+        "suggested_fix": "Check return value for NULL",
+        "function": "malloc",
+        "risk_level": "MEDIUM",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "apply_cmd",
+        "model_probability": 1.0,
+        "model_flagged": true,
+        "evidence": "both"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static int clamp(int v) { return v < 0 ? 0 : v; }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "void apply_cmd(int flag) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.5,
+        "code": "char *ptr = (char *)malloc(8);"
+      },
+      {
+        "line": 9,
+        "importance": 0.2,
+        "code": "if (!ptr) return;"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "ptr[0] = 'a';"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "ptr[1] = 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "free(ptr);"
+      },
+      {
+        "line": 13,
+        "importance": 0.6,
+        "code": "if (flag) free(ptr);"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 16,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "(void)clamp(3);"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": "apply_cmd(argc > 1);"
+      },
+      {
+        "line": 19,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 20,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 21,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 0,
+      "high": 2,
+      "medium": 1,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-A3F7B6",
+    "file_name": "ff_035_use_after_free.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 3.28,
+    "timestamp": "2026-11-27T17:38:41.731819",
+    "total_vulnerabilities": 2,
+    "vulnerabilities": [
+      {
+        "line": 12,
+        "code": "free(ptr);",
+        "vulnerability_type": "Use-After-Free",
+        "confidence_score": 0.62,
+        "suggested_fix": "Set pointer to NULL after free()",
+        "function": "free",
+        "risk_level": "HIGH",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "fill_record",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      },
+      {
+        "line": 8,
+        "code": "char *ptr = (char *)malloc(8);",
+        "vulnerability_type": "Memory Management",
+        "confidence_score": 0.52,
+        "suggested_fix": "Check return value for NULL",
+        "function": "malloc",
+        "risk_level": "MEDIUM",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "fill_record",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static void banner(void) { puts(\"start\"); }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "void fill_record(const char *text) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.5,
+        "code": "char *ptr = (char *)malloc(8);"
+      },
+      {
+        "line": 9,
+        "importance": 0.2,
+        "code": "if (!ptr) return;"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "strncpy(ptr, text, 8 - 1);"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "ptr[8 - 1] = 0;"
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "free(ptr);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "printf(\"%s\\n\", ptr);"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 16,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "banner();"
+      },
+      {
+        "line": 18,
+        "importance": 0.6,
+        "code": "if (argc > 1) fill_record(argv[1]);"
+      },
+      {
+        "line": 19,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 20,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 21,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 0,
+      "high": 1,
+      "medium": 1,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-E5D80C",
+    "file_name": "ff_034_int_overflow.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 5.09,
+    "timestamp": "2026-11-27T17:33:46.559448",
+    "total_vulnerabilities": 3,
+    "vulnerabilities": [
+      {
+        "line": 8,
+        "code": "int *mem = (int *)malloc(n * sizeof(int));",
+        "vulnerability_type": "Integer Overflow",
+        "confidence_score": 0.65,
+        "suggested_fix": "Check the multiplication for overflow before allocating (n > SIZE_MAX / sizeof(T)), or use calloc()",
+        "function": "malloc",
+        "risk_level": "HIGH",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "load_cfg",
+        "model_probability": 0.699,
+        "model_flagged": true,
+        "evidence": "both"
+      },
+      {
+        "line": 18,
+        "code": "if (r) { printf(\"%d\\n\", r[0]); free(r); }",
+        "vulnerability_type": "Use-After-Free",
+        "confidence_score": 0.62,
+        "suggested_fix": "Set pointer to NULL after free()",
+        "function": "free",
+        "risk_level": "HIGH",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "main",
+        "model_probability": 0.231,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      },
+      {
+        "line": 8,
+        "code": "int *mem = (int *)malloc(n * sizeof(int));",
+        "vulnerability_type": "Memory Management",
+        "confidence_score": 0.5,
+        "suggested_fix": "Check return value for NULL",
+        "function": "malloc",
+        "risk_level": "MEDIUM",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "load_cfg",
+        "model_probability": 0.699,
+        "model_flagged": true,
+        "evidence": "both"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static int twice(int v) { return v * 2; }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "int *load_cfg(int n) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.65,
+        "code": "int *mem = (int *)malloc(n * sizeof(int));"
+      },
+      {
+        "line": 9,
+        "importance": 0.2,
+        "code": "if (mem == NULL) return NULL;"
+      },
+      {
+        "line": 10,
+        "importance": 0.4,
+        "code": "for (int i = 0; i < n; i++) mem[i] = i;"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "return mem;"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 14,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "(void)twice(2);"
+      },
+      {
+        "line": 16,
+        "importance": 0.6,
+        "code": "int n = argc > 1 ? atoi(argv[1]) : 4;"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "int *r = load_cfg(n);"
+      },
+      {
+        "line": 18,
+        "importance": 0.6,
+        "code": "if (r) { printf(\"%d\\n\", r[0]); free(r); }"
+      },
+      {
+        "line": 19,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 20,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 21,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 0,
+      "high": 2,
+      "medium": 1,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-4C190E",
+    "file_name": "ff_033_malloc_null.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 2.59,
+    "timestamp": "2026-11-27T17:29:51.552165",
+    "total_vulnerabilities": 3,
+    "vulnerabilities": [
+      {
+        "line": 9,
+        "code": "arr[0] = n;",
+        "vulnerability_type": "Null Pointer Dereference",
+        "confidence_score": 0.72,
+        "suggested_fix": "Check the allocation result for NULL before using the pointer",
+        "function": "malloc",
+        "risk_level": "HIGH",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "load_cfg",
+        "model_probability": 0.071,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      },
+      {
+        "line": 17,
+        "code": "free(r);",
+        "vulnerability_type": "Use-After-Free",
+        "confidence_score": 0.62,
+        "suggested_fix": "Set pointer to NULL after free()",
+        "function": "free",
+        "risk_level": "HIGH",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "main",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      },
+      {
+        "line": 8,
+        "code": "int *arr = (int *)malloc(32 * sizeof(int));",
+        "vulnerability_type": "Memory Management",
+        "confidence_score": 0.5,
+        "suggested_fix": "Check return value for NULL",
+        "function": "malloc",
+        "risk_level": "MEDIUM",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "load_cfg",
+        "model_probability": 0.071,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static void banner(void) { puts(\"start\"); }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "int *load_cfg(int n) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.5,
+        "code": "int *arr = (int *)malloc(32 * sizeof(int));"
+      },
+      {
+        "line": 9,
+        "importance": 0.72,
+        "code": "arr[0] = n;"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "return arr;"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "banner();"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "int *r = load_cfg(4);"
+      },
+      {
+        "line": 16,
+        "importance": 0.4,
+        "code": "printf(\"%d\\n\", r[0]);"
+      },
+      {
+        "line": 17,
+        "importance": 0.6,
+        "code": "free(r);"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 19,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 20,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 0,
+      "high": 2,
+      "medium": 1,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-9CFC13",
+    "file_name": "ff_032_fmt_fprintf.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 2.77,
+    "timestamp": "2026-11-27T17:23:46.567310",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 8,
+        "code": "fprintf(stderr, value);",
+        "vulnerability_type": "Format String",
+        "confidence_score": 0.82,
+        "suggested_fix": "Use a constant format string, e.g. printf(\"%s\", value)",
+        "function": "fprintf",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "store_name",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static int twice(int v) { return v * 2; }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "void store_name(const char *value) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.82,
+        "code": "fprintf(stderr, value);"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": "fprintf(stderr, \"\\n\");"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "(void)twice(2);"
+      },
+      {
+        "line": 14,
+        "importance": 0.6,
+        "code": "if (argc > 1) store_name(argv[1]);"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-85893D",
+    "file_name": "ff_031_fmt_printf.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 1.8,
+    "timestamp": "2026-11-27T17:19:23.161799",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 6,
+        "code": "printf(arg);",
+        "vulnerability_type": "Format String",
+        "confidence_score": 0.82,
+        "suggested_fix": "Use a constant format string, e.g. printf(\"%s\", value)",
+        "function": "printf",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "update_title",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "void update_title(const char *arg) {"
+      },
+      {
+        "line": 6,
+        "importance": 0.82,
+        "code": "printf(arg);"
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "printf(\"\\n\");"
+      },
+      {
+        "line": 8,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 9,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 10,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 12,
+        "importance": 0.6,
+        "code": "if (argc > 1) update_title(argv[1]);"
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-F083BD",
+    "file_name": "ff_030_memcpy.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 6.4,
+    "timestamp": "2026-11-27T17:11:23.387399",
+    "total_vulnerabilities": 2,
+    "vulnerabilities": [
+      {
+        "line": 9,
+        "code": "memcpy(buf, input, n);",
+        "vulnerability_type": "Buffer Overflow",
+        "confidence_score": 1.0,
+        "suggested_fix": "Ensure destination is large enough",
+        "function": "memcpy",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "copy_user",
+        "model_probability": 0.985,
+        "model_flagged": true,
+        "evidence": "both"
+      },
+      {
+        "line": 15,
+        "code": "if (argc > 1) copy_user(argv[1], (int)strlen(argv[1]));",
+        "vulnerability_type": "Info",
+        "confidence_score": 0.32,
+        "suggested_fix": "Ensure string is null-terminated",
+        "function": "strlen",
+        "risk_level": "LOW",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "main",
+        "model_probability": 0.742,
+        "model_flagged": true,
+        "evidence": "both"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static void banner(void) { puts(\"start\"); }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.6,
+        "code": "void copy_user(const char *input, int n) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.4,
+        "code": "char buf[16];"
+      },
+      {
+        "line": 9,
+        "importance": 0.85,
+        "code": "memcpy(buf, input, n);"
+      },
+      {
+        "line": 10,
+        "importance": 0.4,
+        "code": "printf(\"%c\\n\", buf[0]);"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 13,
+        "importance": 0.6,
+        "code": "int main(int argc, char **argv) {"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "banner();"
+      },
+      {
+        "line": 15,
+        "importance": 0.6,
+        "code": "if (argc > 1) copy_user(argv[1], (int)strlen(argv[1]));"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  },
+  {
+    "scan_id": "SCAN-20261127-3B888B",
+    "file_name": "ff_029_scanf.c",
+    "scan_mode": "fast",
+    "status": "completed",
+    "processing_time": 10.41,
+    "timestamp": "2026-11-27T17:02:48.257860",
+    "total_vulnerabilities": 1,
+    "vulnerabilities": [
+      {
+        "line": 9,
+        "code": "scanf(\"%s\", msg);",
+        "vulnerability_type": "Format String",
+        "confidence_score": 0.82,
+        "suggested_fix": "Limit input size with format specifiers",
+        "function": "scanf",
+        "risk_level": "CRITICAL",
+        "detection_method": "Rule match + GraphGPS function score",
+        "model_function": "read_field",
+        "model_probability": 0.0,
+        "model_flagged": false,
+        "evidence": "rules_only"
+      }
+    ],
+    "heatmap": [
+      {
+        "line": 1,
+        "importance": 0.0,
+        "code": "#include <stdio.h>"
+      },
+      {
+        "line": 2,
+        "importance": 0.0,
+        "code": "#include <stdlib.h>"
+      },
+      {
+        "line": 3,
+        "importance": 0.0,
+        "code": "#include <string.h>"
+      },
+      {
+        "line": 4,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 5,
+        "importance": 0.0,
+        "code": "static int clamp(int v) { return v < 0 ? 0 : v; }"
+      },
+      {
+        "line": 6,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 7,
+        "importance": 0.0,
+        "code": "void read_field(void) {"
+      },
+      {
+        "line": 8,
+        "importance": 0.4,
+        "code": "char msg[8];"
+      },
+      {
+        "line": 9,
+        "importance": 0.75,
+        "code": "scanf(\"%s\", msg);"
+      },
+      {
+        "line": 10,
+        "importance": 0.0,
+        "code": "printf(\"hello %s\\n\", msg);"
+      },
+      {
+        "line": 11,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 12,
+        "importance": 0.0,
+        "code": ""
+      },
+      {
+        "line": 13,
+        "importance": 0.0,
+        "code": "int main(void) {"
+      },
+      {
+        "line": 14,
+        "importance": 0.0,
+        "code": "(void)clamp(3);"
+      },
+      {
+        "line": 15,
+        "importance": 0.0,
+        "code": "read_field();"
+      },
+      {
+        "line": 16,
+        "importance": 0.0,
+        "code": "return 0;"
+      },
+      {
+        "line": 17,
+        "importance": 0.0,
+        "code": "}"
+      },
+      {
+        "line": 18,
+        "importance": 0.0,
+        "code": ""
+      }
+    ],
+    "severity_breakdown": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "detection_engine": "GraphCodeBERT + Pattern Matching v2.0"
+  }
+]

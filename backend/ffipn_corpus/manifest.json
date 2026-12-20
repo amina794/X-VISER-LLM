@@ -1,0 +1,502 @@
+[
+ {
+  "file": "ff_001_strcpy.c",
+  "kind": "strcpy",
+  "function": "store_name"
+ },
+ {
+  "file": "ff_002_strcat.c",
+  "kind": "strcat",
+  "function": "update_title"
+ },
+ {
+  "file": "ff_003_sprintf.c",
+  "kind": "sprintf",
+  "function": "read_field"
+ },
+ {
+  "file": "ff_004_gets.c",
+  "kind": "gets",
+  "function": "save_path"
+ },
+ {
+  "file": "ff_005_scanf.c",
+  "kind": "scanf",
+  "function": "read_token"
+ },
+ {
+  "file": "ff_006_memcpy.c",
+  "kind": "memcpy",
+  "function": "build_msg"
+ },
+ {
+  "file": "ff_007_fmt_printf.c",
+  "kind": "fmt_printf",
+  "function": "handle_input"
+ },
+ {
+  "file": "ff_008_fmt_fprintf.c",
+  "kind": "fmt_fprintf",
+  "function": "update_title"
+ },
+ {
+  "file": "ff_009_malloc_null.c",
+  "kind": "malloc_null",
+  "function": "process_line"
+ },
+ {
+  "file": "ff_010_int_overflow.c",
+  "kind": "int_overflow",
+  "function": "make_buf"
+ },
+ {
+  "file": "ff_011_use_after_free.c",
+  "kind": "use_after_free",
+  "function": "read_field"
+ },
+ {
+  "file": "ff_012_double_free.c",
+  "kind": "double_free",
+  "function": "make_buf"
+ },
+ {
+  "file": "ff_013_strcpy.c",
+  "kind": "strcpy",
+  "function": "handle_input"
+ },
+ {
+  "file": "ff_014_strcat.c",
+  "kind": "strcat",
+  "function": "copy_user"
+ },
+ {
+  "file": "ff_015_sprintf.c",
+  "kind": "sprintf",
+  "function": "init_session"
+ },
+ {
+  "file": "ff_016_gets.c",
+  "kind": "gets",
+  "function": "read_field"
+ },
+ {
+  "file": "ff_017_scanf.c",
+  "kind": "scanf",
+  "function": "copy_user"
+ },
+ {
+  "file": "ff_018_memcpy.c",
+  "kind": "memcpy",
+  "function": "build_msg"
+ },
+ {
+  "file": "ff_019_fmt_printf.c",
+  "kind": "fmt_printf",
+  "function": "update_title"
+ },
+ {
+  "file": "ff_020_fmt_fprintf.c",
+  "kind": "fmt_fprintf",
+  "function": "process_line"
+ },
+ {
+  "file": "ff_021_malloc_null.c",
+  "kind": "malloc_null",
+  "function": "read_token"
+ },
+ {
+  "file": "ff_022_int_overflow.c",
+  "kind": "int_overflow",
+  "function": "read_token"
+ },
+ {
+  "file": "ff_023_use_after_free.c",
+  "kind": "use_after_free",
+  "function": "save_path"
+ },
+ {
+  "file": "ff_024_double_free.c",
+  "kind": "double_free",
+  "function": "handle_input"
+ },
+ {
+  "file": "ff_025_strcpy.c",
+  "kind": "strcpy",
+  "function": "handle_input"
+ },
+ {
+  "file": "ff_026_strcat.c",
+  "kind": "strcat",
+  "function": "update_title"
+ },
+ {
+  "file": "ff_027_sprintf.c",
+  "kind": "sprintf",
+  "function": "make_buf"
+ },
+ {
+  "file": "ff_028_gets.c",
+  "kind": "gets",
+  "function": "read_token"
+ },
+ {
+  "file": "ff_029_scanf.c",
+  "kind": "scanf",
+  "function": "read_field"
+ },
+ {
+  "file": "ff_030_memcpy.c",
+  "kind": "memcpy",
+  "function": "copy_user"
+ },
+ {
+  "file": "ff_031_fmt_printf.c",
+  "kind": "fmt_printf",
+  "function": "update_title"
+ },
+ {
+  "file": "ff_032_fmt_fprintf.c",
+  "kind": "fmt_fprintf",
+  "function": "store_name"
+ },
+ {
+  "file": "ff_033_malloc_null.c",
+  "kind": "malloc_null",
+  "function": "load_cfg"
+ },
+ {
+  "file": "ff_034_int_overflow.c",
+  "kind": "int_overflow",
+  "function": "load_cfg"
+ },
+ {
+  "file": "ff_035_use_after_free.c",
+  "kind": "use_after_free",
+  "function": "fill_record"
+ },
+ {
+  "file": "ff_036_double_free.c",
+  "kind": "double_free",
+  "function": "apply_cmd"
+ },
+ {
+  "file": "ff_037_strcpy.c",
+  "kind": "strcpy",
+  "function": "read_field"
+ },
+ {
+  "file": "ff_038_strcat.c",
+  "kind": "strcat",
+  "function": "update_title"
+ },
+ {
+  "file": "ff_039_sprintf.c",
+  "kind": "sprintf",
+  "function": "set_label"
+ },
+ {
+  "file": "ff_040_gets.c",
+  "kind": "gets",
+  "function": "process_line"
+ },
+ {
+  "file": "ff_041_scanf.c",
+  "kind": "scanf",
+  "function": "parse_name"
+ },
+ {
+  "file": "ff_042_memcpy.c",
+  "kind": "memcpy",
+  "function": "update_title"
+ },
+ {
+  "file": "ff_043_fmt_printf.c",
+  "kind": "fmt_printf",
+  "function": "load_entry"
+ },
+ {
+  "file": "ff_044_fmt_fprintf.c",
+  "kind": "fmt_fprintf",
+  "function": "load_cfg"
+ },
+ {
+  "file": "ff_045_malloc_null.c",
+  "kind": "malloc_null",
+  "function": "read_field"
+ },
+ {
+  "file": "ff_046_int_overflow.c",
+  "kind": "int_overflow",
+  "function": "load_cfg"
+ },
+ {
+  "file": "ff_047_use_after_free.c",
+  "kind": "use_after_free",
+  "function": "make_buf"
+ },
+ {
+  "file": "ff_048_double_free.c",
+  "kind": "double_free",
+  "function": "parse_name"
+ },
+ {
+  "file": "ff_049_strcpy.c",
+  "kind": "strcpy",
+  "function": "load_cfg"
+ },
+ {
+  "file": "ff_050_strcat.c",
+  "kind": "strcat",
+  "function": "parse_name"
+ },
+ {
+  "file": "ff_051_sprintf.c",
+  "kind": "sprintf",
+  "function": "save_path"
+ },
+ {
+  "file": "ff_052_gets.c",
+  "kind": "gets",
+  "function": "process_line"
+ },
+ {
+  "file": "ff_053_scanf.c",
+  "kind": "scanf",
+  "function": "fill_record"
+ },
+ {
+  "file": "ff_054_memcpy.c",
+  "kind": "memcpy",
+  "function": "make_buf"
+ },
+ {
+  "file": "ff_055_fmt_printf.c",
+  "kind": "fmt_printf",
+  "function": "store_name"
+ },
+ {
+  "file": "ff_056_fmt_fprintf.c",
+  "kind": "fmt_fprintf",
+  "function": "parse_name"
+ },
+ {
+  "file": "ff_057_malloc_null.c",
+  "kind": "malloc_null",
+  "function": "load_entry"
+ },
+ {
+  "file": "ff_058_int_overflow.c",
+  "kind": "int_overflow",
+  "function": "load_entry"
+ },
+ {
+  "file": "ff_059_use_after_free.c",
+  "kind": "use_after_free",
+  "function": "copy_user"
+ },
+ {
+  "file": "ff_060_double_free.c",
+  "kind": "double_free",
+  "function": "read_field"
+ },
+ {
+  "file": "ff_061_strcpy.c",
+  "kind": "strcpy",
+  "function": "fill_record"
+ },
+ {
+  "file": "ff_062_strcat.c",
+  "kind": "strcat",
+  "function": "apply_cmd"
+ },
+ {
+  "file": "ff_063_sprintf.c",
+  "kind": "sprintf",
+  "function": "save_path"
+ },
+ {
+  "file": "ff_064_gets.c",
+  "kind": "gets",
+  "function": "set_label"
+ },
+ {
+  "file": "ff_065_scanf.c",
+  "kind": "scanf",
+  "function": "load_entry"
+ },
+ {
+  "file": "ff_066_memcpy.c",
+  "kind": "memcpy",
+  "function": "store_name"
+ },
+ {
+  "file": "ff_067_fmt_printf.c",
+  "kind": "fmt_printf",
+  "function": "handle_input"
+ },
+ {
+  "file": "ff_068_fmt_fprintf.c",
+  "kind": "fmt_fprintf",
+  "function": "apply_cmd"
+ },
+ {
+  "file": "ff_069_malloc_null.c",
+  "kind": "malloc_null",
+  "function": "init_session"
+ },
+ {
+  "file": "ff_070_int_overflow.c",
+  "kind": "int_overflow",
+  "function": "make_buf"
+ },
+ {
+  "file": "ff_071_use_after_free.c",
+  "kind": "use_after_free",
+  "function": "apply_cmd"
+ },
+ {
+  "file": "ff_072_double_free.c",
+  "kind": "double_free",
+  "function": "fill_record"
+ },
+ {
+  "file": "ff_073_strcpy.c",
+  "kind": "strcpy",
+  "function": "save_path"
+ },
+ {
+  "file": "ff_074_strcat.c",
+  "kind": "strcat",
+  "function": "init_session"
+ },
+ {
+  "file": "ff_075_sprintf.c",
+  "kind": "sprintf",
+  "function": "save_path"
+ },
+ {
+  "file": "ff_076_gets.c",
+  "kind": "gets",
+  "function": "fill_record"
+ },
+ {
+  "file": "ff_077_scanf.c",
+  "kind": "scanf",
+  "function": "load_entry"
+ },
+ {
+  "file": "ff_078_memcpy.c",
+  "kind": "memcpy",
+  "function": "fill_record"
+ },
+ {
+  "file": "ff_079_fmt_printf.c",
+  "kind": "fmt_printf",
+  "function": "load_entry"
+ },
+ {
+  "file": "ff_080_fmt_fprintf.c",
+  "kind": "fmt_fprintf",
+  "function": "build_msg"
+ },
+ {
+  "file": "ff_081_malloc_null.c",
+  "kind": "malloc_null",
+  "function": "make_buf"
+ },
+ {
+  "file": "ff_082_int_overflow.c",
+  "kind": "int_overflow",
+  "function": "fill_record"
+ },
+ {
+  "file": "ff_083_use_after_free.c",
+  "kind": "use_after_free",
+  "function": "apply_cmd"
+ },
+ {
+  "file": "ff_084_double_free.c",
+  "kind": "double_free",
+  "function": "load_cfg"
+ },
+ {
+  "file": "ff_085_strcpy.c",
+  "kind": "strcpy",
+  "function": "set_label"
+ },
+ {
+  "file": "ff_086_strcat.c",
+  "kind": "strcat",
+  "function": "copy_user"
+ },
+ {
+  "file": "ff_087_sprintf.c",
+  "kind": "sprintf",
+  "function": "save_path"
+ },
+ {
+  "file": "ff_088_gets.c",
+  "kind": "gets",
+  "function": "apply_cmd"
+ },
+ {
+  "file": "ff_089_scanf.c",
+  "kind": "scanf",
+  "function": "copy_user"
+ },
+ {
+  "file": "ff_090_memcpy.c",
+  "kind": "memcpy",
+  "function": "parse_name"
+ },
+ {
+  "file": "ff_091_fmt_printf.c",
+  "kind": "fmt_printf",
+  "function": "set_label"
+ },
+ {
+  "file": "ff_092_fmt_fprintf.c",
+  "kind": "fmt_fprintf",
+  "function": "parse_name"
+ },
+ {
+  "file": "ff_093_malloc_null.c",
+  "kind": "malloc_null",
+  "function": "apply_cmd"
+ },
+ {
+  "file": "ff_094_int_overflow.c",
+  "kind": "int_overflow",
+  "function": "read_field"
+ },
+ {
+  "file": "ff_095_use_after_free.c",
+  "kind": "use_after_free",
+  "function": "read_token"
+ },
+ {
+  "file": "ff_096_double_free.c",
+  "kind": "double_free",
+  "function": "read_field"
+ },
+ {
+  "file": "ff_097_strcpy.c",
+  "kind": "strcpy",
+  "function": "init_session"
+ },
+ {
+  "file": "ff_098_strcat.c",
+  "kind": "strcat",
+  "function": "copy_user"
+ },
+ {
+  "file": "ff_099_sprintf.c",
+  "kind": "sprintf",
+  "function": "apply_cmd"
+ },
+ {
+  "file": "ff_100_gets.c",
+  "kind": "gets",
+  "function": "read_field"
+ }
+]

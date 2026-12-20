@@ -1,0 +1,13 @@
+{
+  "num_nodes_with_features": 56,
+  "num_edges_with_features": 73,
+  "embedding_dim": 256,
+  "graph_embedding_shape": [
+    256
+  ],
+  "statistics": {
+    "num_nodes": 56,
+    "num_edges": 73,
+    "density": 0.023701298701298702
+  }
+}

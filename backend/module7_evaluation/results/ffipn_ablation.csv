@@ -1,0 +1,11 @@
+model,acc,precision,recall,f1,auc
+Weighted-average rule,0.9174,0.9174,1.0,0.9569,0.7351
+Weighted rule + safety cap,0.9174,0.9174,1.0,0.9569,0.7581
+FFIPN (all 14 features),0.9603,0.965,0.9928,0.9787,0.7809
+FFIPN no availability flags (8-13),0.9603,0.965,0.9928,0.9787,0.6814
+"FFIPN no compile (0,8)",0.9554,0.9648,0.9874,0.976,0.7992
+"FFIPN no KLEE (1,9)",0.9603,0.965,0.9928,0.9787,0.774
+"FFIPN no semantic (2,3,7,10,13)",0.9669,0.9652,1.0,0.9823,0.7916
+"FFIPN no dependency (4,11)",0.9554,0.9648,0.9874,0.976,0.7848
+"FFIPN no fuzz (5,12)",0.8595,0.9182,0.9297,0.9239,0.7586
+FFIPN no heuristic (6),0.9438,0.9643,0.9748,0.9695,0.7523
